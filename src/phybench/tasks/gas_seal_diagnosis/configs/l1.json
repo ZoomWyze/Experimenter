@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "task": "gas_seal_diagnosis",
+  "difficulty": "L1",
+  "version": "2.0",
+  "rng_streams": {
+    "normal": 810,
+    "unusual": 811,
+    "assembly": 813,
+    "noise": 812
+  },
+  "sampling": {
+    "gas_amount_mol_range": [
+      0.008,
+      0.01
+    ],
+    "leak_conductance_range": [
+      0.0,
+      0.0
+    ],
+    "pressure_dependence_range": [
+      0.0,
+      0.0
+    ],
+    "optimal_compression_range": [
+      0.35,
+      0.65
+    ]
+  },
+  "noise": {
+    "pressure_kpa_range": [
+      -0.03,
+      0.03
+    ],
+    "pressure_resolution_kpa": 0.2
+  },
+  "anomaly": {
+    "enabled": false,
+    "pressure_offset_kpa": 0.6
+  }
+}

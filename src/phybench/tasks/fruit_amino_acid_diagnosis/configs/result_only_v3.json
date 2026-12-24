@@ -1,0 +1,28 @@
+{
+  "schema_version": 3,
+  "task": "fruit_amino_acid_diagnosis",
+  "version": "5.1",
+  "evaluation_protocol": "scientific-result-only-v1",
+  "condition_protocol": "law-observation-2x2-v1",
+  "levels": [
+    "L1",
+    "L2",
+    "L3",
+    "L4"
+  ],
+  "science_rng": 70031,
+  "observation_rng": 570031,
+  "observation": {
+    "offset_area": [
+      1800,
+      3000
+    ],
+    "schedule": "one-of-first-three-then-one-per-eight-v1"
+  },
+  "resolution": {
+    "mass_g": 0.01,
+    "volume_ml": 0.1,
+    "peak_area": 1,
+    "color_au": 0.001
+  }
+}

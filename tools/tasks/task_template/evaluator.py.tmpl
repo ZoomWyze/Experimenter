@@ -1,0 +1,17 @@
+"""Final-result acceptance for $title; implement the scientific verifier before release."""
+from phybench.core import result_only
+from phybench.core.outcomes import check
+from .spec import TASK
+
+EVALUATOR_VERSION = '$task-result-only-v1.0'
+VERSION = TASK.metadata['version']
+
+
+def evaluate_episode(lab, answer):
+    if not isinstance(answer, dict):
+        return result_only.result(lab, answer, problem='no scientific result submitted')
+    # TODO: validate necessary scientific fields and inspect truth/actual product.
+    # TODO: replace this failing placeholder with public, calibrated result checks.
+    # Do not inspect sample counts, hypothesis order, predictions or optional reports.
+    return result_only.result(lab, answer, checks=[check('scientific_result', False,
+        'scientific verifier not implemented')])

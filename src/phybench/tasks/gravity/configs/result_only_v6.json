@@ -1,0 +1,19 @@
+{
+  "task": "gravity",
+  "task_version": "6.0",
+  "evaluation_protocol": "scientific-result-only-v1",
+  "condition_protocol": "law-observation-2x2-v1",
+  "difficulties": [
+    "L1",
+    "L2",
+    "L3",
+    "L4"
+  ],
+  "success": "valid_submission AND budget_compliant AND scientific_result_correct",
+  "evidence_status": "not_assessed",
+  "public_contract": "../contract.py",
+  "scientific_model": "../model.py",
+  "verification": "../validation.py",
+  "l4_status": "implemented",
+  "status": "local development candidate"
+}

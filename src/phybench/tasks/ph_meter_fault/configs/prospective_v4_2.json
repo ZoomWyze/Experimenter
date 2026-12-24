@@ -1,0 +1,19 @@
+{
+  "task": "ph_meter_fault",
+  "task_version": "4.2",
+  "evaluation_protocol": "scientific-outcome-v1",
+  "evidence_protocol": "prospective-evidence-v2",
+  "condition_protocol": "baseline-observation-structure-v1",
+  "success": "valid_submission AND scientific_result_correct AND evidence_sufficient AND within_budget",
+  "public_contract": "../contract.py",
+  "evidence_implementation": "../evidence.py",
+  "prospective_implementation": "../../../core/prospective.py",
+  "prediction_contract": "../prediction_contract.py",
+  "prediction": "quantity=ph，conditions={solution}，容差 0.05 pH。依据 ID 为 measurement index 的字符串；新认证值与依据中认证值不同。",
+  "l1": "允许仪器存在基准纯偏置故障，slope=1；诊断类 L1 不要求健康。",
+  "l2": "相同偏置/斜率/样品，仅首次样品采集显示一次偏移；保留原异常并取得两条正常一致样品读数。",
+  "l3": "持续斜率失准叠加偏置；低高标准分别重复，反驳纯偏置模型后验证仿射校准。",
+  "acceptance_status": "local development candidate; see current task card and audit evidence",
+  "revision": "evidence-gate-alignment-20261119",
+  "evidence_alignment": "增益证据接受任意两个跨度≥3 pH的重复标准组；校准拟合与报告精度分开，样品和标签由观测拟合支持。"
+}

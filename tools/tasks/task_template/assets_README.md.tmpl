@@ -1,0 +1,23 @@
+# $title 资产
+
+## 资产用途与归属
+
+task_id=`$task`；科学任务卡为src/phybench/tasks/$task/README.md；运行由任务assets.py/isaac_scene.py构建。
+
+## 文件与依赖
+
+| 路径 | 作用 | 来源或生成器 | 运行必需 |
+| --- | --- | --- | --- |
+| layouts/${task}_scene_layout.usda | 当前占位审阅布局 | make task-layout TASK=$task | 否；发现路径保留 |
+
+## 重建方法
+
+仓库根目录运行make task-layout TASK=$task。先实现构建器并记录依赖；存在textures.py时才可在Isaac Sim 6.0.1中运行make task-textures TASK=$task。不能在宿主伪造标准贴图。记录手工素材来源/许可（如有）。
+
+## 仪器显示与视角对应
+
+TODO：显示量、单位/分度、显示组件及实际运行视角。
+
+## 版本、清单与验证
+
+1.0开发骨架；CPU依赖、USD、RTX、人工读数与真实agent均未验收。生成后记录命令、输入输出和SHA-256清单；历史manifest保留，不能仅改元数据声称重新验收。

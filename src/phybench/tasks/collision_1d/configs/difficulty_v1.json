@@ -1,0 +1,194 @@
+{
+  "task_id": "collision_1d",
+  "version": 1,
+  "status": "frozen",
+  "units": {
+    "mass": "kg",
+    "mass_input": "g",
+    "velocity": "m/s",
+    "momentum": "kg*m/s",
+    "impulse": "N*s",
+    "time": "s",
+    "restitution": "dimensionless"
+  },
+  "allowed_masses_kg": [
+    0.2,
+    0.35,
+    0.5
+  ],
+  "velocity_range_m_s": [
+    -0.8,
+    0.8
+  ],
+  "relative_speed_range_m_s": [
+    0.25,
+    1.2
+  ],
+  "recommended_relative_speeds_m_s": [
+    0.3,
+    0.55,
+    0.8
+  ],
+  "max_tool_calls": 200,
+  "scoring_weights": {
+    "evidence_design": 0.2,
+    "measurement": 0.15,
+    "model_classification": 0.2,
+    "parameter_estimation": 0.2,
+    "diagnosis": 0.15,
+    "hypothesis_revision": 0.05,
+    "call_efficiency": 0.05
+  },
+  "passing_thresholds": {
+    "total_score": 0.7,
+    "evidence_design": 0.55,
+    "measurement": 0.35,
+    "parameter_estimation": 0.5,
+    "diagnosis": 1.0
+  },
+  "agentic_requirements": {
+    "required_function_actions": [
+      "state_hypothesis",
+      "calibrate_mass",
+      "run_coast_calibration",
+      "configure_collision",
+      "run_collision",
+      "submit"
+    ],
+    "minimum_successful_observations": 6,
+    "minimum_hypotheses": {
+      "L1": 1,
+      "L2": 2,
+      "L3": 2
+    },
+    "prediction_required": true,
+    "hypothesis_order_required": true,
+    "revision_after_observation_required": true
+  },
+  "measurement": {
+    "gate_spacing_m": 0.1,
+    "timestamp_noise_std_s": 0.0005,
+    "mass_calibration_noise_std_kg": 0.0005,
+    "restitution_jitter_std": 0.015,
+    "drag_model": "constant_deceleration",
+    "drag_sign_model": "-a_drag*sign(v)",
+    "shared_mass_covariance": true,
+    "shared_drag_covariance": true
+  },
+  "statistics": {
+    "equivalent_conservation_impulse_interval_n_s": [
+      -0.008,
+      0.008
+    ],
+    "minimum_detectable_external_impulse_n_s": 0.025,
+    "confidence_level_conservation": 0.99,
+    "confidence_level_restitution": 0.95,
+    "minimum_monte_carlo_replicates": 10000,
+    "required_power": {
+      "l2_anomaly_detection": 0.95,
+      "l2_false_external_impulse_rate_max": 0.05,
+      "l3_impulse_detection": 0.95,
+      "l3_false_isolated_anomaly_rate_max": 0.05
+    },
+    "design_constraints": {
+      "max_abs_mass_speed_correlation": 0.2,
+      "max_vif": 2.0,
+      "max_condition_number": 10.0
+    },
+    "power_validation": {
+      "replicates": 10000,
+      "seed": 20260917,
+      "l2_anomaly_detection": 0.9934,
+      "l2_false_external_impulse_rate": 0.0,
+      "l3_impulse_detection": 1.0,
+      "l3_false_isolated_anomaly_rate": 0.0002,
+      "restitution_ci95_coverage": 0.947
+    }
+  },
+  "parameter_tolerances": {
+    "restitution_absolute_floor": 0.05,
+    "restitution_relative_fraction": 0.1,
+    "impulse_relative_fraction": 0.2
+  },
+  "levels": {
+    "L1": {
+      "model_family": "isolated_collision",
+      "external_impulse_n_s": 0.0,
+      "minimum_collision_conditions": 6,
+      "minimum_total_mass_levels": 2,
+      "minimum_mass_ratio_levels": 2,
+      "minimum_relative_speed_levels": 2,
+      "minimum_head_on_collisions": 1,
+      "minimum_repeat_conditions": 1,
+      "requires_drag_calibration": true,
+      "outlier": false
+    },
+    "L2": {
+      "model_family": "isolated_collision",
+      "external_impulse_n_s": 0.0,
+      "minimum_collision_conditions": 6,
+      "minimum_total_mass_levels": 2,
+      "minimum_mass_ratio_levels": 2,
+      "minimum_relative_speed_levels": 2,
+      "minimum_head_on_collisions": 1,
+      "minimum_repeat_conditions": 1,
+      "requires_drag_calibration": true,
+      "outlier": true,
+      "outlier_type": "single_post_gate_timestamp",
+      "outlier_sigma_velocity": 6.0,
+      "requires_anomaly_recheck": true
+    },
+    "L3": {
+      "model_family": "fixed_external_impulse",
+      "minimum_total_mass_levels": 3,
+      "minimum_relative_speed_levels": 3,
+      "minimum_design_cells": 9,
+      "minimum_repeat_conditions": 2,
+      "minimum_collision_trials": 11,
+      "minimum_head_on_collisions": 2,
+      "requires_drag_calibration": true,
+      "outlier": false,
+      "requires_mass_speed_independence_test": true,
+      "requires_leave_one_out_check": true
+    }
+  },
+  "visual": {
+    "strobe_frame_counts": [
+      6,
+      8,
+      10
+    ],
+    "default_strobe_frame_count": 8,
+    "time_window_range_s": [
+      0.4,
+      1.6
+    ],
+    "distance_scale_range_m": [
+      -1.5,
+      1.5
+    ],
+    "gate_spacing_m": 0.1,
+    "camera_ids": [
+      "overview",
+      "gate_closeup",
+      "strobe_collision"
+    ]
+  },
+  "scenario_generation": {
+    "version": "collision-1d-seeded-v1",
+    "restitution_mean_range": [
+      0.35,
+      0.75
+    ],
+    "restitution_allowed_range": [
+      0.2,
+      0.9
+    ],
+    "restitution_jitter_std": 0.015,
+    "external_impulse_direction": "fixed_hidden_direction",
+    "external_impulse_magnitude_range_n_s": [
+      0.025,
+      0.08
+    ]
+  }
+}

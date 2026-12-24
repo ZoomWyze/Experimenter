@@ -1,0 +1,48 @@
+{
+  "version": "5.1",
+  "levels": [
+    "L1",
+    "L2",
+    "L3",
+    "L4"
+  ],
+  "evaluation_protocol": "scientific-result-only-v1",
+  "sampling": {
+    "cup_j_k": [
+      15,
+      30
+    ],
+    "normal_loss_w_k": [
+      0.04,
+      0.12
+    ],
+    "fault_loss_w_k": [
+      0.4,
+      0.6
+    ],
+    "normal_tau_s": [
+      2,
+      5
+    ],
+    "fault_tau_s": [
+      15,
+      30
+    ],
+    "quadratic_loss_w_k2": [
+      0.012,
+      0.02
+    ],
+    "solid_j_kg_k": [
+      700,
+      1100
+    ]
+  },
+  "observation": {
+    "offset_magnitude_c": [
+      0.6,
+      1.0
+    ],
+    "schedule": "one-of-first-three-then-one-per-eight-v1"
+  },
+  "temperature_resolution_c": 0.02
+}

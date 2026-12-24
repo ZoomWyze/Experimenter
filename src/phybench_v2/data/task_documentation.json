@@ -1,0 +1,202 @@
+{
+  "acid_base_liquid_liquid_extraction": {
+    "title": "Target Compound Isolation by Acid-Base Liquid-Liquid Extraction",
+    "scientific_background": "## 科学问题\n\nPrepare a pooled organic product containing at least 92% of the initial target A and at least 92% A purity by mass, using at most 30.0 mL fresh organic solvent.\n\n### 实验出处与参考文献\n\n不同 pH 下的萃取实验说明，溶质的电离状态会改变两相分配。任务将这一关系用于两种教学组分的分离和多次萃取后的合并回收。\n\n- **补充论文**　Taouba 等（2025），[Solubility and Extractability in the Pharmaceutical Sciences: A Practical Exercise with Pure Compounds](https://doi.org/10.1021/acs.jchemed.4c00241)，*Journal of Chemical Education*。\n- **补充教材或讲义**　[David Harvey，《Analytical Chemistry 2.1》§7.7，Liquid–Liquid Extractions](https://chem.libretexts.org/Bookshelves/Analytical_Chemistry/Analytical_Chemistry_2.1_by_David_Harvey/Analytical_Chemistry_2.1_%28Harvey%29/07%3A_Obtaining_and_Preparing_Samples_for_Analysis/7.07%3A_Liquid-Liquid_Extractions)。"
+  },
+  "ammeter_calibration_fault": {
+    "title": "Multi-Range Ammeter Calibration and Fault Diagnosis",
+    "scientific_background": "## 科学问题\n\nDiagnose and restore a two-range moving-coil ammeter using independent reference measurements. Report the original fault, zero offset, zero-current shunt resistances and a quantitative initial deflection response for each range. Restore the actual instrument response across its operating domain.\n\n### 实验出处与参考文献\n\n论文讨论如何用精密分流器进行电流校准。双量程表头的并联分流原理见下列教材，调零和更换分流器是本任务的诊断操作。\n\n- **补充论文**　Costa（2025），[Measurement uncertainty improvement on electric current sources calibration using precision shunts](https://doi.org/10.21014/actaimeko.v14i2.1964)，*Acta IMEKO*。\n- **补充教材或讲义**　[OpenStax，《College Physics 2e》§21.4，DC Voltmeters and Ammeters](https://openstax.org/books/college-physics-2e/pages/21-4-dc-voltmeters-and-ammeters)。\n- **补充教材或讲义**　[University of Wisconsin–Madison，PIRA 5F40.25，分流器与检流计改装](https://demo1.physics.wisc.edu/Database/PIRA-HTMLTables-2005/5F40.html)。"
+  },
+  "batch_distillation_prep": {
+    "title": "Binary Mixture Preparation by Batch Distillation",
+    "scientific_background": "## 科学问题\n\nPrepare an actual homogeneous binary fraction blend by constant-pressure batch distillation, meeting the requested composition, retained amount and recovery.\n\n### 实验出处与参考文献\n\n该教学论文讨论二元液系气液平衡相图的测量。任务沿用组成与相平衡的测量思路，增加连续收集馏分和混配成品的要求。\n\n- **原调研论文（`52f867b`）**　熊辉 等（2022），[基于经典实验的教学改革模式探讨——以二元液系气液平衡相图实验的改进为例](https://doi.org/10.3866/PKU.DXHX202110017)，*大学化学*。"
+  },
+  "battery_polarization_diagnosis": {
+    "title": "Battery Polarization Aging and Contact Fault Diagnosis",
+    "scientific_background": "## 科学问题\n\n1.7目标覆盖预负载conditioning_a、持续conditioning_s及开路rest_s后的测试负载，输入另含current_a,time_s。每次序列均从充分静置开始，不隐藏跨调用状态。L1线性RC传播；L3非线性快状态和因果分布式慢核携带负载历史。只提交无历史曲线不足以覆盖目标。公共题面不提示如何由瞬时压降定位。\n\n固定25C、相同荷电态且充分静置的模块级脉冲诊断。L1为一阶戴维南响应，健康电芯体电阻是未知器件差异，总瞬时电阻在两种故障间有重叠，不能由单阈值确定故障。L3快支路采用对称Butler–Volmer电流过电位和工作点相关弛豫，慢支路为分布式弛豫的拉伸指数代理；不同电流下任意共享线性RC参数失配。需提交原始总成全域响应并实际更换责任模块，不能靠一个脉冲或标签完成。\n\nButler–Volmer与分布式弛豫是机理启发的约化模型。参数分布不是实测电芯标定，不能由模块响应唯一断言SEI或锂析出等微观成因。\n\n### 实验出处与参考文献\n\n原引综述梳理负极老化途径，补充论文讨论动态电压滞后建模。任务用电流脉冲与静置后的端电压区分模块故障。\n\n- **原卡已引论文**　Agubra & Fergus（2013），[Lithium Ion Battery Anode Aging Mechanisms](https://doi.org/10.3390/ma6041310)，*Materials*。\n- **补充论文**　He 等（2020），[Modeling of Dynamic Hysteresis Characters for the Lithium-Ion Battery](https://doi.org/10.1149/1945-7111/ab8b96)，*Journal of The Electrochemical Society*。"
+  },
+  "bell_correlation_identification": {
+    "title": "Optical Correlation Identification",
+    "scientific_background": "## 科学问题\n\n1.7目标为E(alpha_deg,beta_deg,phase_deg,retardance_deg)，增加Bob侧固定45度快轴补偿器的独立相位命令。两个光学控制在未分辨光谱下耦合，不能用单个相位切片覆盖全域。公共目标不展开E或CHSH计算步骤；CHSH固定在两个相位命令均为0。\n\n非最大纠缠偏振态与白噪声混合，由Born规则生成非负四通道概率。第二臂存在未知旋转；源的参考相位未知。新增可调相位延迟器，phase_deg=0..360为参考波长的命令相位。L1单光谱分量；L3两个未分辨波长分量在同一延迟器获得不同实际相位，其探测概率按权重平均。四个线偏振基只恢复一个相位切片，不能代替跨相位响应辨识。\n\n光谱平均按混合态Born概率与延迟器波长依赖构建。当前双光谱数值分布是可实现态族的教学代理，不声称实测器件拟合、完整光谱层析或无漏洞Bell检验。CHSH目标限定在phase_deg=retardance_deg=0，优化两臂线偏振角。\n\n### 实验出处与参考文献\n\n第一篇给出可调自发参量下转换（SPDC）偏振纠缠光源与双臂关联测量的教学实现，第二篇给出 CHSH 检验的理论依据。双光谱混合及仪器偏置由项目设定。\n\n- **原卡已引论文**　Dehlinger & Mitchell（2002），[Entangled photons, nonlocality, and Bell inequalities in the undergraduate laboratory](https://doi.org/10.1119/1.1498860)，*American Journal of Physics*。[原卡引用的开放预印本](https://arxiv.org/abs/quant-ph/0205171)。\n- **补充论文**　Clauser 等（1969），[Proposed Experiment to Test Local Hidden-Variable Theories](https://doi.org/10.1103/physrevlett.23.880)，*Physical Review Letters*。"
+  },
+  "buffer_prep": {
+    "title": "Acetate Buffer Preparation at a Target pH",
+    "scientific_background": "## 科学问题\n\nPrepare an actual acetate-containing buffer meeting both the displayed target pH and differential buffer capacity. Submit the identifier of the retained finished beaker.\n\n### 实验出处与参考文献\n\n论文以乙酸和乙酸钠体系演示缓冲容量，说明相近的 pH 可以对应不同的缓冲能力。任务分别检验成品 pH 与微分缓冲容量。\n\n- **补充论文**　Donahue & Panek（1985），[Buffer capacity of various acetic acid-sodium acetate systems: A lecture experiment](https://doi.org/10.1021/ed062p337)，*Journal of Chemical Education*。"
+  },
+  "calorimeter_fault_diagnosis": {
+    "title": "Thermal Parameter Identification and Fault Diagnosis in Calorimetry",
+    "scientific_background": "## 科学问题\n\nDetermine the original cup heat capacity, heat-loss relation and thermometer response. Diagnose the original fault, restore an actually healthy system, and determine the solid specific heat.\n\n### 实验出处与参考文献\n\n论文用温度随时间的变化讨论杯式量热计的散热修正。任务另行模拟探头响应和量热杯故障，要求区分热损失与测温滞后。\n\n- **补充论文**　Young（2016），[Coffee Cup Calorimeter Heat Loss Correction](https://doi.org/10.1333/s00897162683a)，*The Chemical Educator*。"
+  },
+  "calorimetry": {
+    "title": "Molar Reaction Enthalpy by Calorimetry",
+    "scientific_background": "## 科学问题\n\nDetermine the reaction molar enthalpy and the quantitative temperature history of the supplied reacting solutions.\n\n### 实验出处与参考文献\n\n第一篇展示用杯式量热法测量反应焓，第二篇讨论散热修正。任务要求从温度历程估计摩尔反应焓，热释放过程使用教学模型。\n\n- **补充论文**　Bopegedera & Perera（2017），[“Greening” a Familiar General Chemistry Experiment: Coffee Cup Calorimetry to Determine the Enthalpy of Neutralization of an Acid–Base Reaction and the Specific Heat Capacity of Metals](https://doi.org/10.1021/acs.jchemed.6b00189)，*Journal of Chemical Education*。\n- **补充论文**　Young（2016），[Coffee Cup Calorimeter Heat Loss Correction](https://doi.org/10.1333/s00897162683a)，*The Chemical Educator*。"
+  },
+  "cantilever_elasticity_identification": {
+    "title": "Elastic Response Identification in Cantilever Beams",
+    "scientific_background": "## 科学问题\n\nDetermine Young modulus and the quantitative incremental tip-deflection relationship across the available beam lengths and loads.\n\n### 实验出处与参考文献\n\n论文展示由悬臂挠度测定杨氏模量的方法。论文采用微悬臂与光学测量，任务以梁端加载、尺寸和位移读数实现同类反演。\n\n- **补充论文**　Lim 等（2010），[Deflection Measurement and Determination of Young’s Modulus of Micro-cantilever Using Phase-shift Shadow Moiré Method](https://doi.org/10.1007/s11340-009-9307-9)，*Experimental Mechanics*。"
+  },
+  "circuit": {
+    "title": "Cell EMF and Internal Resistance Identification from Voltage-Current Measurements",
+    "scientific_background": "## 科学问题\n\nDetermine the cell electromotive force, zero-current internal resistance, and quantitative electrical response over the available loads.\n\n### 实验出处与参考文献\n\n论文通过电学测量求电池电动势与内阻。任务使用滑动变阻器改变工作点，比较端电压与电流的关系，未沿用论文的数据采集硬件。\n\n- **补充论文**　Ochirbat 等（2026），[Determine the internal resistance and electromotive force (EMF) of alkaline battery by using Raspberry Pi Pico](https://doi.org/10.1088/1361-6552/ae9f0c)，*Physics Education*。\n- **补充教材或讲义**　[OpenStax，《University Physics Vol. 2》§10.1，Electromotive Force](https://openstax.org/books/university-physics-volume-2/pages/10-1-electromotive-force)。"
+  },
+  "collision_1d": {
+    "title": "Momentum Conservation and External Impulse Identification in One-Dimensional Collisions",
+    "scientific_background": "## 科学问题\n\nDetermine restitution and the quantitative velocity relationship across one-dimensional cart collisions.\n\n### 实验出处与参考文献\n\n论文从一维碰撞讨论恢复系数。小车实验使用碰撞前后速度检验动量和恢复关系，计算模型与论文中的谐振固体有别。\n\n- **补充论文**　Basile & Dumont（2000），[Coefficient of restitution for one-dimensional harmonic solids](https://doi.org/10.1103/physreve.61.2015)，*Physical Review E*。\n- **补充教材或讲义**　[OpenStax，《College Physics》§8.5，Inelastic Collisions in One Dimension](https://openstax.org/books/college-physics/pages/8-5-inelastic-collisions-in-one-dimension)。"
+  },
+  "column_chromatography_prep": {
+    "title": "Target Fraction Preparation by Column Chromatography",
+    "scientific_background": "## 科学问题\n\nPrepare an actual homogeneous product enriched in component A from the finite two-component feed.\n\n### 实验出处与参考文献\n\n论文介绍制备型快速柱色谱。任务保留选择洗脱条件、收集和合并馏分的思路，用教学组分比较纯度与回收率。\n\n- **补充论文**　Still 等（1978），[Rapid chromatographic technique for preparative separations with moderate resolution](https://doi.org/10.1021/jo00408a041)，*The Journal of Organic Chemistry*。\n- **补充教材或讲义**　[Sewanee，《Organic Chemistry Lab Textbook》§9.4，Column Chromatography](https://chem.libretexts.org/Courses/Sewanee%3A_The_University_of_the_South/Organic_Chemistry_Lab_Textbook/09%3A_Chromatography/9.04%3A_Column_Chromatography)。"
+  },
+  "competitive_adsorption_identification": {
+    "title": "Competitive Adsorption and Mass Transfer Identification in Packed Beds",
+    "scientific_background": "## 科学问题\n\nDetermine the quantitative effluent concentration relationships of the supplied adsorbent cartridge under the available operating histories.\n\n### 实验出处与参考文献\n\n第一篇研究二元体系的固定床穿透曲线，第二篇给出单组分表面吸附的经典基础。多组分竞争与柱内传质在任务中分别建模。\n\n- **补充论文**　Lu 等（2014），[Binary adsorption breakthrough curves in fixed bed: Experiment and prediction](https://doi.org/10.1016/j.jtice.2013.10.018)，*Journal of the Taiwan Institute of Chemical Engineers*。\n- **补充论文**　Langmuir（1918），[The Adsorption of Gases on Plane Surfaces of Glass, Mica and Platinum](https://doi.org/10.1021/ja02242a004)，*Journal of the American Chemical Society*。\n- **原调研教材或讲义（`e3a3c62`）**　[University of Colorado Boulder，LearnChemE，二元 Langmuir 等温线教学模拟](https://learncheme.com/quiz-yourself/interactive-self-study-modules/adsorption/adsorption-simulation/)。"
+  },
+  "conductometric_kinetics": {
+    "title": "Saponification Kinetics Identification by Conductometry",
+    "scientific_background": "## 科学问题\n\nDetermine a quantitative relationship for the conductivity of the reacting solutions across the available preparations, temperatures and elapsed times.\n\n### 实验出处与参考文献\n\n论文直接讨论实时电导法测量乙酸乙酯皂化的二级速率常数。任务将电导时间序列扩展到多个温度与配液条件。\n\n- **补充论文**　Zhang 等（2016），[实时电导率法测定乙酸乙酯皂化反应速率常数](https://doi.org/10.3866/PKU.DXHX20160355)，*大学化学*。"
+  },
+  "coupled_assay_diagnosis": {
+    "title": "Kinetic Anomaly Diagnosis in Coupled Enzyme Assays",
+    "scientific_background": "## 科学问题\n\nDiagnose the original coupled assay, quantify target activation and reporter kinetics, and restore an actually healthy reporter while preserving the target sample.\n\n### 实验出处与参考文献\n\n该综述讨论酶测定中的时间依赖现象。任务用目标反应与报告反应的串联响应区分活化迟滞和指示系统异常。\n\n- **原调研论文（`e3a3c62`）**　Rendón & Pardo（2025），[Time-Dependent Kinetic Complexities in Enzyme Assays: A Review](https://doi.org/10.3390/biom15050641)，*Biomolecules*。"
+  },
+  "coupled_mode_identification": {
+    "title": "Modal Identification in Partially Observed Coupled Oscillators",
+    "scientific_background": "## 科学问题\n\nDetermine the quantitative driven displacement relationships of the two observable mechanical coordinates.\n\n### 实验出处与参考文献\n\n论文展示耦合振子的简正模观测。原教学依据见下列 MIT 课程，任务以两个测点的受迫稳态响应开展辨识。\n\n- **补充论文**　Givens 等（2003），[Direct observation of normal modes in coupled oscillators](https://doi.org/10.1119/1.1519230)，*American Journal of Physics*。\n- **原调研教材或讲义（`e3a3c62`）**　[MIT 8.03SC，第 4 讲，Coupled Oscillators, Normal Modes](https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/pages/part-i-mechanical-vibrations-and-waves/lecture-4/)。"
+  },
+  "damped_oscillator_identification": {
+    "title": "Damped Oscillator Parameter and Forced Response Identification",
+    "scientific_background": "## 科学问题\n\nDetermine quantitative free and driven motion relationships of the apparatus over its available controls.\n\n### 实验出处与参考文献\n\n论文展示受迫阻尼振子的共振测量。任务结合自由衰减与驱动扫频，比较瞬态和稳态响应。\n\n- **补充论文**　Goncalves 等（2017），[Driven damped harmonic oscillator resonance with an Arduino](https://doi.org/10.1088/1361-6552/aa6cf0)，*Physics Education*。\n- **原调研教材或讲义（`e3a3c62`）**　[MIT 8.03SC，第 3 讲，Driven Oscillators, Transient Phenomena, Resonance](https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/pages/part-i-mechanical-vibrations-and-waves/lecture-3/)。\n- **原调研教材或讲义（`e3a3c62`）**　[OpenStax，《University Physics Vol. 1》§15.5，Damped Oscillations](https://openstax.org/books/university-physics-volume-1/pages/15-5-damped-oscillations)。"
+  },
+  "double_slit_geometry_identification": {
+    "title": "Geometric Parameter and Missing-Order Identification in Double-Slit Interference",
+    "scientific_background": "## 科学问题\n\nDetermine the quantitative optical intensity relationship across the available wavelengths, screen positions and distances.\n\n### 实验出处与参考文献\n\n论文提供双缝干涉的实验实例。任务采用连续光强扫描，条纹和有限缝宽衍射包络的关系见下列原设计教材。\n\n- **补充论文**　Parker（1971），[A Single-Photon Double-Slit Interference Experiment](https://doi.org/10.1119/1.1986168)，*American Journal of Physics*。\n- **原调研教材或讲义（`e3a3c62`）**　[OpenStax，《University Physics Vol. 3》§4.3，Double-Slit Diffraction](https://openstax.org/books/university-physics-volume-3/pages/4-3-double-slit-diffraction)。"
+  },
+  "electrochemical_impedance_identification": {
+    "title": "Electrochemical Impedance Parameter and Diffusion Boundary Identification",
+    "scientific_background": "## 科学问题\n\nDetermine the quantitative complex impedance relationship of the supplied electrochemical cell over the available frequencies.\n\n### 实验出处与参考文献\n\n教程说明复阻抗谱、等效电路和扩散阻抗。任务比较不同频率下的实部与虚部，有限频带上的拟合不能唯一判定微观机制。\n\n- **补充论文**　Lazanas & Prodromidis（2023），[Electrochemical Impedance Spectroscopy — A Tutorial](https://doi.org/10.1021/acsmeasuresciau.2c00070)，*ACS Measurement Science Au*。\n- **原调研教材或讲义（`e3a3c62`）**　[MIT 10.626，第 5 讲，Impedance Spectroscopy](https://ocw.mit.edu/courses/10-626-electrochemical-energy-systems-spring-2014/d5e1b842d6daa3d9dc1991b916639b09_MIT10_626S14_S11lec05.pdf)。\n- **原调研教材或讲义（`e3a3c62`）**　[MIT 10.626，第 20 讲，Warburg Impedance](https://ocw.mit.edu/courses/10-626-electrochemical-energy-systems-spring-2014/97b6cc88c7020b91df93d8bf2161e61c_MIT10_626S14_S11lec20.pdf)。"
+  },
+  "enzyme_fractionation_prep": {
+    "title": "Active Enzyme Purification by Fractional Salt Precipitation",
+    "scientific_background": "## 科学问题\n\nPrepare one actual recovered enzyme product meeting purity, native catalytic activity, original-unit recovery, salt and volume targets.\n\n### 实验出处与参考文献\n\n文献说明蛋白质盐析分级的实验原理。任务用活性、纯度和回收率评价分离效果，具体的盐浓度响应和活性损失由项目建模。\n\n- **补充论文**　Wingfield（1998），[Protein Precipitation Using Ammonium Sulfate](https://doi.org/10.1002/0471140864.psa03fs13)，*Current Protocols in Protein Science*。"
+  },
+  "enzyme_inhibition_identification": {
+    "title": "Enzyme Kinetics and Inhibition Mechanism Identification",
+    "scientific_background": "## 科学问题\n\nDetermine the quantitative reaction-progress relationship of the enzyme system over the available preparations and elapsed times.\n\n### 实验出处与参考文献\n\n第一篇综述部分可逆抑制，第二篇的图 2 用于说明底物抑制可能造成的非单调响应。任务将两种现象纳入教学体系，未移植多巴胺代谢网络。\n\n- **原调研论文（`e3a3c62`）**　Masson & Mukhametgalieva（2023），[Partial Reversible Inhibition of Enzymes and Its Metabolic and Pharmaco-Toxicological Implications](https://doi.org/10.3390/ijms241612973)，*International Journal of Molecular Sciences*。\n- **原调研论文（`e3a3c62`）**　Best 等（2009），[Homeostatic mechanisms in dopamine synthesis and release: a mathematical model](https://doi.org/10.1186/1742-4682-6-21)，*Theoretical Biology and Medical Modelling*。"
+  },
+  "friction": {
+    "title": "Static and Kinetic Friction Identification on an Inclined Plane",
+    "scientific_background": "## 科学问题\n\nDetermine the static release threshold and the quantitative motion relationship of the block on the incline.\n\n### 实验出处与参考文献\n\n论文讨论斜面上静摩擦与滑动摩擦的衔接。任务分别观察开始滑动的条件和滑动后的位移历程。\n\n- **补充论文**　Cross（2023），[Combined static and sliding friction on an inclined plane](https://doi.org/10.1088/1361-6404/ace404)，*European Journal of Physics*。"
+  },
+  "fruit_amino_acid_diagnosis": {
+    "title": "Sample Preparation Fault Diagnosis and Recovery Validation in Fruit Amino Acid Analysis",
+    "scientific_background": "## 科学问题\n\nDiagnose the original fruit free-amino-acid preparation, quantify native content, stage losses and matrix response, and deliver a sample with adequate actual native recovery and response.\n\n### 实验出处与参考文献\n\n该文给出水果游离氨基酸的前处理、固相萃取脱色和仪器分析实例。任务以代表峰简化混合物，另设分阶段加标与损失诊断。\n\n- **原调研论文（`52f867b`）**　李积慧 等（2023），[固相萃取技术在水果氨基酸分析前处理中的应用——一个仪器分析综合实验](https://doi.org/10.3866/PKU.DXHX202304064)，*大学化学*。"
+  },
+  "gas_seal_diagnosis": {
+    "title": "Leak Diagnosis and Seal Repair in Isothermal Gas Systems",
+    "scientific_background": "## 科学问题\n\nDiagnose the original seal and quantify gas exchange in an isothermal piston cell. Report the initial gas amount and the original leakage conductance over the accessible pressure domain. Restore an actually sealed final assembly.\n\n### 实验出处与参考文献\n\n论文讨论压降检漏中压力变化对漏率的影响。任务在等温活塞腔内比较不同体积和密封状态下的压力历程。\n\n- **补充论文**　Zeng 等（2011），[Analysis of Pressure-Changed Effect on Leakage in Pressure Decay Leak Detection](https://doi.org/10.4028/www.scientific.net/amm.101-102.189)，*Applied Mechanics and Materials*。"
+  },
+  "gravity": {
+    "title": "Gravitational Acceleration Investigation",
+    "scientific_background": "## 科学问题\n\nUse the apparatus to determine the quantitative relationship between elapsed time and the apple's downward motion in the simulated field. Determine whether a constant acceleration describes the motion over the stated experimental domain. Report the acceleration if it is constant; otherwise provide a quantitative acceleration model over that domain. Include your assessment of measurement reliability in the final report.\n\n### 实验出处与参考文献\n\n论文展示由自由落体测定重力加速度的实验。任务使用标尺和计时读数重建位移随时间的变化，场景与采样方式由项目实现。\n\n- **补充论文**　Bunker（1991），[A new free-fall experiment to determine the acceleration due to gravity](https://doi.org/10.1088/0031-9120/26/6/011)，*Physics Education*。"
+  },
+  "hall_transport_identification": {
+    "title": "Multicarrier Transport Identification from Hall and Magnetoresistance Measurements",
+    "scientific_background": "## 科学问题\n\nDetermine quantitative longitudinal and transverse voltage relationships of the supplied specimen.\n\n### 实验出处与参考文献\n\n论文讨论利用磁场相关的输运信号分离多种载流子贡献。任务测量纵、横电压，并引入接触混入与电压偏移。\n\n- **补充论文**　Meyer 等（1997），[Quantitative mobility spectrum analysis of multicarrier conduction in semiconductors](https://doi.org/10.1063/1.364211)，*Journal of Applied Physics*。\n- **原调研教材或讲义（`e3a3c62`）**　[University of Washington，Physics 431，The Hall Effect](https://courses.washington.edu/phys431/hall_effect/hall_effect.php)。"
+  },
+  "hysteresis_memory_identification": {
+    "title": "History Dependence and Relaxation Identification in Magnetic Hysteresis",
+    "scientific_background": "## 科学问题\n\nDetermine the quantitative magnetic response of the specimen under the available field histories.\n\n### 实验出处与参考文献\n\n早期任务卡（`e3a3c62`）提到 Preisach 理论，未指定篇目。第一篇提出经典磁滞模型，第二篇综述磁性材料的磁滞建模。任务以有限个具有切换记忆的单元表示路径依赖，时间尺度由项目设置。\n\n- **补充论文**　Preisach（1935），[Über die magnetische Nachwirkung](https://doi.org/10.1007/bf01349418)，*Zeitschrift für Physik*。\n- **补充论文**　Mörée & Leijon（2023），[Review of Hysteresis Models for Magnetic Materials](https://doi.org/10.3390/en16093908)，*Energies*。"
+  },
+  "isopentyl_acetate_prep": {
+    "title": "Isopentyl Acetate Synthesis and Purification",
+    "scientific_background": "## 科学问题\n\nPrepare actual isopentyl acetate from the finite acid/alcohol feed. The retained pooled product must have ester purity >=96 wt%, ester molar yield >=60% of original feed alcohol, acid value <=1 mgKOH/g, water <=0.30 wt%, and mass >=10 g. Leave the still heater off.\n\n### 实验出处与参考文献\n\n论文提供乙酸异戊酯合成的教学实例。原实验讲义涵盖反应和后处理，任务对洗涤、干燥和分馏作了简化，并加入混配成品的定量要求。\n\n- **补充论文**　Wang & Rai（2024），[Incorporating Green Chemistry into Undergraduate Organic Chemistry Laboratory: Synthesis of Banana Oil](https://doi.org/10.12691/wjce-12-2-1)，*World Journal of Chemical Education*。\n- **原调研教材或讲义（`10c54a8`）**　[Chemistry LibreTexts，Synthesis of Isopentyl Acetate](https://chem.libretexts.org/Ancillary_Materials/Laboratory_Experiments/Wet_Lab_Experiments/Organic_Chemistry_Labs/Experiments/5%3A_Synthesis_of_Isopentyl_Acetate_%28Experiment%29)。"
+  },
+  "isotope_flux_identification": {
+    "title": "Metabolic Pathway and Recycling Flux Identification by Carbon Isotope Tracing",
+    "scientific_background": "## 科学问题\n\nDetermine oxidative branch flux and the quantitative isotope-distribution response of the supplied carbon-labeling specimen.\n\n### 实验出处与参考文献\n\n两篇文献分别介绍碳同位素代谢流分析与示踪实验设计。任务用受限代谢网络研究支路通量和标记分布，未采用特定细胞系的实测数据。\n\n- **原调研论文（`e3a3c62`）**　Antoniewicz（2018），[A guide to 13C metabolic flux analysis for the cancer biologist](https://doi.org/10.1038/s12276-018-0060-y)，*Experimental & Molecular Medicine*。\n- **原调研论文（`e3a3c62`）**　Beyß 等（2021），[Robustifying Experimental Tracer Design for 13C-Metabolic Flux Analysis](https://doi.org/10.3389/fbioe.2021.685323)，*Frontiers in Bioengineering and Biotechnology*。"
+  },
+  "membrane_transport_identification": {
+    "title": "Membrane Transport Parameter and Pressure History Identification",
+    "scientific_background": "## 科学问题\n\nDetermine quantitative collected-water and permeate-conductivity relationships for the membrane under the available operating histories.\n\n### 实验出处与参考文献\n\n综述给出膜传输的溶解扩散框架。任务同时考察产水量和透过液电导，膜面浓差极化与历史效应采用简化描述。\n\n- **补充论文**　Wijmans & Baker（1995），[The solution-diffusion model: a review](https://doi.org/10.1016/0376-7388(95)00102-i)，*Journal of Membrane Science*。\n- **原调研教材或讲义（`e3a3c62`）**　[MIT 2.500，Membrane Processes](https://ocw.mit.edu/courses/2-500-desalination-and-water-purification-spring-2009/5e2210679016a54e809d4c6029945534_MIT2_500s09_read19.pdf)。"
+  },
+  "michelson_refractivity_identification": {
+    "title": "Gas Refractivity Identification by Michelson Interferometry",
+    "scientific_background": "## 科学问题\n\nDetermine a quantitative fringe-count relationship for the gas-cell apparatus over its controllable domain.\n\n### 实验出处与参考文献\n\n论文使用法布里–珀罗折射仪，原任务卡仅借鉴其中的压力形变机制。迈克耳孙气室的条纹计数方法见下列大学实验讲义。\n\n- **原调研论文（`52f867b`）**　Forssén 等（2024），[Demonstration of a Transportable Fabry–Pérot Refractometer by a Ring-Type Comparison of Dead-Weight Pressure Balances at Four European National Metrology Institutes](https://doi.org/10.3390/s24010007)，*Sensors*。\n- **补充教材或讲义**　[University of Maryland，M3-06，Michelson Interferometer – Gas Cell](https://lecdem.physics.umd.edu/m/m3/1960-m3-06.html)。"
+  },
+  "nmr_mixture_identification": {
+    "title": "Mixture Deconvolution and Spin Network Identification by NMR Spectroscopy",
+    "scientific_background": "## 科学问题\n\nDetermine quantitative six-window NMR signal relationships for the specimen under the available acquisition settings.\n\n### 实验出处与参考文献\n\n论文展示利用弛豫差异区分混合物信号。任务仅以六个信号窗口表达采集条件对信号的影响，未复现完整的脉冲序列。\n\n- **原调研论文（`e3a3c62`）**　Smith 等（2022），[Giving Pure Shift NMR Spectroscopy a REST — Ultrahigh-Resolution Mixture Analysis](https://doi.org/10.1021/acs.analchem.2c02411)，*Analytical Chemistry*。\n- **原调研教材或讲义（`e3a3c62`）**　[University of Cambridge，James Keeler，《Understanding NMR Spectroscopy》第 8 章，Relaxation](https://www-keeler.ch.cam.ac.uk/lectures/understanding/chapter_8.pdf)。"
+  },
+  "opamp_distortion_diagnosis": {
+    "title": "Nonlinear Distortion and Fault Diagnosis in Operational Amplifiers",
+    "scientific_background": "## 科学问题\n\nDetermine quantitative original small-signal gain and phase relationships of the amplifier, and restore the actual apparatus to its specified working condition.\n\n### 实验出处与参考文献\n\n论文讨论压摆率引起的运放失真。原实验课程涵盖增益、带宽、压摆率与饱和，任务另外要求定位故障并验证修复。\n\n- **补充论文**　Allen（1977），[Slew induced distortion in operational amplifiers](https://doi.org/10.1109/jssc.1977.1050838)，*IEEE Journal of Solid-State Circuits*。\n- **原调研教材或讲义（`52f867b`）**　[MIT 6.101，Lab 4，运算放大器的增益、带宽与失真](https://ocw.mit.edu/courses/6-101-introductory-analog-electronics-laboratory-spring-2007/resources/lab4/)。"
+  },
+  "ph_meter_fault": {
+    "title": "pH Meter Calibration Fault Diagnosis and Measurement Correction",
+    "scientific_background": "## 科学问题\n\nDiagnose the original pH-meter calibration, quantify its response over pH 4..10, and report the corrected pH of the unknown sample.\n\n### 实验出处与参考文献\n\nIUPAC 建议书说明 pH 标准、校准与测量程序。任务以标准缓冲液的响应评估斜率和偏置，故障类型由项目设定。\n\n- **补充论文**　Buck 等（2002），[Measurement of pH. Definition, standards, and procedures (IUPAC Recommendations 2002)](https://doi.org/10.1351/pac200274112169)，*Pure and Applied Chemistry*。"
+  },
+  "photoelectric_effect_identification": {
+    "title": "Photoelectric Parameter Identification via Stopping-Potential Measurements",
+    "scientific_background": "## 科学问题\n\nDetermine a quantitative stopping-potential relationship of the supplied photoemission apparatus over its available controls.\n\n### 实验出处与参考文献\n\nMillikan 的光电实验测量遏止电势与光频率的关系。任务通过光源与电学读数辨识等效响应，仪器偏差由项目模拟。\n\n- **补充论文**　Millikan（1916），[A Direct Photoelectric Determination of Planck’s h](https://doi.org/10.1103/physrev.7.355)，*Physical Review*。"
+  },
+  "powder_lattice_identification": {
+    "title": "Lattice Parameter and Symmetry Identification by Powder Diffraction",
+    "scientific_background": "## 科学问题\n\nDetermine a quantitative reciprocal-lattice metric and reflection-selection relationship from the powder diffraction measurements.\n\n### 实验出处与参考文献\n\n经典论文给出晶面反射与衍射条件的关系。粉末峰索引和结构因子见下列原教材，候选晶格与反射选择范围由项目限定。\n\n- **补充论文**　Bragg & Bragg（1913），[The reflection of X-rays by crystals](https://doi.org/10.1098/rspa.1913.0040)，*Proceedings of the Royal Society of London A*。\n- **原调研教材或讲义（`e3a3c62`）**　[University of Cambridge，DoITPoMS，Powder Diffraction](https://www.doitpoms.ac.uk/tlplib/xray-diffraction/powder.php)。"
+  },
+  "protein_working_solution_prep": {
+    "title": "Bovine Serum Albumin Working Solution Preparation and Concentration Validation",
+    "scientific_background": "## 科学问题\n\nPrepare a homogeneous BSA working solution at the displayed concentration target and 10.00 mL using the supplied stock, certified reference and instruments.\n\n### 实验出处与参考文献\n\nBradford 原文给出蛋白质与染料结合的定量方法。任务结合移液校准、标准曲线和 BSA 储备液测定，再要求制备实际工作液。\n\n- **补充论文**　Bradford（1976），[A rapid and sensitive method for the quantitation of microgram quantities of protein utilizing the principle of protein-dye binding](https://doi.org/10.1016/0003-2697(76)90527-3)，*Analytical Biochemistry*。\n- **原调研教材或讲义（`e3a3c62`）**　[MIT 5.301，Protein Assays and Error Analysis](https://ocw.mit.edu/courses/5-301-chemistry-laboratory-techniques-january-iap-2012/pages/labs/biochemistry/)。"
+  },
+  "rc_circuit_fault": {
+    "title": "RC Circuit Fault Diagnosis and Repair Validation",
+    "scientific_background": "## 科学问题\n\nDiagnose the original RC circuit, quantify capacitance, leakage current and parasitic measurement or connector effects, and restore the actual circuit to its healthy operating state.\n\n### 实验出处与参考文献\n\n两篇论文分别讨论电容放电时间与绝缘漏电。任务将电容、漏电和测量支路置于同一诊断环境，未假定某种具体材料缺陷。\n\n- **补充论文**　Cleveland & Hirschi（1979），[Discharge time for a capacitor](https://doi.org/10.1119/1.11927)，*American Journal of Physics*。\n- **补充论文**　Teverovsky（2014），[Insulation Resistance and Leakage Currents in Low-Voltage Ceramic Capacitors With Cracks](https://doi.org/10.1109/tcpmt.2014.2318178)，*IEEE Transactions on Components, Packaging and Manufacturing Technology*。"
+  },
+  "reactor_mixing_diagnosis": {
+    "title": "Fault Diagnosis in Nonideal Mixing Reactors",
+    "scientific_background": "## 科学问题\n\nDiagnose the original reactor modules, determine quantitative reaction and effluent relationships, and restore actual healthy operation.\n\n### 实验出处与参考文献\n\nDanckwerts 的停留时间分布方法为示踪响应分析提供依据。任务把有限交换与反应结合，以诊断偏离理想混合的原因。\n\n- **补充论文**　Danckwerts（1953），[Continuous Flow Systems. Distribution of Residence Times](https://doi.org/10.1016/0009-2509(53)80001-1)，*Chemical Engineering Science*。\n- **原调研教材或讲义（`e3a3c62`）**　[University of Michigan，Fogler，《Elements of Chemical Reaction Engineering》第 18 章，非理想反应器（第六版章节摘要）](https://websites.umich.edu/elements/6e/18chap/summary.html)。"
+  },
+  "recrystallization_prep": {
+    "title": "Naphthalene Purification by Recrystallization and Product Validation",
+    "scientific_background": "## 科学问题\n\nPrepare a crystalline target product from the finite 2 g impure feed: chromatographic target purity >=0.985, target recovery >=0.60 of original target, residual preparation solvent mass fraction <=0.002, and total preparation solvent <=18 mL.\n\n### 实验出处与参考文献\n\n论文讨论如何通过小试选择重结晶溶剂。任务把溶解、析晶和固体纯化与成品回收、残溶检测关联起来。\n\n- **补充论文**　Baumann（1979），[Solvent selection for recrystallization: An undergraduate organic experiment](https://doi.org/10.1021/ed056p64)，*Journal of Chemical Education*。\n- **原调研教材或讲义（`e3a3c62`）**　[MIT 5.301，Purification of Solids by Recrystallization](https://ocw.mit.edu/courses/5-301-chemistry-laboratory-techniques-january-iap-2012/pages/labs/recrystallization-and-single-crystal/)。"
+  },
+  "refraction": {
+    "title": "Refractive Index and Dispersion Identification in Optical Media",
+    "scientific_background": "## 科学问题\n\nDetermine the refractive-index relationship of the supplied medium at the available wavelengths.\n\n### 实验出处与参考文献\n\n论文讨论折射率数据的色散拟合。任务由入射角和折射角估算不同波长下的折射率，未要求采用该文的特定拟合公式。\n\n- **补充论文**　Tatian（1984），[Fitting refractive-index data with the Sellmeier dispersion formula](https://doi.org/10.1364/ao.23.004477)，*Applied Optics*。"
+  },
+  "resistivity_interface_identification": {
+    "title": "Subsurface Interface Identification by DC Resistivity Sounding",
+    "scientific_background": "## 科学问题\n\nDetermine a quantitative electrical transfer relationship across the available electrode geometries and signed currents.\n\n### 实验出处与参考文献\n\n早期任务卡（`e3a3c62`）列出 UBC 的直流电法课程，下面补列同校相关章节。Wenner 给出四电极测量大地电阻率的方法。任务通过改变电极几何考察地下界面影响，限定地层模型用于教学反演。\n\n- **补充论文**　Wenner（1916），[A method of measuring earth resistivity](https://doi.org/10.6028/bulletin.282)，*Bulletin of the Bureau of Standards*。\n- **补充教材或讲义**　[University of British Columbia，DC Methods，四电极测量与视电阻率](https://www.eoas.ubc.ca/courses/eosc350/content/methods/meth_1/measurements.htm)。"
+  },
+  "restriction_map_identification": {
+    "title": "Circular DNA Restriction Map Reconstruction",
+    "scientific_background": "## 科学问题\n\nDetermine total DNA length and the circular enzyme-site map, including the composition of unresolved parent-fragment bands.\n\n### 实验出处与参考文献\n\n经典研究展示由限制性切割片段建立环状 DNA 图谱的方法。任务使用合成的片段和条带数据，另行模拟重叠条带的辨识问题。\n\n- **补充论文**　Danna 等（1973），[Studies of Simian Virus 40 DNA. VII. A Cleavage Map of the SV40 Genome](https://doi.org/10.1016/0022-2836(73)90122-8)，*Journal of Molecular Biology*。"
+  },
+  "solid_state_spinel_preparation": {
+    "title": "Solid-State Spinel Preparation and Phase Verification",
+    "scientific_background": "## 科学问题\n\n1.8要求真实合格产品，并提交制造工况迁移response_model：输入temperature1_c,hours1,temperature2_c,hours2，预测新鲜活性化学计量粉末的spinel_fraction。比表面积仍验实际成品，不再要求其全域函数。温域1150..1400C、每段.25..4h，实际炉控可观测；L1段序可交换、L3携带产物层历史。不是要求提交实验步骤或证据。\n\n真实保留MgAl2O4粉末需同时满足质量、物相与比表面积规格。L1为Arrhenius反应与不可逆粗化，反应/粗化活化能均为局内未知量；L3为温度相关产物层输运阻力，dh/dt=k(T)/(1+2b(T)h)，阻力和反应具有不同的温度激活。跨温程传递的是已有反应进度，不能把研磨或改温度当作重置。相同热程L3不比L1更快；固定温度系数或单一累计热剂量不能解释不同温度数据。\n\n反应/产物层串联阻力与Arrhenius温度依赖是固相反应的机理启发约化；不引入虚构稳定中间相或MgO挥发。MgO+Al2O3→MgAl2O4质量守恒。当前参数是可行工艺代理先验，不宣称拟合真实商业粉末。高温提高反应也加速粗化，过热后不能靠回读或研磨修复表面积。\n\n### 实验出处与参考文献\n\n论文研究镁铝尖晶石固相生成动力学。任务用简化反应与粗化过程连接两段热史、物相含量和比表面积，未对商业粉体作标定。\n\n- **补充论文**　Sinhamahapatra 等（2016），[Kinetic modelling of solid state magnesium aluminate spinel formation and its validation](https://doi.org/10.1016/j.ceramint.2016.03.017)，*Ceramics International*。"
+  },
+  "spectral_mixture_prep": {
+    "title": "Two-Component Mixture Preparation under Spectroscopic Constraints",
+    "scientific_background": "## 科学问题\n\nPrepare a homogeneous 100 mL mixture of teaching absorbers A and B meeting both displayed target concentrations in 0.25..0.60 mmol/L using the supplied stocks, certified standards and photometer.\n\n### 实验出处与参考文献\n\n论文讨论双组分混合物分光光度分析的灵敏度。任务结合不同波长的吸光度与稀释记录估计组成，再考察实际配制结果。\n\n- **补充论文**　Moskvin 等（1968），[Sensitivity of spectrophotometric analysis of two-component mixtures](https://doi.org/10.1007/bf00659218)，*Journal of Applied Spectroscopy*。"
+  },
+  "string_resonance_identification": {
+    "title": "String Linear Density Identification by Standing-Wave Resonance",
+    "scientific_background": "## 科学问题\n\nDetermine the specimen linear density and the quantitative displacement profiles under the available driven conditions.\n\n### 实验出处与参考文献\n\n论文给出振动弦的实验实例。任务通过改变张力、弦长与驱动频率观察共振和位移分布，加入双相位读数。\n\n- **补充论文**　Maxwell & Green（1949），[The Vibrating String Experiment](https://doi.org/10.1119/1.1989674)，*American Journal of Physics*。"
+  },
+  "thermal_conductivity_identification": {
+    "title": "Metal Rod Thermal Conductivity Identification by Steady-State Conduction",
+    "scientific_background": "## 科学问题\n\nDetermine the quantitative steady temperature relationship along the supplied rod over the available heating powers.\n\n### 实验出处与参考文献\n\n论文介绍利用温度传感器测定金属热导率。任务以多点稳态温度剖面和加热功率辨识杆内导热关系。\n\n- **补充论文**　Damaira 等（2024），[Thermal conductivity measurement experiment of metal using heat sensor and Arduino](https://doi.org/10.1088/1742-6596/2684/1/012006)，*Journal of Physics: Conference Series*。"
+  },
+  "titration": {
+    "title": "Unknown Acid System and Parameter Identification by Potentiometric Titration",
+    "scientific_background": "## 科学问题\n\nDetermine a quantitative pH relationship for titration of the supplied sample with standardized titrant.\n\n### 实验出处与参考文献\n\nGran 的论文讨论从电位滴定数据确定等当点。任务关注加入标准滴定液后整条 pH 曲线的变化，不限定使用 Gran 作图法。\n\n- **补充论文**　Gran（1952），[Determination of the equivalence point in potentiometric titrations. Part II](https://doi.org/10.1039/an9527700661)，*The Analyst*。"
+  },
+  "venturi_meter_fault_diagnosis": {
+    "title": "Pressure Measurement Fault Diagnosis in Venturi Flowmeters",
+    "scientific_background": "## 科学问题\n\nDiagnose and restore a Venturi pressure measurement channel using independent pressure and flow instruments. Report the original fault, flow-pressure calibration, equilibrium transfer curve and response time. Restore the actual healthy channel.\n\n### 实验出处与参考文献\n\n论文考察文丘里管几何与流出系数。任务将差压读数与独立集液计时结果对照，另设测压通道的故障和修复。\n\n- **补充论文**　Reader-Harris 等（2001），[Discharge coefficients of Venturi tubes with standard and non-standard convergent angles](https://doi.org/10.1016/s0955-5986(01)00007-3)，*Flow Measurement and Instrumentation*。"
+  },
+  "viscoelastic_recovery_identification": {
+    "title": "Viscoelastic Constitutive Identification from Creep and Recovery",
+    "scientific_background": "## 科学问题\n\nDetermine the quantitative mechanical displacement relationship of the supplied specimen under the available load histories.\n\n### 实验出处与参考文献\n\n论文研究蠕变模型的正反问题。任务通过加载、卸载与恢复历程辨识多个延迟响应，载荷历史叠加的原教学依据见下列讲义。\n\n- **补充论文**　Itou 等（2024），[Forward and inverse problems for creep models in viscoelasticity](https://doi.org/10.1098/rsta.2023.0295)，*Philosophical Transactions of the Royal Society A: Mathematical, Physical and Engineering Sciences*。\n- **原调研教材或讲义（`e3a3c62`）**　[MIT，David Roylance，《Engineering Viscoelasticity》（2001），第 4 节及习题 8–11](https://web.mit.edu/course/3/3.11/www/modules/visco.pdf)。"
+  }
+}

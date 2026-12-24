@@ -1,0 +1,926 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    doc = "Investor-review overlay. References the scoring layout and adds cameras, a cinematic light rig, and a decorative cyclorama. No physics or material changes to the formal layout."
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "World"
+(
+    references = @refraction_scene_layout.usda@</World>
+)
+{
+    def Scope "ReviewLayer"
+    {
+        def Camera "OverviewCamera"
+        {
+            float2 clippingRange = (0.0100, 100.0000)
+            float focalLength = 40
+            float focusDistance = -1
+            float fStop = 5.6
+            float horizontalAperture = 20.955
+            float verticalAperture = 15.290624
+            matrix4d xformOp:transform = ( (0.7348034446, 0.6782801027, -0.0000000000, 0), (-0.2259327614, 0.2447604915, 0.9428927241, 0), (0.6395453738, -0.6928408216, 0.3330965488, 0), (2.400000, -2.600000, 1.800000, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+
+        def Camera "CloseupCamera"
+        {
+            float2 clippingRange = (0.0100, 100.0000)
+            float focalLength = 65
+            float focusDistance = 1.25
+            float fStop = 2.8
+            float horizontalAperture = 20.955
+            float verticalAperture = 15.290624
+            matrix4d xformOp:transform = ( (0.7633862854, 0.6459422415, -0.0000000000, 0), (-0.1650252141, 0.1950297985, 0.9668143857, 0), (0.6245062514, -0.7380528425, 0.2554798301, 0), (1.100000, -1.300000, 1.100000, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+
+        def Camera "InstrumentsCamera"
+        {
+            float2 clippingRange = (0.0100, 100.0000)
+            float focalLength = 55
+            float focusDistance = 1.25
+            float fStop = 2.8
+            float horizontalAperture = 20.955
+            float verticalAperture = 15.290624
+            matrix4d xformOp:transform = ( (0.8944271910, 0.4472135955, -0.0000000000, 0), (-0.0829781355, 0.1659562710, 0.9826358151, 0), (0.4394480959, -0.8788961919, 0.1855447516, 0), (0.900000, -1.800000, 1.000000, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+    }
+
+    def Scope "DemoLighting"
+    {
+        def DomeLight "Sky"
+        {
+            color3f inputs:color = (0.98, 0.99, 1.0)
+            float inputs:intensity = 800
+        }
+
+        def RectLight "Key"
+        {
+            color3f inputs:color = (1.0, 0.93, 0.82)
+            float inputs:height = 1.0000
+            float inputs:intensity = 3200
+            float inputs:width = 1.5000
+            double3 xformOp:translate = (1.2000, -1.1000, 2.0100)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def RectLight "Rim"
+        {
+            color3f inputs:color = (0.68, 0.82, 1.0)
+            float inputs:height = 0.7000
+            float inputs:intensity = 2200
+            float inputs:width = 1.0000
+            double3 xformOp:translate = (-1.1000, 0.9000, 1.7100)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+
+    def Scope "Backdrop"
+    {
+        def Material "BackdropSurface"
+        {
+            token outputs:surface.connect = </World/Backdrop/BackdropSurface/BackdropShader.outputs:surface>
+
+            def Shader "BackdropShader"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.08, 0.08, 0.1)
+                float inputs:metallic = 0.0
+                float inputs:roughness = 0.75
+                token outputs:surface
+            }
+        }
+
+        def Material "FloorSurface"
+        {
+            token outputs:surface.connect = </World/Backdrop/FloorSurface/FloorShader.outputs:surface>
+
+            def Shader "FloorShader"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.12, 0.12, 0.14)
+                float inputs:metallic = 0.0
+                float inputs:roughness = 0.85
+                token outputs:surface
+            }
+        }
+
+        def Material "CabinetSurface"
+        {
+            token outputs:surface.connect = </World/Backdrop/CabinetSurface/CabinetShader.outputs:surface>
+
+            def Shader "CabinetShader"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.16, 0.23, 0.27)
+                float inputs:metallic = 0.15
+                float inputs:roughness = 0.36
+                token outputs:surface
+            }
+        }
+        def Material "HardwareSurface"
+        {
+            token outputs:surface.connect = </World/Backdrop/HardwareSurface/HardwareShader.outputs:surface>
+
+            def Shader "HardwareShader"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.55, 0.59, 0.62)
+                float inputs:metallic = 0.85
+                float inputs:roughness = 0.24
+                token outputs:surface
+            }
+        }
+
+        def Cube "Ground"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (0.000000, 0.000000, -0.010000)
+            double3 xformOp:scale = (11.200000, 7.950000, 0.020000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/FloorSurface>
+        }
+
+        def Cube "TopPlateSupport"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (0.000000, 0.215000, 0.739000)
+            double3 xformOp:scale = (0.040000, 0.030000, 0.458000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/CabinetSurface>
+        }
+
+        def Cube "BackWall"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (0.000000, 0.625000, 1.355000)
+            double3 xformOp:scale = (11.200000, 0.020000, 2.710000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/BackdropSurface>
+        }
+
+        def Xform "BenchCabinet"
+        {
+        def Cube "ToePlinth"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (0.000000, 0.015000, 0.027500)
+            double3 xformOp:scale = (4.060000, 0.790000, 0.055000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/CabinetSurface>
+        }
+        def Cube "Bottom"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (0.000000, 0.006000, 0.061000)
+            double3 xformOp:scale = (4.100000, 0.838000, 0.012000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/CabinetSurface>
+        }
+        def Cube "Top"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (0.000000, 0.006000, 0.464000)
+            double3 xformOp:scale = (4.100000, 0.838000, 0.012000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/CabinetSurface>
+        }
+        def Cube "Back"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (0.000000, 0.419000, 0.262500)
+            double3 xformOp:scale = (4.100000, 0.012000, 0.391000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/CabinetSurface>
+        }
+        def Cube "Side0"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (-2.044000, 0.000000, 0.262500)
+            double3 xformOp:scale = (0.012000, 0.826000, 0.391000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/CabinetSurface>
+        }
+        def Cube "Side1"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (-1.464286, 0.000000, 0.262500)
+            double3 xformOp:scale = (0.012000, 0.826000, 0.391000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/CabinetSurface>
+        }
+        def Cube "Side2"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (-0.878571, 0.000000, 0.262500)
+            double3 xformOp:scale = (0.012000, 0.826000, 0.391000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/CabinetSurface>
+        }
+        def Cube "Side3"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (-0.292857, 0.000000, 0.262500)
+            double3 xformOp:scale = (0.012000, 0.826000, 0.391000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/CabinetSurface>
+        }
+        def Cube "Side4"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (0.292857, 0.000000, 0.262500)
+            double3 xformOp:scale = (0.012000, 0.826000, 0.391000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/CabinetSurface>
+        }
+        def Cube "Side5"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (0.878571, 0.000000, 0.262500)
+            double3 xformOp:scale = (0.012000, 0.826000, 0.391000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/CabinetSurface>
+        }
+        def Cube "Side6"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (1.464286, 0.000000, 0.262500)
+            double3 xformOp:scale = (0.012000, 0.826000, 0.391000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/CabinetSurface>
+        }
+        def Cube "Side7"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (2.044000, 0.000000, 0.262500)
+            double3 xformOp:scale = (0.012000, 0.826000, 0.391000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/CabinetSurface>
+        }
+        def Cube "Drawer0"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (-1.757143, -0.419000, 0.405500)
+            double3 xformOp:scale = (0.555714, 0.012000, 0.099000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/CabinetSurface>
+        }
+        def Cube "Door0"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (-1.757143, -0.419000, 0.210000)
+            double3 xformOp:scale = (0.555714, 0.012000, 0.280000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/CabinetSurface>
+        }
+        def Cube "Shelf0"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (-1.757143, 0.006500, 0.347000)
+            double3 xformOp:scale = (0.561714, 0.813000, 0.012000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/CabinetSurface>
+        }
+        def Cube "DrawerHandle0"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (-1.757143, -0.443000, 0.405500)
+            double3 xformOp:scale = (0.090000, 0.008000, 0.008000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/HardwareSurface>
+        }
+        def Cube "DrawerHandleMount0_0"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (-1.795143, -0.432000, 0.405500)
+            double3 xformOp:scale = (0.008000, 0.014000, 0.008000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/HardwareSurface>
+        }
+        def Cube "DrawerHandleMount0_1"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (-1.719143, -0.432000, 0.405500)
+            double3 xformOp:scale = (0.008000, 0.014000, 0.008000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/HardwareSurface>
+        }
+        def Cube "DoorHandle0"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (-1.757143, -0.443000, 0.318000)
+            double3 xformOp:scale = (0.090000, 0.008000, 0.008000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/HardwareSurface>
+        }
+        def Cube "DoorHandleMount0_0"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (-1.795143, -0.432000, 0.318000)
+            double3 xformOp:scale = (0.008000, 0.014000, 0.008000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/HardwareSurface>
+        }
+        def Cube "DoorHandleMount0_1"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (-1.719143, -0.432000, 0.318000)
+            double3 xformOp:scale = (0.008000, 0.014000, 0.008000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/HardwareSurface>
+        }
+        def Cube "Drawer1"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (-1.171429, -0.419000, 0.405500)
+            double3 xformOp:scale = (0.555714, 0.012000, 0.099000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/CabinetSurface>
+        }
+        def Cube "Door1"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (-1.171429, -0.419000, 0.210000)
+            double3 xformOp:scale = (0.555714, 0.012000, 0.280000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/CabinetSurface>
+        }
+        def Cube "Shelf1"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (-1.171429, 0.006500, 0.347000)
+            double3 xformOp:scale = (0.561714, 0.813000, 0.012000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/CabinetSurface>
+        }
+        def Cube "DrawerHandle1"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (-1.171429, -0.443000, 0.405500)
+            double3 xformOp:scale = (0.090000, 0.008000, 0.008000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/HardwareSurface>
+        }
+        def Cube "DrawerHandleMount1_0"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (-1.209429, -0.432000, 0.405500)
+            double3 xformOp:scale = (0.008000, 0.014000, 0.008000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/HardwareSurface>
+        }
+        def Cube "DrawerHandleMount1_1"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (-1.133429, -0.432000, 0.405500)
+            double3 xformOp:scale = (0.008000, 0.014000, 0.008000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/HardwareSurface>
+        }
+        def Cube "DoorHandle1"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (-1.171429, -0.443000, 0.318000)
+            double3 xformOp:scale = (0.090000, 0.008000, 0.008000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/HardwareSurface>
+        }
+        def Cube "DoorHandleMount1_0"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (-1.209429, -0.432000, 0.318000)
+            double3 xformOp:scale = (0.008000, 0.014000, 0.008000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/HardwareSurface>
+        }
+        def Cube "DoorHandleMount1_1"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (-1.133429, -0.432000, 0.318000)
+            double3 xformOp:scale = (0.008000, 0.014000, 0.008000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/HardwareSurface>
+        }
+        def Cube "Drawer2"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (-0.585714, -0.419000, 0.405500)
+            double3 xformOp:scale = (0.555714, 0.012000, 0.099000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/CabinetSurface>
+        }
+        def Cube "Door2"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (-0.585714, -0.419000, 0.210000)
+            double3 xformOp:scale = (0.555714, 0.012000, 0.280000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/CabinetSurface>
+        }
+        def Cube "Shelf2"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (-0.585714, 0.006500, 0.347000)
+            double3 xformOp:scale = (0.561714, 0.813000, 0.012000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/CabinetSurface>
+        }
+        def Cube "DrawerHandle2"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (-0.585714, -0.443000, 0.405500)
+            double3 xformOp:scale = (0.090000, 0.008000, 0.008000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/HardwareSurface>
+        }
+        def Cube "DrawerHandleMount2_0"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (-0.623714, -0.432000, 0.405500)
+            double3 xformOp:scale = (0.008000, 0.014000, 0.008000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/HardwareSurface>
+        }
+        def Cube "DrawerHandleMount2_1"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (-0.547714, -0.432000, 0.405500)
+            double3 xformOp:scale = (0.008000, 0.014000, 0.008000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/HardwareSurface>
+        }
+        def Cube "DoorHandle2"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (-0.585714, -0.443000, 0.318000)
+            double3 xformOp:scale = (0.090000, 0.008000, 0.008000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/HardwareSurface>
+        }
+        def Cube "DoorHandleMount2_0"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (-0.623714, -0.432000, 0.318000)
+            double3 xformOp:scale = (0.008000, 0.014000, 0.008000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/HardwareSurface>
+        }
+        def Cube "DoorHandleMount2_1"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (-0.547714, -0.432000, 0.318000)
+            double3 xformOp:scale = (0.008000, 0.014000, 0.008000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/HardwareSurface>
+        }
+        def Cube "Drawer3"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (-0.000000, -0.419000, 0.405500)
+            double3 xformOp:scale = (0.555714, 0.012000, 0.099000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/CabinetSurface>
+        }
+        def Cube "Door3"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (-0.000000, -0.419000, 0.210000)
+            double3 xformOp:scale = (0.555714, 0.012000, 0.280000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/CabinetSurface>
+        }
+        def Cube "Shelf3"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (-0.000000, 0.006500, 0.347000)
+            double3 xformOp:scale = (0.561714, 0.813000, 0.012000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/CabinetSurface>
+        }
+        def Cube "DrawerHandle3"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (-0.000000, -0.443000, 0.405500)
+            double3 xformOp:scale = (0.090000, 0.008000, 0.008000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/HardwareSurface>
+        }
+        def Cube "DrawerHandleMount3_0"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (-0.038000, -0.432000, 0.405500)
+            double3 xformOp:scale = (0.008000, 0.014000, 0.008000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/HardwareSurface>
+        }
+        def Cube "DrawerHandleMount3_1"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (0.038000, -0.432000, 0.405500)
+            double3 xformOp:scale = (0.008000, 0.014000, 0.008000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/HardwareSurface>
+        }
+        def Cube "DoorHandle3"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (-0.000000, -0.443000, 0.318000)
+            double3 xformOp:scale = (0.090000, 0.008000, 0.008000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/HardwareSurface>
+        }
+        def Cube "DoorHandleMount3_0"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (-0.038000, -0.432000, 0.318000)
+            double3 xformOp:scale = (0.008000, 0.014000, 0.008000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/HardwareSurface>
+        }
+        def Cube "DoorHandleMount3_1"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (0.038000, -0.432000, 0.318000)
+            double3 xformOp:scale = (0.008000, 0.014000, 0.008000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/HardwareSurface>
+        }
+        def Cube "Drawer4"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (0.585714, -0.419000, 0.405500)
+            double3 xformOp:scale = (0.555714, 0.012000, 0.099000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/CabinetSurface>
+        }
+        def Cube "Door4"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (0.585714, -0.419000, 0.210000)
+            double3 xformOp:scale = (0.555714, 0.012000, 0.280000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/CabinetSurface>
+        }
+        def Cube "Shelf4"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (0.585714, 0.006500, 0.347000)
+            double3 xformOp:scale = (0.561714, 0.813000, 0.012000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/CabinetSurface>
+        }
+        def Cube "DrawerHandle4"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (0.585714, -0.443000, 0.405500)
+            double3 xformOp:scale = (0.090000, 0.008000, 0.008000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/HardwareSurface>
+        }
+        def Cube "DrawerHandleMount4_0"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (0.547714, -0.432000, 0.405500)
+            double3 xformOp:scale = (0.008000, 0.014000, 0.008000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/HardwareSurface>
+        }
+        def Cube "DrawerHandleMount4_1"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (0.623714, -0.432000, 0.405500)
+            double3 xformOp:scale = (0.008000, 0.014000, 0.008000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/HardwareSurface>
+        }
+        def Cube "DoorHandle4"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (0.585714, -0.443000, 0.318000)
+            double3 xformOp:scale = (0.090000, 0.008000, 0.008000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/HardwareSurface>
+        }
+        def Cube "DoorHandleMount4_0"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (0.547714, -0.432000, 0.318000)
+            double3 xformOp:scale = (0.008000, 0.014000, 0.008000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/HardwareSurface>
+        }
+        def Cube "DoorHandleMount4_1"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (0.623714, -0.432000, 0.318000)
+            double3 xformOp:scale = (0.008000, 0.014000, 0.008000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/HardwareSurface>
+        }
+        def Cube "Drawer5"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (1.171429, -0.419000, 0.405500)
+            double3 xformOp:scale = (0.555714, 0.012000, 0.099000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/CabinetSurface>
+        }
+        def Cube "Door5"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (1.171429, -0.419000, 0.210000)
+            double3 xformOp:scale = (0.555714, 0.012000, 0.280000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/CabinetSurface>
+        }
+        def Cube "Shelf5"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (1.171429, 0.006500, 0.347000)
+            double3 xformOp:scale = (0.561714, 0.813000, 0.012000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/CabinetSurface>
+        }
+        def Cube "DrawerHandle5"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (1.171429, -0.443000, 0.405500)
+            double3 xformOp:scale = (0.090000, 0.008000, 0.008000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/HardwareSurface>
+        }
+        def Cube "DrawerHandleMount5_0"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (1.133429, -0.432000, 0.405500)
+            double3 xformOp:scale = (0.008000, 0.014000, 0.008000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/HardwareSurface>
+        }
+        def Cube "DrawerHandleMount5_1"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (1.209429, -0.432000, 0.405500)
+            double3 xformOp:scale = (0.008000, 0.014000, 0.008000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/HardwareSurface>
+        }
+        def Cube "DoorHandle5"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (1.171429, -0.443000, 0.318000)
+            double3 xformOp:scale = (0.090000, 0.008000, 0.008000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/HardwareSurface>
+        }
+        def Cube "DoorHandleMount5_0"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (1.133429, -0.432000, 0.318000)
+            double3 xformOp:scale = (0.008000, 0.014000, 0.008000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/HardwareSurface>
+        }
+        def Cube "DoorHandleMount5_1"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (1.209429, -0.432000, 0.318000)
+            double3 xformOp:scale = (0.008000, 0.014000, 0.008000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/HardwareSurface>
+        }
+        def Cube "Drawer6"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (1.757143, -0.419000, 0.405500)
+            double3 xformOp:scale = (0.555714, 0.012000, 0.099000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/CabinetSurface>
+        }
+        def Cube "Door6"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (1.757143, -0.419000, 0.210000)
+            double3 xformOp:scale = (0.555714, 0.012000, 0.280000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/CabinetSurface>
+        }
+        def Cube "Shelf6"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (1.757143, 0.006500, 0.347000)
+            double3 xformOp:scale = (0.561714, 0.813000, 0.012000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/CabinetSurface>
+        }
+        def Cube "DrawerHandle6"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (1.757143, -0.443000, 0.405500)
+            double3 xformOp:scale = (0.090000, 0.008000, 0.008000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/HardwareSurface>
+        }
+        def Cube "DrawerHandleMount6_0"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (1.719143, -0.432000, 0.405500)
+            double3 xformOp:scale = (0.008000, 0.014000, 0.008000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/HardwareSurface>
+        }
+        def Cube "DrawerHandleMount6_1"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (1.795143, -0.432000, 0.405500)
+            double3 xformOp:scale = (0.008000, 0.014000, 0.008000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/HardwareSurface>
+        }
+        def Cube "DoorHandle6"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (1.757143, -0.443000, 0.318000)
+            double3 xformOp:scale = (0.090000, 0.008000, 0.008000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/HardwareSurface>
+        }
+        def Cube "DoorHandleMount6_0"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (1.719143, -0.432000, 0.318000)
+            double3 xformOp:scale = (0.008000, 0.014000, 0.008000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/HardwareSurface>
+        }
+        def Cube "DoorHandleMount6_1"
+        (prepend apiSchemas = ["MaterialBindingAPI"])
+        {
+            double size = 1
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            double3 xformOp:translate = (1.795143, -0.432000, 0.318000)
+            double3 xformOp:scale = (0.008000, 0.014000, 0.008000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Backdrop/HardwareSurface>
+        }
+        }
+    }
+}

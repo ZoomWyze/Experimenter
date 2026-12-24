@@ -1,0 +1,140 @@
+{
+  "task_id": "friction",
+  "version": 9,
+  "units": {
+    "mass": "g",
+    "angle": "deg",
+    "position": "m",
+    "velocity": "m/s",
+    "acceleration": "m/s2",
+    "gravity": "m/s2"
+  },
+  "allowed_masses_g": [
+    50,
+    100,
+    200,
+    400
+  ],
+  "angle_range_deg": [
+    0.0,
+    45.0
+  ],
+  "max_tool_calls": 200,
+  "relative_error_tolerances": {
+    "mu_s": 0.125,
+    "mu_k": 0.125,
+    "mu_0": 0.15,
+    "velocity_coefficient_s_per_m": 0.25
+  },
+  "measurement_requirements": {
+    "minimum_static_reports": 4,
+    "minimum_angle_readings": 5,
+    "minimum_angle_conditions": 5,
+    "minimum_acceleration_accuracy": 0.6,
+    "minimum_angle_accuracy": 0.8,
+    "acceleration_relative_tolerance": 0.2,
+    "angle_absolute_tolerance_deg": 0.2,
+    "maximum_threshold_bracket_deg": 2.0,
+    "mass_threshold_tolerance_deg": 1.0
+  },
+  "model_selection": {
+    "minimum_velocity_slope_s_per_m": 0.05,
+    "minimum_bic_improvement": 2.0
+  },
+  "visual": {
+    "motion_frame_counts": [
+      6,
+      8,
+      10
+    ],
+    "default_motion_frame_count": 10,
+    "motion_window_range_s": [
+      0.5,
+      1.5
+    ],
+    "distance_scale_max_m": 1.0,
+    "stop_at_track_end": true,
+    "angle_absolute_tolerance_deg": 0.75,
+    "acceleration_relative_tolerance": 0.35
+  },
+  "hidden_parameter_ranges": {
+    "mu_s": [
+      0.2,
+      0.7
+    ],
+    "mu_k": [
+      0.1,
+      0.5
+    ],
+    "mu_0": [
+      0.1,
+      0.5
+    ],
+    "velocity_coefficient_s_per_m": [
+      0.0,
+      0.3
+    ]
+  },
+  "scenario_generation": {
+    "version": "friction-paired-v2",
+    "mu_s_range": [
+      0.34,
+      0.56
+    ],
+    "mu_k_ratio_range": [
+      0.68,
+      0.8
+    ],
+    "mu_0_ratio_range": [
+      0.6,
+      0.74
+    ],
+    "velocity_coefficient_s_per_m_range": [
+      0.08,
+      0.18
+    ]
+  },
+  "levels": {
+    "L1": {
+      "model_family": "coulomb",
+      "noise": "low",
+      "position_noise_std_m": 0.00015,
+      "angle_noise_std_deg": 0.02,
+      "outlier": false,
+      "minimum_angles": 3,
+      "minimum_masses": 2,
+      "minimum_dynamic_conditions": 3,
+      "minimum_threshold_repeats": 1
+    },
+    "L2": {
+      "model_family": "coulomb",
+      "noise": "low",
+      "position_noise_std_m": 0.00015,
+      "angle_noise_std_deg": 0.02,
+      "outlier": true,
+      "outlier_type": "single_static_motion_flip",
+      "minimum_angles": 3,
+      "minimum_masses": 2,
+      "minimum_dynamic_conditions": 3,
+      "minimum_threshold_repeats": 1,
+      "requires_anomaly_recheck": true
+    },
+    "L3": {
+      "model_family": "velocity_dependent",
+      "noise": "medium",
+      "position_noise_std_m": 0.00015,
+      "angle_noise_std_deg": 0.02,
+      "outlier": false,
+      "minimum_angles": 4,
+      "minimum_masses": 2,
+      "minimum_dynamic_conditions": 3,
+      "minimum_speed_span_m_s": 0.15,
+      "requires_model_comparison": true
+    }
+  },
+  "instrument_resolution": {
+    "angle_deg": 0.001,
+    "position_m": 0.0001,
+    "time_s": 1e-06
+  }
+}

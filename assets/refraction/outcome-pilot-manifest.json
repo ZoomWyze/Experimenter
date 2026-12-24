@@ -1,0 +1,64 @@
+{
+  "task": "refraction",
+  "task_version": "3.0",
+  "evaluation_protocol": "scientific-outcome-v1",
+  "evidence_protocol": "acquired-evidence-v1",
+  "condition_protocol": "baseline-observation-structure-v1",
+  "geometry_policy": "reuse unchanged geometry, textures and instrument rendering; no new RTX claim",
+  "rtx_acceptance": "not_run_for_3.0",
+  "human_reading_acceptance": "not_run_for_3.0",
+  "real_model_evaluation": "not_run_for_3.0",
+  "files_sha256": {
+    "layouts/refraction_scene_demo.usda": "01d7bc9701e1085350b15455939eadafae710b5e6aa2e591538fbacf4ce12137",
+    "layouts/refraction_scene_layout.usda": "fae009c0ff3464889943028fcbe253bde8edd8853e4767033b847575908af33d",
+    "README.md": "e1adf603083f65dc1b614369c2900cc8b77360be7215db40afff8d5d6ba34728",
+    "source/README.md": "2058b1e38fcae584a84ed78e3b98f20fd130b5b7062966ca620aad3cd6529f6a"
+  },
+  "source_sha256": {
+    "src/phybench/tasks/refraction/__init__.py": "f04d6180a43b705eb2968163b1d1abafc30c5edbb9dfeb67425ca0da54af609a",
+    "src/phybench/tasks/refraction/configs/evidence_v3.json": "941c9fdd81cf1f283f268e3ac42d2c4fece4a6344dc2984c0af75901ce3a9abc",
+    "src/phybench/tasks/refraction/configs/gradient_v1.json": "8ce520eebb2c0b5d4b6f4196c22ea38e5b830a90ed0cc71a468d657bbba99b1f",
+    "src/phybench/tasks/refraction/configs/README.md": "d969c204e8b98e94ebc437e96b0fb9a96605bfd8110efe104cf23f1c51f6183a",
+    "src/phybench/tasks/refraction/contract.py": "3c384f15145ed0d6a6cd7ddbe9199daca848a62f4995f28ed58c9902aae6788b",
+    "src/phybench/tasks/refraction/evaluator.py": "34a570f602bccc1d8feb4eb97e4083b799ee2eed8afa32cb0a87d43fb2c5f47e",
+    "src/phybench/tasks/refraction/evidence.py": "a8ed41169495cef4db1dba92819bc21e9c6248a342057f83ffd6ad17e676b4de",
+    "src/phybench/tasks/refraction/isaac_replay.py": "a655608e4e4a4953beec37c7fb2d2fe292b3da73fdf34aa9b928a3c07b7ad7f6",
+    "src/phybench/tasks/refraction/isaac_scene.py": "8ab0c3f444b05476622276c3674ecc8b5a13f627830333adf2c750f1e731c020",
+    "src/phybench/tasks/refraction/model.py": "70432f048903492632af3da9fade363a3ac82bb76abb19bc354326a3c4b374d8",
+    "src/phybench/tasks/refraction/README.md": "2e27f6ed2cfa87205a20333b2a96bc7d631e89e65ff6884ff55c32d5336b3772",
+    "src/phybench/tasks/refraction/robot_free.py": "d8f76d515d8addbad088b3395d98c4f0e435c6ed8376800a421577fdf3294b9c",
+    "src/phybench/tasks/refraction/spec.py": "3f36b36a24120ac2eeaf55855f32777f8621f2ac2a994e91aa002b7356cc9303",
+    "src/phybench/tasks/refraction/starters/cli/starter/solution.py": "746c5456b5ce0025b5b9f68501f48fbd20f56d1a9ba2c7d92f55495946965b2c",
+    "src/phybench/tasks/refraction/starters/visual/starter.py": "746c5456b5ce0025b5b9f68501f48fbd20f56d1a9ba2c7d92f55495946965b2c",
+    "src/phybench/tasks/refraction/studio.py": "8ad561ab1339a90141f1ec74c4c2c54028b266b5bb131226c2fbfa90aea5d0d2",
+    "src/phybench/tasks/refraction/visual.py": "2701aac5223bc9f72f67d669aec4b97b2bccfbb9467f05300ea11b157d939d3d"
+  },
+  "shared_source_sha256": {
+    "src\\phybench\\core\\outcomes.py": "5693e79192ad9c14814a4b0d1af224ff78874c589765d8f6bdcaee40691c08ba",
+    "src\\phybench\\core\\evidence_outcomes.py": "c55915659af1b74c370d6a9bb8782e7e37a6023efef455efd396d1b45a42717e",
+    "src\\phybench\\robot_free\\evidence_receipts.py": "e60b6cda5e49cf2737fbe897648adc5d8eebdafcf5bfff20323e44efd4969bca",
+    "src\\phybench\\studio\\catalog.py": "2ce297b5a11872f32241c83abfe07ad18575a0a05613d26c1c32e22ad6699432",
+    "tools\\evaluation\\run_numerical_model.py": "d9fb1076f609735490914564e4b69cfd211fc57a298d03eb201d9e62c017219d"
+  },
+  "local_reference_matrix": {
+    "passed": 120,
+    "total": 120,
+    "tracks": [
+      "numeric",
+      "privileged_visual"
+    ],
+    "kind": "CPU display-oracle development validation; not RTX or real model evaluation",
+    "report_sha256": "4d3c627ef9c07f4dadd843bda9d72f5766b2d151753732ed7609d8870e7899a7",
+    "evaluator_sha256": [
+      "11f5f764495a5d9c5f1a29a657570fea0ad39783a124359c9ecc0e5379981512"
+    ]
+  },
+  "local_structure_audit": {
+    "task": "refraction",
+    "stages": 2,
+    "images": 0,
+    "failures": [],
+    "kind": "CPU OpenUSD and image decode only; not RTX",
+    "report_sha256": "26c55523aaabee17e450c057a61bc55d2c9d80befcee1511b62e3f701281bd33"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "task_id": "protein_working_solution_prep",
+  "version": "3.0",
+  "evaluation_protocol": "scientific-result-only-v1",
+  "condition_protocol": "law-observation-2x2-v1",
+  "implemented_levels": [
+    "L1",
+    "L2",
+    "L3"
+  ],
+  "reserved_levels": [
+    "L4"
+  ],
+  "request_budget": 200,
+  "configuration_role": "developer index; runtime uses model.py and robot_free.py"
+}

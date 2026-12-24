@@ -1,0 +1,80 @@
+{
+  "schema_version": "phybench.gravity.gradient.v2",
+  "shared": {
+    "apple_mass_g": 150,
+    "ruler_minor_division_cm": 2,
+    "reference_time_precision_ms": 1,
+    "drop_height_range_m": [
+      0.55,
+      2.25
+    ]
+  },
+  "difficulties": {
+    "L1": {
+      "title": "未知模拟恒定场",
+      "model_family": "constant_normal",
+      "gravity_range_m_s2": [
+        4.0,
+        13.5
+      ]
+    },
+    "L2": {
+      "title": "局部秒表故障",
+      "model_family": "constant_normal",
+      "gravity_range_m_s2": [
+        4.0,
+        13.5
+      ],
+      "timer_scale_range": [
+        1.18,
+        1.24
+      ],
+      "fault_release_index_range": [
+        0,
+        2
+      ],
+      "requires_same_height_recheck": true
+    },
+    "L3": {
+      "title": "系统变化",
+      "variant_probabilities": [
+        0.5,
+        0.5
+      ],
+      "variants": [
+        {
+          "title": "高重力",
+          "model_family": "constant_high",
+          "gravity_range_m_s2": [
+            18.0,
+            22.5
+          ]
+        },
+        {
+          "title": "时变重力",
+          "model_family": "time_varying",
+          "base_gravity_range_m_s2": [
+            9.62,
+            9.98
+          ],
+          "variation_amplitude_range_m_s2": [
+            1.45,
+            2.7
+          ],
+          "requires_repeated_height": true,
+          "variation_period_range_s": [
+            1.15,
+            1.75
+          ],
+          "variation_phase_range_rad": [
+            -0.35,
+            0.35
+          ]
+        }
+      ]
+    }
+  },
+  "task_version": "1.2",
+  "historical_only": true,
+  "superseded_by": "task 3.0 model.py, contract.py and evaluator.py; not used at runtime"
+}

@@ -1,0 +1,42 @@
+"""Hidden model for the $title task."""
+
+from __future__ import annotations
+
+from typing import Any
+
+import numpy as np
+
+LEVELS = ("L1", "L2", "L3", "L4")
+
+
+def normalize_difficulty(value: str | None) -> str:
+    level = str(value or "L1").strip().upper()
+    if level not in LEVELS:
+        raise ValueError(f"$task difficulty must be one of {', '.join(LEVELS)}")
+    return level
+
+
+class ${class_name}Model:
+    """Public set-up comes from the seed alone; scientific and observation axes use independent random streams."""
+
+    def __init__(self, *, seed: int, difficulty: str | None = None):
+        self.seed = int(seed)
+        self.difficulty = normalize_difficulty(difficulty)
+        public_rng = np.random.default_rng([self.seed, 0])
+        unknown_law = self.difficulty in ('L3', 'L4')
+        realistic_observation = self.difficulty in ('L2', 'L4')
+        hidden_rng = np.random.default_rng([self.seed, 1, int(unknown_law)])
+        observation_rng = np.random.default_rng([self.seed, 2])
+        # TODO: L3 must reject the best re-estimated L1 model across consistent data,
+        # and the corrected relation must predict new conditions. Parameter shifts
+        # or stronger existing faults alone are insufficient. Implement L4 with the
+        # same L3 science and an independent sparse observation disturbance stream.
+        self.realistic_observation = realistic_observation
+        # TODO: goals, labels, ranges, and initial readings that do not depend on hidden parameters.
+        self.public: dict[str, Any] = {}
+        # TODO: hidden parameters for this level.
+        self.hidden: dict[str, Any] = {}
+        del public_rng, hidden_rng, observation_rng
+
+    def truth(self) -> dict[str, Any]:
+        return {"difficulty": self.difficulty, **self.hidden}

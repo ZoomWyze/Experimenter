@@ -1,0 +1,44 @@
+{
+  "task": "refraction",
+  "task_version": "4.0",
+  "evidence_protocol": "prospective-evidence-v2",
+  "geometry_policy": "preserved calibrated geometry and textures; changed scientific/display-event contract",
+  "scientific_source_sha256": {
+    "src/phybench/tasks/refraction/__init__.py": "f04d6180a43b705eb2968163b1d1abafc30c5edbb9dfeb67425ca0da54af609a",
+    "src/phybench/tasks/refraction/configs/evidence_v3.json": "941c9fdd81cf1f283f268e3ac42d2c4fece4a6344dc2984c0af75901ce3a9abc",
+    "src/phybench/tasks/refraction/configs/gradient_v1.json": "8ce520eebb2c0b5d4b6f4196c22ea38e5b830a90ed0cc71a468d657bbba99b1f",
+    "src/phybench/tasks/refraction/configs/prospective_v4.json": "7eb8f03d863e04b50b289e987c71ad25afb7c65382fce2b1e57809ceacd19449",
+    "src/phybench/tasks/refraction/contract.py": "2d8c686fc957a3a8bdb307a64da45aaffe6898b60a67a0afb14c04b1f192a091",
+    "src/phybench/tasks/refraction/evaluator.py": "163ccb3cea3a972476069f53208392b1406bad58ed2996af2676e851bf34ec16",
+    "src/phybench/tasks/refraction/evidence.py": "f6748701edcc6fa3e25eae4a8f3a15b73104153481d879a4ad68e4fc8947f367",
+    "src/phybench/tasks/refraction/isaac_replay.py": "a655608e4e4a4953beec37c7fb2d2fe292b3da73fdf34aa9b928a3c07b7ad7f6",
+    "src/phybench/tasks/refraction/isaac_scene.py": "8ab0c3f444b05476622276c3674ecc8b5a13f627830333adf2c750f1e731c020",
+    "src/phybench/tasks/refraction/model.py": "70432f048903492632af3da9fade363a3ac82bb76abb19bc354326a3c4b374d8",
+    "src/phybench/tasks/refraction/prediction_contract.py": "065b6bae48afa0280667ed28632b941a87035b3b26bb9efc368adc1be6e9ff7f",
+    "src/phybench/tasks/refraction/robot_free.py": "2b4664fea0c59266cfcbaa9c2c4d5608360be050fe78825de9559252746e9429",
+    "src/phybench/tasks/refraction/spec.py": "c0d8d42d453df08956aed66176a8d11fd29b284b968341e123c0df00974c0bb3",
+    "src/phybench/tasks/refraction/starters/cli/starter/solution.py": "746c5456b5ce0025b5b9f68501f48fbd20f56d1a9ba2c7d92f55495946965b2c",
+    "src/phybench/tasks/refraction/starters/visual/starter.py": "746c5456b5ce0025b5b9f68501f48fbd20f56d1a9ba2c7d92f55495946965b2c",
+    "src/phybench/tasks/refraction/studio.py": "4bfbb5941589c56c06f79361d7bba0612c2532f72b432d9fa572c21e3b9e507e",
+    "src/phybench/tasks/refraction/visual.py": "2701aac5223bc9f72f67d669aec4b97b2bccfbb9467f05300ea11b157d939d3d"
+  },
+  "shared_protocol_sha256": {
+    "src/phybench/core/evidence_outcomes.py": "97f5ec28e0c04b32a43852ac287f2b24910eb2891575599f2da16b414f0d8a16",
+    "src/phybench/core/prospective.py": "0c6d0843691f2e31a5ca97b5d549adbea3c37d104a212335becca3d064d06c1e",
+    "src/phybench/studio/agent.py": "47facb8962683f263b4f36870ee09000ab24a6c917343b453773cb487911be49",
+    "src/phybench/studio/server.py": "131b9be8691da85b38fe9f64ad13aadf5d00357a467db5be14f8693219596571"
+  },
+  "asset_files_sha256": {
+    "assets/refraction/outcome-pilot-manifest.json": "a986f85c1c540b602bd413f8825584e30bce2c82561e22f79f4d17365c8e4877",
+    "assets/refraction/README.md": "ae961c2883ec37fa2f7622897eef8eb2618a8f70bedd6513622466398d625fae",
+    "assets/refraction/layouts/refraction_scene_demo.usda": "01d7bc9701e1085350b15455939eadafae710b5e6aa2e591538fbacf4ce12137",
+    "assets/refraction/layouts/refraction_scene_layout.usda": "fae009c0ff3464889943028fcbe253bde8edd8853e4767033b847575908af33d",
+    "assets/refraction/source/README.md": "2058b1e38fcae584a84ed78e3b98f20fd130b5b7062966ca620aad3cd6529f6a"
+  },
+  "source_snapshot_sha256": "eb2a69839d46f145629ee2d7e1fc0753868ca4f00f7a58a970c925559c09046b",
+  "cpu_structure_audit": "runs/six-gradient-design-20261118/asset-structure-04.json",
+  "rtx_acceptance": "not_run_for_this_version",
+  "human_visual_review": "not_run_for_this_version",
+  "real_model_evaluation": "not_run_for_this_version",
+  "historical_manifest_policy": "retain original version identity; no inferred current acceptance"
+}

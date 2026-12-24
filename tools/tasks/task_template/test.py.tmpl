@@ -1,0 +1,35 @@
+"""Tests required by docs/experiment-spec.md, section 9.
+
+The shared tests (test_task_conformance, test_level_blind) already check the reference at every
+level on both tracks, the public set-up, the result structure and English text.
+"""
+
+import unittest
+
+
+class ${class_name}ResultTests(unittest.TestCase):
+    def test_four_levels_and_reliability_result(self):
+        self.skipTest("TODO: test both tracks at L1-L4; missing review must not freeze, wrong judgment must fail")
+
+    def test_evaluation_precision_is_private(self):
+        self.skipTest("TODO: inspect final prompts, all tool schemas, help and error receipts; no evaluator precision")
+
+    def test_wrong_scientific_result_fails(self):
+        self.skipTest("TODO: wrong conclusion, parameter, model or actual final product")
+
+
+class ${class_name}RenderingTests(unittest.TestCase):
+    def test_displayed_readings_map_to_texture_positions(self):
+        self.skipTest("TODO: each displayed value lands on the matching scale mark (spec section 5)")
+
+
+class ${class_name}GuessingTests(unittest.TestCase):
+    def test_correct_result_without_observations_passes(self):
+        self.skipTest("TODO: correct scientific fixture with observation_review but no ordinary notebook records passes")
+
+    def test_textbook_guesses_rarely_pass(self):
+        self.skipTest("TODO: record multi-seed guessing baseline; accept any scientifically correct guess")
+
+
+if __name__ == "__main__":
+    unittest.main()

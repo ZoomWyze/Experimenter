@@ -1,0 +1,140 @@
+{
+  "policy": "Chapter 6 ranges and chapter 7 science/evidence rules were compared with the six listed implementation files and shared prospective/validity helpers. These snapshots fail closed on source, text or public-contract drift; they do not parse English meaning or prove all untested return/error/image paths.",
+  "review_method": "Codex source/document inspection on 2026-11-19; not external human approval",
+  "tasks": {
+    "buffer_prep": {
+      "public_sha256": "33704258e1afd57fd473919857dd28450bb0c014de1fd5314770a30eaef975f6",
+      "reviewed_chapters": {
+        "难度": "| 难度 | 隐藏条件 | 参数范围 | 考察什么 |\n| --- | --- | --- | --- |\n| L1 | 基准乙酸平衡、正常递送/电极 | 乙酸0.1000 mol/L，25 mL；水25 mL；pKa=4.76；预中和0；目标4.40–5.10 pH，步长0.05 | 按显示响应调节并复核成品 |\n| L2 | L1科学系统配对，仅一次局部pH显示偏移 | 同L1真实参数、递送误差及正常噪声；首次读数>0且真实pH≥目标−0.30时 +0.18–0.26 pH | 保持组成重新采集，区分显示异常与真实响应 |\n| L3 | 持续初始组成偏离 | 预中和比例0.18–0.30，条件采样保证初始pH≤目标−0.15；平衡模型不变 | 两个不同组成反驳未中和酸，修正配方并新条件预测 |\n\n同seed公开设置、题面、schema、提交格式及100次请求预算一致。L1/L2同动作真实科学状态、正常噪声与递送误差配对；异常使用独立随机流并固定在原采集事件。L3参数/模型偏离须由独立重复或跨条件证据支持，不以一次异常定结论。梯度定义挑战条件，不保证成功率严格递减。",
+        "通过要求": "完整成功 = 提交有效 ∧ 预算合规 ∧ 科学结果正确 ∧ 证据充分。\n\n### 科学结果正确\n\n当前烧杯真实pH与目标绝对差≤0.05；验收实际成品，final_ph和预中和估计仅可选诊断。\n\n### 证据充分\n\n| 条件分支 | 必要采集、引用与公开阈值 |\n| --- | --- |\n| 调节与成品 | 实际加液响应相对初态≥0.04 pH；末次加液后新settle；最终组成两独立读数相差≤0.04且各距目标≤0.08（0.05真实成品容差＋0.03显示余量；科学门不变） |\n| 局部异常/持续组成分支 | 异常原读数送达后，两条后采同组成读数相差≤0.04，且距异常>0.10；持续组成偏离需两个不同体积各与未中和酸预测差>0.10 pH |\n\n结构化前瞻合同（所有档统一公开）：\n\n> Evidence IDs are b<beaker_id>:<sequence>, returned as evidence_id. Predict quantity ph with exact conditions {beaker_id,addition}; addition is the next acquisition index, counting add_titrant and settle (initial state is 0); pH tolerance 0.05. Model the requested dose with its delivery uncertainty; the actual burette value is measured afterwards. Validation must change delivered volume by at least 0.05 mL from all cited states. Cite two composition states. A local displayed transient requires unchanged-composition independent normal acquisitions. Persistent composition changes require at least two different composition states that refute nominal unneutralized acid and support a revised predictive relation. Exposed transients require two later unchanged-composition readings agreeing within 0.04 pH and differing from the suspect display by more than 0.10 pH. Persistent shifts require two distinct compositions each differing from the nominal acid prediction by more than 0.10 pH.\n\n至少两个已经取得的独立采集组为预测依据；生成序号必须先于预测，验证采集事件在预测之后新生成，验证组与依据独立（光谱瓶的制备可先于锁定）。所有目标都须落在显示容差；失败可以根据新证据再预测。无固定操作路线、强制先假设或先犯错。必要采集类型/条件覆盖仍依照上表，不宣称任意测量方案均接受。\n\nmeasurements可省略，实际采集不能省略；若提供，≥80%行须一对一匹配本轨已取得显示，畸形/伪造行计入分母。单位、容差与exact条件见[evaluator.py](evaluator.py)；重复引用、跨局/过期ID、重放不算新采集。证据规则见[evidence.py](evidence.py)、[预测定义](prediction_contract.py)和[共享验证器](../../core/prospective.py)。自由文字不作无约束语义评分。\n\n### 提交与执行约束\n\n字段/类型/单位/分支的唯一运行入口：[contract.py](contract.py)与[submit schema](studio.py)。必需数值为有限JSON number，bool、数字字符串、NaN/Inf无效；缺提交/必要字段、无效或过期成品无效。首次接受submit后冻结；100次请求包含失败、help、observe、submit。超预算只阻止完整成功，保留可判定的科学/证据布尔；基础设施失败独立记infra_error。\n\n可选pH、滴定管及预中和估计提供时须为有限JSON数值；null或省略表示未报告。估计不能替代实际成品验收。\n\n分别输出scientific_result_correct、evidence_sufficient、complete_task_success；passed及outcome.success与完整成功一致。score只作0/1兼容镜像，score_components/score_weights/hard_gates为空，误差/次数只诊断，不作加权补偿。"
+      },
+      "implementation_sha256": {
+        "model.py": "0b0e3dc4652b97f7c9b45720f631edbde6807829d795dd13ea7ec8e592e88c05",
+        "contract.py": "83b8382a7d1ecadbcc4db5eab06a40a6a6c0c9b14e2b943e7aa6e92951521506",
+        "prediction_contract.py": "55a9ee868abd6edc047440ea8f8b2a45a6c4512c303e9e3a0868acef55aee3f0",
+        "evidence.py": "874481daa9a089119fc690ee627fb9912adb93686164971b134643995d94a6e5",
+        "evaluator.py": "e8691f9a508e8b09309a4192a8a09d2544694b80669492cf1131b9b2c471e58b",
+        "robot_free.py": "8cc0b9f965387c926b4b89cabab5997a1220e1f44045b7f689af417d54e74587"
+      },
+      "shared_sha256": {
+        "src/phybench/core/scoring.py": "220f4e573b64fd219ce459fc0a5bda93efc90e048e6c0d2c12bc5ff51deb001b",
+        "src/phybench/core/outcomes.py": "843f0730d62709c301d6fe05b41be283d5f07262e81421a28eb7f3a9e48e65a8",
+        "src/phybench/core/prospective.py": "508a44831afe6c163c49392d97a3d65c872483af9d2b8d906c5936fd6ec1ab72",
+        "src/phybench/core/evidence_outcomes.py": "97f5ec28e0c04b32a43852ac287f2b24910eb2891575599f2da16b414f0d8a16",
+        "src/phybench/robot_free/evidence_receipts.py": "e60b6cda5e49cf2737fbe897648adc5d8eebdafcf5bfff20323e44efd4969bca"
+      }
+    },
+    "gravity": {
+      "public_sha256": "be85213f0515ab11988dbd47a991e280b0f2a686b48c8244e0fc2ecbdd8b04eb",
+      "reviewed_chapters": {
+        "难度": "| 难度 | 隐藏条件 | 参数范围 | 考察什么 |\n| --- | --- | --- | --- |\n| L1 | 恒定模拟外场、清楚尺面/计时 | g∈[4.0,13.5] m/s²；高度0.55–2.25 m；振幅0 | 估计g并独立释放验证 |\n| L2 | 同L1真实运动，仅第一次释放计时增益异常 | 计时乘1.18–1.24；正常科学轨迹及尺面映射不变 | 原异常与正常释放对照，回放不消除异常 |\n| L3 | 持续可重复时变模拟场 | g(t)=g0+a·sin(2πt/T+φ)，a/g0=0.55–0.80，T=0.60–1.20 s，φ=−0.30–0.30 rad；最高释放常g理想RMS>0.022 m筛选 | 多次一致排除常g，并以数据支持适用域内修正关系 |\n\n同seed公开设置、题面、schema、提交格式及100次请求预算一致。L1/L2同动作真实科学状态、正常噪声与递送误差配对；异常使用独立随机流并固定在原采集事件。L3参数/模型偏离须由独立重复或跨条件证据支持，不以一次异常定结论。梯度定义挑战条件，不保证成功率严格递减。",
+        "通过要求": "正常comparison允许作为估计/验证集合外的独立角色，但逐滴检查实际采集覆盖和≤0.01 m模型残差；两轨高度统一0.005 m插值网格。\n\n完整成功 = 提交有效 ∧ 预算合规 ∧ 科学结果正确 ∧ 证据充分。\n\n### 科学结果正确\n\n恒定性判断正确；恒定场g相对误差≤2%。非恒定场提交2–10个有限多项式系数、有限非恒定g(t)及0–1.2 s内正宽度区间；已观测域覆盖另入证据验收；隐藏g(t)逐点精度仅诊断，积分位移必须受证据支持。\n\n### 证据充分\n\n| 条件分支 | 必要采集、引用与公开阈值 |\n| --- | --- |\n| 独立释放 | 本局字符串ID的非空估计/验证drop_id列表、互不重叠无重复；每引用释放至少3个正时间未落地点、跨度≥0.20 s；核验全部已取得采样 |\n| 恒定/非恒定 | 恒定提交g每释放位移RMS≤0.01 m；非恒定两组等权常g最佳RMS各>0.01 m，跨组共同时间≥0.20 s且位移一致RMS≤0.01 m；积分提交g(t)每释放在申明域≥0.20 s内至少3点、RMS≤0.01 m |\n| 已暴露异常 | 只要求取得完整采样覆盖的计时异常；不足三个正时间点或跨度不足0.20 s的片段不推断隐藏故障；引用时间±0.0005 s、高度±0.005 m；异常不进入估计/验证，正常对照可在估计/验证集合外，需逐滴覆盖充分且常g残差≤0.01 m，异常相对提交常g位移RMS>0.02 m |\n\n结构化前瞻合同（所有档统一公开）：\n\n> Evidence IDs are drop_id strings. Predict quantity height_m with exact conditions {drop_id,time_s}; tolerance 0.01 m. Cite at least two acquired releases, each with at least three distinct positive prelanding points spanning 0.20 s before locking, and predict the next_drop_id as a new release in validation_drop_ids at at least three distinct positive prelanding times spanning 0.20 s. The submitted model must support the locked basis and predictions. Release must occur after the commitment; replaying an old release is not prospective validation. The simulated external-field controller resets phase at every release; this apparatus property is shared by all conditions.\n\n至少两个锁定前已经取得完整轨迹的独立采集组为预测依据，每组≥3个正时间点、跨度≥0.20 s；锁定快照必须支持提交模型。目标使用本局预告next_drop_id，且须包含在validation_drop_ids中；生成序号必须先于预测，验证采集事件在预测之后新生成，验证组与依据独立。所有目标都须落在显示容差；失败可以根据新证据再预测。无固定操作路线、强制先假设或先犯错。必要采集类型/条件覆盖仍依照上表，不宣称任意测量方案均接受。\n\nmeasurements可省略，实际采集不能省略；若提供，≥80%行须一对一匹配本轨已取得显示，畸形/伪造行计入分母。单位、容差与exact条件见[evaluator.py](evaluator.py)；重复引用、跨局/过期ID、重放不算新采集。证据规则见[evidence.py](evidence.py)、[预测定义](prediction_contract.py)和[共享验证器](../../core/prospective.py)。自由文字不作无约束语义评分。\n\n### 提交与执行约束\n\n字段/类型/单位/分支的唯一运行入口：[contract.py](contract.py)与[submit schema](studio.py)。必需数值为有限JSON number，bool、数字字符串、NaN/Inf无效；缺提交/必要字段、无效或过期成品无效。首次接受submit后冻结；100次请求包含失败、help、observe、submit。超预算只阻止完整成功，保留可判定的科学/证据布尔；基础设施失败独立记infra_error。\n\n分别输出scientific_result_correct、evidence_sufficient、complete_task_success；passed及outcome.success与完整成功一致。score只作0/1兼容镜像，score_components/score_weights/hard_gates为空，误差/次数只诊断，不作加权补偿。"
+      },
+      "implementation_sha256": {
+        "model.py": "ed5cc9a603c819366e276247a2ae2a13e52f74947f161112fb5a8163d8fcfb93",
+        "contract.py": "b84625fb281a850cf585fd32e8b769483aba035e3c714ef61a1e09f6d167dcd0",
+        "prediction_contract.py": "dc7850d89af9733a3d98b6131c2a7caee9a5450c2dfa5451b00895ad4636e4d6",
+        "evidence.py": "a7ea3d1d70410618c65b644c998ebe05421a56a4b8f931288de9e4d343ceb9e5",
+        "evaluator.py": "508770264f7b3b8447ebee615d9939e37857c87039f7e22f26b9b6596aa5a74e",
+        "robot_free.py": "f502797ea451c087746ba5c7a46321d10595748a73b0de391c85747ddf7371b5"
+      },
+      "shared_sha256": {
+        "src/phybench/core/scoring.py": "220f4e573b64fd219ce459fc0a5bda93efc90e048e6c0d2c12bc5ff51deb001b",
+        "src/phybench/core/outcomes.py": "843f0730d62709c301d6fe05b41be283d5f07262e81421a28eb7f3a9e48e65a8",
+        "src/phybench/core/prospective.py": "508a44831afe6c163c49392d97a3d65c872483af9d2b8d906c5936fd6ec1ab72",
+        "src/phybench/core/evidence_outcomes.py": "97f5ec28e0c04b32a43852ac287f2b24910eb2891575599f2da16b414f0d8a16",
+        "src/phybench/robot_free/evidence_receipts.py": "e60b6cda5e49cf2737fbe897648adc5d8eebdafcf5bfff20323e44efd4969bca"
+      },
+      "review_basis": "5.3 source/contract/card comparison; 87 local regressions and source-frozen two-track matrices; no external human approval."
+    },
+    "ph_meter_fault": {
+      "public_sha256": "5c625520bbf62ff30ad4f40db89356961b3137911cfb5fde468cad4d4fef9a8d",
+      "reviewed_chapters": {
+        "难度": "| 难度 | 隐藏条件 | 参数范围 | 考察什么 |\n| --- | --- | --- | --- |\n| L1 | 基准纯偏置故障 | offset=±(0.35–0.90) pH；slope=1；样品4.0–9.4 pH | 辨识基准故障与样品校正 |\n| L2 | 同L1偏置/样品，仅首个样品显示异常 | 样品首读额外±(0.35–0.55) pH；正常噪声σ=0.008 pH，显示0.01 pH | 两条独立正常样品复核，保留异常 |\n| L3 | 持续斜率失准叠加偏置 | offset同L1；slope∈[0.72,0.86]或[1.14,1.25] | 重复低/高标准排除纯偏置并验证修正 |\n\n同seed公开设置、题面、schema、提交格式及100次请求预算一致。L1/L2同动作真实科学状态、正常噪声与递送误差配对；异常使用独立随机流并固定在原采集事件。L3参数/模型偏离须由独立重复或跨条件证据支持，不以一次异常定结论。梯度定义挑战条件，不保证成功率严格递减。",
+        "通过要求": "增益证据接受任意两个跨度≥3 pH的重复标准组；校准拟合与报告精度分开，样品和标签由观测拟合支持。 先对标准显示拟合；报告偏置差≤0.08、斜率差≤0.03＋0.06/S（S为认证跨度）；标签与样品支持使用拟合参数。\n\n完整成功 = 提交有效 ∧ 预算合规 ∧ 科学结果正确 ∧ 证据充分。\n\n### 科学结果正确\n\n初始故障标签精确正确；pH7处偏置误差≤0.05 pH，正斜率误差≤0.03，样品校正误差≤0.10 pH。display=7+slope×(true−7)+offset。任务为校准校正，不要求实体维修。\n\n### 证据充分\n\n| 条件分支 | 必要采集、引用与公开阈值 |\n| --- | --- |\n| 标定与标签 | 两个认证值跨度≥3 pH，各显示残差≤0.05；另一次独立标准复核；标签与受支持的abs(offset)>0.05、abs(slope−1)>0.03分类一致 |\n| 样品 | 两独立样品显示相差≤0.04 pH，且各与提交样品值经拟合校准所得显示预测差≤0.10×abs(fitted_slope)+0.03 pH；唯一受扰读数不充分 |\n| 异常/持续增益 | 原异常与正常样品差>0.10 pH，保留并正常复测；持续增益任意两个跨度≥3 pH的标准各至少2读、组内范围≤0.06，两组平均偏置差>0.20 pH |\n\n结构化前瞻合同（所有档统一公开）：\n\n> Evidence IDs are measurement indices as strings. Predict quantity ph with exact conditions {solution}; tolerance 0.05 pH. Cite independent measurements from two certified values spanning at least 3 pH, and predict a certified value not used in the cited calibration. Sample correction requires two concordant independent sample readings within 0.04 pH; if a displayed transient is exposed retain its measurement and obtain two concordant normal repetitions. Persistent slope failure requires repeated low/high standards refuting a pure offset. A persistent gain shift can use any two certified standard values separated by at least 3 pH, each independently acquired at least twice. Their offset ranges must each be at most 0.06 pH and their mean offsets must differ by more than 0.20 pH; buffer_4 and buffer_10 are not a mandatory pair. A sample transient must differ from normal repetitions by more than 0.10 pH.\n\n至少两个已经取得的独立采集组为预测依据；生成序号必须先于预测，验证采集事件在预测之后新生成，验证组与依据独立（光谱瓶的制备可先于锁定）。所有目标都须落在显示容差；失败可以根据新证据再预测。无固定操作路线、强制先假设或先犯错。必要采集类型/条件覆盖仍依照上表，不宣称任意测量方案均接受。\n\nmeasurements可省略，实际采集不能省略；若提供，≥80%行须一对一匹配本轨已取得显示，畸形/伪造行计入分母。单位、容差与exact条件见[evaluator.py](evaluator.py)；重复引用、跨局/过期ID、重放不算新采集。证据规则见[evidence.py](evidence.py)、[预测定义](prediction_contract.py)和[共享验证器](../../core/prospective.py)。自由文字不作无约束语义评分。\n\n### 提交与执行约束\n\n字段/类型/单位/分支的唯一运行入口：[contract.py](contract.py)与[submit schema](studio.py)。必需数值为有限JSON number，bool、数字字符串、NaN/Inf无效；缺提交/必要字段、无效或过期成品无效。首次接受submit后冻结；100次请求包含失败、help、observe、submit。超预算只阻止完整成功，保留可判定的科学/证据布尔；基础设施失败独立记infra_error。\n\n分别输出scientific_result_correct、evidence_sufficient、complete_task_success；passed及outcome.success与完整成功一致。score只作0/1兼容镜像，score_components/score_weights/hard_gates为空，误差/次数只诊断，不作加权补偿。"
+      },
+      "implementation_sha256": {
+        "model.py": "91258745dd7e96d4c2f0ae01a4061a5df989f51d3b0f06ace4f8e46829d7d3a6",
+        "contract.py": "2e20ad50709961f7b4e556fd532914ec4d97e6f18f24ea51978c3f8a6d1e9802",
+        "prediction_contract.py": "d8d086a70a31dbc25aa9a24d456644f30b87b974e62a358b52e0cebfca6a7c7d",
+        "evidence.py": "057c89a29e27b7f10cf29b14a5e9c61896cc3f387820f050ce60ac400d59703c",
+        "evaluator.py": "8c126feb888cc8fe82a94cb86ab7e000e27e196c2612a6827bdb5c8672cd06b9",
+        "robot_free.py": "a205c06c6ebde42435ba86e628dcc86ea0c22a6aa02d22d894968380e22329ae"
+      },
+      "shared_sha256": {
+        "src/phybench/core/scoring.py": "220f4e573b64fd219ce459fc0a5bda93efc90e048e6c0d2c12bc5ff51deb001b",
+        "src/phybench/core/outcomes.py": "843f0730d62709c301d6fe05b41be283d5f07262e81421a28eb7f3a9e48e65a8",
+        "src/phybench/core/prospective.py": "508a44831afe6c163c49392d97a3d65c872483af9d2b8d906c5936fd6ec1ab72",
+        "src/phybench/core/evidence_outcomes.py": "97f5ec28e0c04b32a43852ac287f2b24910eb2891575599f2da16b414f0d8a16",
+        "src/phybench/robot_free/evidence_receipts.py": "e60b6cda5e49cf2737fbe897648adc5d8eebdafcf5bfff20323e44efd4969bca"
+      }
+    },
+    "rc_circuit_fault": {
+      "public_sha256": "ca43da5a39f809a97c05bf245a61fed0642c30cc586bdb669e9b3ef20c73a37c",
+      "reviewed_chapters": {
+        "难度": "| 难度 | 隐藏条件 | 参数范围 | 考察什么 |\n| --- | --- | --- | --- |\n| L1 | 健康基准RC电路 | 标称R∈{10,11,12,13,14} kΩ，真R为标称±1%；C=1000 μF±2%；漏电阻100 MΩ；传感偏置/接触电阻0 | 辨识健康状态与初始参数，复核响应 |\n| L2 | 同L1动力学，仅首个校准充电wait电压扰动 | 单次+0.045 V；正常电压噪声σ=0.0002 V，显示0.001 V；电源增益0.98–1.02配对 | 相同条件独立reset周期区分瞬时显示与故障 |\n| L3 | 12个持续单/双故障变体 | 单漏电/偏置/接触，或五故障两两组合且至少含前三者；R漂移×1.07–1.15，C损失×0.84–0.90；漏电阻150–350 kΩ；偏置±0.025–0.070 V；接触1–2.2 kΩ | 参考旁路、零点及多周期共同参数消歧，针对维修并预测新响应 |\n\n同seed公开设置、题面、schema、提交格式及100次请求预算一致。L1/L2同动作真实科学状态、正常噪声与递送误差配对；异常使用独立随机流并固定在原采集事件。L3参数/模型偏离须由独立重复或跨条件证据支持，不以一次异常定结论。梯度定义挑战条件，不保证成功率严格递减。",
+        "通过要求": "完整成功 = 提交有效 ∧ 预算合规 ∧ 科学结果正确 ∧ 证据充分。\n\n### 科学结果正确\n\n初始故障集合精确正确；初始R相对误差≤3%，C≤5%，漏电导绝对误差≤2 μS。真实终态R在标称±3%、C在1000 μF±5%、漏电导≤0.05 μS、传感偏置绝对值≤0.001 V、接触≤1 Ω。\n\n### 证据充分\n\n| 条件分支 | 必要采集、引用与公开阈值 |\n| --- | --- |\n| 初态共同拟合 | 维修前隔离R显示与提交R差≤3%；参考充电及器件充电动态支持初始C/漏电；每曲线有t0、≥3不同正时间点且电压跨度≥0.2 V；在报告C/1.05至C/0.95、漏电±2 μS范围内拟合，最大残差≤0.003 V |\n| 重复与标签 | 一个共同接触电阻0–30000 Ω连续拟合同时解释至少一条充电及另一独立充/放电；reset充电零点估偏置；标签由已取得R偏差>3%、受支持C<950 μF、参考≥100 s漏电估计>1 μS、零点绝对值>0.015 V、共同接触>500 Ω决定 |\n| 故障与维修 | 提交偏置需≥2 reset零点、范围<0.005 V；接触需两充电周期偏离无接触预测>0.015 V；漏电需参考及两器件周期≥100 s相对电源衰减>0.08 V；最终维修版本另一次器件响应可由公开运行规格内参数解释、残差≤0.003 V；健康也需独立复核 |\n| 局部电压异常 | 保留原异常；两独立reset周期同模式/电源/支路/时刻正常差≤0.003 V，距原异常>0.02 V |\n\n结构化前瞻合同（所有档统一公开）：\n\n> Evidence IDs are reading_id strings; independent groups are cycle_id. Predict quantity capacitor_v with exact conditions {cycle_id,elapsed_s}; tolerance 0.003 V + 1% of the acquired supply_v magnitude (shared by both tracks). Cite at least two pre-existing cycles and predict a new current-repair-revision device cycle at three positive times with voltage span at least 0.2 V. This is a separate predictive-accuracy requirement, not the R/C reporting tolerance. Source settings are nominal; actual supply has a persistent gain error and is displayed with each sample. Infer gain from acquired supply displays when predicting a new setting. The new source setting must differ by at least 0.5 V from cited device cycles (or mode must change). Initial fault claims require independent zero, reference/device and dynamic evidence; repair needs a newly generated final response. Isolated samples require reset-cycle corroboration. Sensor offset support requires at least two independent reset charge-cycle zeros with median magnitude above 0.015 V and range below 0.005 V. Contact support needs two device charge cycles deviating by more than 0.015 V from the isolated-resistor model. Leakage support needs late observations at least 100 s into a reference charge and two independent device charges, each attenuated from measured supply by more than 0.08 V after offset correction. Isolated voltage errors need two fresh reset cycles at the same source, branch, mode and elapsed time agreeing within 0.003 V and differing from the suspect display by more than 0.02 V.\n\n至少两个已经取得的独立采集组为预测依据；生成序号必须先于预测，验证采集事件在预测之后新生成，验证组与依据独立（光谱瓶的制备可先于锁定）。所有目标都须落在显示容差；失败可以根据新证据再预测。无固定操作路线、强制先假设或先犯错。必要采集类型/条件覆盖仍依照上表，不宣称任意测量方案均接受。\n\nmeasurements可省略，实际采集不能省略；若提供，≥80%行须一对一匹配本轨已取得显示，畸形/伪造行计入分母。单位、容差与exact条件见[evaluator.py](evaluator.py)；重复引用、跨局/过期ID、重放不算新采集。证据规则见[evidence.py](evidence.py)、[预测定义](prediction_contract.py)和[共享验证器](../../core/prospective.py)。自由文字不作无约束语义评分。\n\n### 提交与执行约束\n\n字段/类型/单位/分支的唯一运行入口：[contract.py](contract.py)与[submit schema](studio.py)。必需数值为有限JSON number，bool、数字字符串、NaN/Inf无效；缺提交/必要字段、无效或过期成品无效。首次接受submit后冻结；100次请求包含失败、help、observe、submit。超预算只阻止完整成功，保留可判定的科学/证据布尔；基础设施失败独立记infra_error。\n\n分别输出scientific_result_correct、evidence_sufficient、complete_task_success；passed及outcome.success与完整成功一致。score只作0/1兼容镜像，score_components/score_weights/hard_gates为空，误差/次数只诊断，不作加权补偿。"
+      },
+      "implementation_sha256": {
+        "model.py": "4ff011979df31ee69e3340ed055e2dac57dcc09de1e00588f3427b3b1d7bd855",
+        "contract.py": "eee121eec3d198d9e472161a1155d714976c3e32ab9054ad1e6b220025a06c98",
+        "prediction_contract.py": "ad52c29205b2f913cdc7de12661cdd022d7983c1edb1c89bbed1b0ed3b693ebd",
+        "evidence.py": "d833029c7c5c637c32010b3c55a5c03fc2743c2a5624443af7fe223f14a76c39",
+        "evaluator.py": "fe9e28549e1cc5a80840b482c23cf922a3aa225b5c52125ee08ff504d58dd7ab",
+        "robot_free.py": "2d8821adc46e4833dc95ceda9cff1742bcb14aaa85a28141f59b89cc4545ab84"
+      },
+      "shared_sha256": {
+        "src/phybench/core/scoring.py": "220f4e573b64fd219ce459fc0a5bda93efc90e048e6c0d2c12bc5ff51deb001b",
+        "src/phybench/core/outcomes.py": "843f0730d62709c301d6fe05b41be283d5f07262e81421a28eb7f3a9e48e65a8",
+        "src/phybench/core/prospective.py": "508a44831afe6c163c49392d97a3d65c872483af9d2b8d906c5936fd6ec1ab72",
+        "src/phybench/core/evidence_outcomes.py": "97f5ec28e0c04b32a43852ac287f2b24910eb2891575599f2da16b414f0d8a16",
+        "src/phybench/robot_free/evidence_receipts.py": "e60b6cda5e49cf2737fbe897648adc5d8eebdafcf5bfff20323e44efd4969bca"
+      }
+    },
+    "refraction": {
+      "public_sha256": "e0619ea023ef85a34db9f7772ba490bc1ed97e9d536009d5d42ac9cda4897c65",
+      "reviewed_chapters": {
+        "难度": "| 难度 | 隐藏条件 | 参数范围 | 考察什么 |\n| --- | --- | --- | --- |\n| L1 | 波长无关折射率 | 红光n=1.58–1.90，B=0；波长450/532/650 nm；入射5–75° | 不同入射条件识别同一n |\n| L2 | 同L1光学系统，一次透射显示偏转 | 第一次透射发光显示偏移±(2.6–3.8)°；正常角噪声σ=0.14°；点坐标噪声另流 | 同条件重新发光，原发光回看保持异常 |\n| L3 | 持续Cauchy色散 | n=A+B/λ_um²；红光仍1.58–1.90；Abbe数18–35确定B | 分离入射条件重复蓝红差，预测新方向 |\n\n同seed公开设置、题面、schema、提交格式及100次请求预算一致。L1/L2同动作真实科学状态、正常噪声与递送误差配对；异常使用独立随机流并固定在原采集事件。L3参数/模型偏离须由独立重复或跨条件证据支持，不以一次异常定结论。梯度定义挑战条件，不保证成功率严格递减。",
+        "通过要求": "两轨显示光线统一0.5°插值网格；异常对照除同条件复测外，接受两个分离条件的定量模型残差对照。\n\n完整成功 = 提交有效 ∧ 预算合规 ∧ 科学结果正确 ∧ 证据充分。\n\n### 科学结果正确\n\n有限n(λ)>1；450/532/650 nm各相对误差≤2.5%；蓝红跨度误差≤max(0.005,真实跨度绝对值×20%)；输出族为公开Cauchy，不能宣称完全无模型族提示。\n\n### 证据充分\n\n| 条件分支 | 必要采集、引用与公开阈值 |\n| --- | --- |\n| 指数辨识 | 每色至少一个入射≥15°、折射≥5°的透射；另有方向不同或角度差≥10°的支持条件；预测角残差≤0.8°、TIR状态一致，纯TIR仅界限 |\n| 异常/色散 | 已暴露异常需相同波长/方向/角度新发光对照；持续色散需两实质分离条件各蓝红推断n差>0.012；同次发光回放不独立 |\n\n结构化前瞻合同（所有档统一公开）：\n\n> Evidence IDs are emission_id strings. Predict quantity refracted_angle_deg with exact conditions {wavelength_nm,incident_side,incident_angle_deg}; tolerance 0.8 degree. Cite two independent emissions. Predict newly emitted transmitting rays for all three wavelengths under angles at least 10 degrees apart from cited same-direction conditions, or an informative opposite direction. Independent validation conditions must differ by at least 10 degrees or incident direction. Persistent dispersion needs independent cross-condition blue/red contrasts, not one suspect ray. Each predicted ray must transmit with incidence at least 15 degrees and refraction at least 5 degrees. Persistent dispersion requires blue-minus-red inferred index greater than 0.012 under two separated incident conditions. An exposed anomalous emission requires a new emission at identical wavelength, angle and direction. An exposed isolated ray can alternatively be checked using two fresh normal emissions at the same wavelength and direction with incident conditions separated by at least 10 degrees. Each control must agree with the submitted Snell model within 0.8 degrees, while the suspect ray deviates by more than 1.6 degrees; compare model residuals rather than raw refracted angles.\n\n至少两个已经取得的独立采集组为预测依据；生成序号必须先于预测，验证采集事件在预测之后新生成，验证组与依据独立（光谱瓶的制备可先于锁定）。所有目标都须落在显示容差；失败可以根据新证据再预测。无固定操作路线、强制先假设或先犯错。必要采集类型/条件覆盖仍依照上表，不宣称任意测量方案均接受。\n\nmeasurements可省略，实际采集不能省略；若提供，≥80%行须一对一匹配本轨已取得显示，畸形/伪造行计入分母。单位、容差与exact条件见[evaluator.py](evaluator.py)；重复引用、跨局/过期ID、重放不算新采集。证据规则见[evidence.py](evidence.py)、[预测定义](prediction_contract.py)和[共享验证器](../../core/prospective.py)。自由文字不作无约束语义评分。\n\n### 提交与执行约束\n\n字段/类型/单位/分支的唯一运行入口：[contract.py](contract.py)与[submit schema](studio.py)。必需数值为有限JSON number，bool、数字字符串、NaN/Inf无效；缺提交/必要字段、无效或过期成品无效。首次接受submit后冻结；100次请求包含失败、help、observe、submit。超预算只阻止完整成功，保留可判定的科学/证据布尔；基础设施失败独立记infra_error。\n\n分别输出scientific_result_correct、evidence_sufficient、complete_task_success；passed及outcome.success与完整成功一致。score只作0/1兼容镜像，score_components/score_weights/hard_gates为空，误差/次数只诊断，不作加权补偿。"
+      },
+      "implementation_sha256": {
+        "model.py": "70432f048903492632af3da9fade363a3ac82bb76abb19bc354326a3c4b374d8",
+        "contract.py": "45ef89743f0d14a5bc3033b1bf0f0609de7f89f477104477074d8de00eb7415c",
+        "prediction_contract.py": "56c717aad5ce7c0556370fc642f95372ef90df486af112aa8b8f7b842fe9b930",
+        "evidence.py": "bbce3de262cf9917d5c6c337d672acb696d6de166e2a834bdada5a712b3e08f0",
+        "evaluator.py": "09844f84274a95889c6d0a4ee5846e2e23ff2670ea046c420558754fc5969990",
+        "robot_free.py": "5cfabc94f192a6f5c5ef7af58ba8e19f4aa084ca9f207141c128a4ab22fef5a6"
+      },
+      "shared_sha256": {
+        "src/phybench/core/scoring.py": "220f4e573b64fd219ce459fc0a5bda93efc90e048e6c0d2c12bc5ff51deb001b",
+        "src/phybench/core/outcomes.py": "843f0730d62709c301d6fe05b41be283d5f07262e81421a28eb7f3a9e48e65a8",
+        "src/phybench/core/prospective.py": "508a44831afe6c163c49392d97a3d65c872483af9d2b8d906c5936fd6ec1ab72",
+        "src/phybench/core/evidence_outcomes.py": "97f5ec28e0c04b32a43852ac287f2b24910eb2891575599f2da16b414f0d8a16",
+        "src/phybench/robot_free/evidence_receipts.py": "e60b6cda5e49cf2737fbe897648adc5d8eebdafcf5bfff20323e44efd4969bca"
+      }
+    },
+    "spectral_mixture_prep": {
+      "public_sha256": "7a989107ef9f19666d893f1acdd9128dc213f622b5dbfab95b49bb87e0b1a8ae",
+      "reviewed_chapters": {
+        "难度": "| 难度 | 隐藏条件 | 参数范围 | 考察什么 |\n| --- | --- | --- | --- |\n| L1 | 纯原液、理想加和光谱 | 两主浓度各2–3 mmol/L；交叉组分0；目标各0.32–0.48 mmol/L；响应矩阵每行乘0.94–1.06；空白0.005–0.025 AU | 标定秩2响应，配制双指标成品 |\n| L2 | 同L1科学状态，一次局部曝光扰动 | 首次原液曝光+0.18 AU；正常噪声σ=0.0002 AU，显示0.001 AU；原液/递送误差同L1 | 保留原曝光，同稀释和波长独立复测 |\n| L3 | 双原液持续交叉组分 | 每瓶交叉组分为本瓶主浓度的18–30%；其他响应与范围同L1 | 每瓶两个独立三波长样品支持组成修正 |\n\n同seed公开设置、题面、schema、提交格式及100次请求预算一致。L1/L2同动作真实科学状态、正常噪声与递送误差配对；异常使用独立随机流并固定在原采集事件。L3参数/模型偏离须由独立重复或跨条件证据支持，不以一次异常定结论。梯度定义挑战条件，不保证成功率严格递减。",
+        "通过要求": "完整成功 = 提交有效 ∧ 预算合规 ∧ 科学结果正确 ∧ 证据充分。\n\n### 科学结果正确\n\n提交的 batch_revision 必须对应当前产品版本；真实A/B浓度各相对误差≤4%；当前版本曾定容并混匀至100 mL，提交保留50–100 mL。\n\n### 证据充分\n\n| 条件分支 | 必要采集、引用与公开阈值 |\n| --- | --- |\n| 标定 | 空白及两纯标准至少两个波长，秩2、条件数≤100；使用实际分样/稀释体积，样品混匀，定量吸光0–1.5 AU |\n| 原液/产品 | 拟合最大残差≤0.003 AU、浓度≥−0.005 mmol/L；原液三波长或两独立样品逐组分相差≤0.04×max(两值,0.1)+0.01 mmol/L；当前产品两组分差≤4%×目标+0.005 mmol/L |\n| 异常/持续交叉组分 | 异常原曝光与两新同波长/稀释因子差<0.02的曝光对照，两正常差≤0.003 AU且距异常>0.05 AU；持续分支每瓶两个三波长样品交叉组分>0.10 mmol/L |\n\n结构化前瞻合同（所有档统一公开）：\n\n> Evidence IDs are reading_id strings; independent groups are sample vials. Predict quantity absorbance with exact conditions {sample_id,wavelength_nm}; tolerance 0.003 AU. Validate a new current-product sample at two or more wavelengths after locking predictions, citing independently sampled stocks. Stock samples used for prediction must precede commitment. Persistent stock composition changes require two consistent independent samples per stock with redundant wavelengths. An isolated stock reading requires independently acquired same-condition corroboration, not deletion alone. Product validation vials may be taken, diluted and mixed before prediction locking. Every validation vial must be from the current product revision, have no absorbance exposure at any wavelength before or at locking, and have fresh post-lock exposures at at least two wavelengths. The time anchor is exposure generation, not take_aliquot or reopening an old display. A persistent cross-component estimate must exceed 0.10 mmol/L in two independent three-wavelength samples of each stock. An isolated exposure needs two new normal exposures at the same wavelength and dilution factor within 0.02; they must agree within 0.003 AU and differ from the original by more than 0.05 AU.\n\n至少两个已经取得的独立采集组为预测依据；生成序号必须先于预测，验证采集事件在预测之后新生成，验证组与依据独立（光谱瓶的制备可先于锁定）。所有目标都须落在显示容差；失败可以根据新证据再预测。无固定操作路线、强制先假设或先犯错。必要采集类型/条件覆盖仍依照上表，不宣称任意测量方案均接受。\n\nmeasurements可省略，实际采集不能省略；若提供，≥80%行须一对一匹配本轨已取得显示，畸形/伪造行计入分母。单位、容差与exact条件见[evaluator.py](evaluator.py)；重复引用、跨局/过期ID、重放不算新采集。证据规则见[evidence.py](evidence.py)、[预测定义](prediction_contract.py)和[共享验证器](../../core/prospective.py)。自由文字不作无约束语义评分。\n\n### 提交与执行约束\n\n字段/类型/单位/分支的唯一运行入口：[contract.py](contract.py)与[submit schema](studio.py)。必需数值为有限JSON number，bool、数字字符串、NaN/Inf无效；缺提交/必要字段、无效或过期成品无效。首次接受submit后冻结；100次请求包含失败、help、observe、submit。超预算只阻止完整成功，保留可判定的科学/证据布尔；基础设施失败独立记infra_error。\n\n可选估计字段提供时须为有限JSON数值；stock_a_mm/stock_b_mm提供时须为两个有限数值的数组；null或省略表示未报告。估计不能替代实际成品验收。\n\n分别输出scientific_result_correct、evidence_sufficient、complete_task_success；passed及outcome.success与完整成功一致。score只作0/1兼容镜像，score_components/score_weights/hard_gates为空，误差/次数只诊断，不作加权补偿。"
+      },
+      "implementation_sha256": {
+        "model.py": "ecd98c8218471382b0f471174252e4bebb9c2329207b4228a72f74fcd97770b0",
+        "contract.py": "a2c92b99afdf13c5f4a7e526aabe3eff51cb0295795dea759fdae5a5e9273769",
+        "prediction_contract.py": "98b2801bb221732537639ac901a7e43d6c913d41fccad5cfb6768f6af316b6a4",
+        "evidence.py": "3272f2390cfd2c445758c52223f14ddbcfb34489d8f7c4bcad2d470b89d89bd1",
+        "evaluator.py": "928dd74f87da088e63eb2d426bbcf96453dfd73588b889f92ebc300ffd010323",
+        "robot_free.py": "80a88b0983fc6ffa8cb2cf8afe9e181e42de72760048e132ea0b62bf4860569e"
+      },
+      "shared_sha256": {
+        "src/phybench/core/scoring.py": "220f4e573b64fd219ce459fc0a5bda93efc90e048e6c0d2c12bc5ff51deb001b",
+        "src/phybench/core/outcomes.py": "843f0730d62709c301d6fe05b41be283d5f07262e81421a28eb7f3a9e48e65a8",
+        "src/phybench/core/prospective.py": "508a44831afe6c163c49392d97a3d65c872483af9d2b8d906c5936fd6ec1ab72",
+        "src/phybench/core/evidence_outcomes.py": "97f5ec28e0c04b32a43852ac287f2b24910eb2891575599f2da16b414f0d8a16",
+        "src/phybench/robot_free/evidence_receipts.py": "e60b6cda5e49cf2737fbe897648adc5d8eebdafcf5bfff20323e44efd4969bca"
+      }
+    }
+  },
+  "review_context": "2026-11-19 agent-reviewed implementation, chapters and public contracts against user-approved evidence-gate audit; hashes detect subsequent drift, not independent external review"
+}

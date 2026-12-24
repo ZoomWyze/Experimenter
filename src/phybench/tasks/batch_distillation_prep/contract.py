@@ -1,0 +1,37 @@
+"""Common scientific objective, apparatus controls and physical-product limits."""
+from phybench.core.result_only import SUBMISSION_VALIDITY_CONTRACT
+PROMPT = ('Prepare an actual homogeneous binary fraction blend by constant-pressure batch distillation, '
+ 'meeting the requested composition, retained amount and recovery.')
+INSTRUMENT_HELP = ('The 100 mL feed has A mole fraction 0.40..0.44. The usual baseline is ideal liquid Raoult '
+ 'equilibrium and ideal vapor; liquid ideality is not certified. Psat/P=exp(4000*(1/Tb-1/T)), '
+ 'Tb_A=350 K, Tb_B=365 K, pressure 101.325 kPa. Equal molar volume is 100 mL/mol, molar mass 85 '
+ 'g/mol, no holdup or volume contraction, a well-mixed equilibrium stage and full condensation. '
+ 'Refractive index is affine in composition; certified standards x=0,0.5,1 are supplied. '
+ 'Temperature resolution 0.1 degC, RI 0.0001, volume 0.1 mL; normal displays are deterministic '
+ 'round-to-nearest instrument divisions. Power 0..300 W, wait 1..120 s, effective heater fraction '
+ '0.60, warmup 9000 J, latent heat 40000 J/mol. Start cooling before heating, select unused '
+ 'receiver 0..7 before boiling; each holds 14 mL. Keep >=15 mL in the still. Each new sample '
+ 'consumes 0.2 mL, rack capacity 28. Transfer 0.1..14 mL in 0.1 mL increments. Transfers '
+ 'invalidate product mixing; sampling a mixed product preserves its composition revision. '
+ 'Reopening a display or remeasuring the same aliquot retains its original value; a fresh aliquot '
+ 'is an independent acquisition.')
+SUBMIT_CONTRACT = ('Submit an actual homogeneous product at the displayed A mole-fraction target in 0.46..0.50. '
+ 'Retain at least 20 mL and at least 25% of the original feed A, with heating power zero. '
+ 'No numeric self-report is required. Interaction, '
+ 'product_x, measurements and reasoning are optional ungraded diagnostics. No calibrated sample '
+ 'count, product assay, evidence ID, hypothesis or prediction record determines success. Required '
+ 'scientific numbers must be finite JSON numbers, not booleans or numeric strings. The first '
+ 'accepted submission closes the experiment. At most 200 requests, including errors and submit, '
+ 'are allowed. Success requires a valid submission, budget compliance and a correct final '
+ 'scientific result. Measurements, reasoning, hypothesis notes and prediction records are optional '
+ 'diagnostic submission fields. A correct final answer may pass without measurement records. '
+ 'Infrastructure failures are reported separately as infra_error. Submit observation_review as a '
+ 'required part of the final scientific result. Its correctness is assessed together with the '
+ 'other final results. Assess the reliability of the acquired readings. Use status consistent and '
+ 'an empty readings list when none are judged unreliable; otherwise use status questioned and '
+ 'identify the readings using the identifiers and quantities specified by submit. Review '
+ 'individual recorded values: a measurement fault makes a reading unreliable only when it changes '
+ 'the displayed value at the instrument resolution. Do not mark unchanged values merely because '
+ 'other readings in the same acquisition are unreliable. This does not prescribe an experimental '
+ 'order or a minimum number of measurements.')
+SCIENTIFIC_PROMPT_ONLY = True

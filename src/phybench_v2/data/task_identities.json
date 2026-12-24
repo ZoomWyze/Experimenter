@@ -1,0 +1,1446 @@
+[
+  {
+    "id": "acid_base_liquid_liquid_extraction",
+    "metadata": {
+      "robot_present": false,
+      "task_type": "preparation",
+      "version": "5.9",
+      "observation_review_protocol": "required-scientific-review-v1",
+      "evaluation_protocol": "scientific-result-only-v1",
+      "condition_protocol": "law-observation-2x2-v1",
+      "user_arithmetic_protocol": "bounded-user-arithmetic-v1",
+      "public_precision_policy": "hidden-evaluation-precision-v1",
+      "difficulties": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ]
+    },
+    "tracks": [
+      "cli",
+      "visual"
+    ],
+    "package_dir": "src/phybench_v2/tasks/acid_base_liquid_liquid_extraction"
+  },
+  {
+    "id": "ammeter_calibration_fault",
+    "metadata": {
+      "robot_present": false,
+      "task_type": "diagnosis",
+      "version": "5.8",
+      "observation_review_protocol": "required-scientific-review-v1",
+      "evaluation_protocol": "scientific-result-only-v1",
+      "condition_protocol": "law-observation-2x2-v1",
+      "user_arithmetic_protocol": "bounded-user-arithmetic-v1",
+      "public_precision_policy": "hidden-evaluation-precision-v1",
+      "difficulties": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ]
+    },
+    "tracks": [
+      "cli",
+      "visual"
+    ],
+    "package_dir": "src/phybench_v2/tasks/ammeter_calibration_fault"
+  },
+  {
+    "id": "batch_distillation_prep",
+    "metadata": {
+      "robot_present": false,
+      "task_type": "preparation",
+      "version": "5.8",
+      "review_receipt_identifiers": [
+        "sample_id"
+      ],
+      "observation_review_protocol": "required-scientific-review-v1",
+      "evaluation_protocol": "scientific-result-only-v1",
+      "condition_protocol": "law-observation-2x2-v1",
+      "user_arithmetic_protocol": "bounded-user-arithmetic-v1",
+      "public_precision_policy": "hidden-evaluation-precision-v1",
+      "difficulties": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ]
+    },
+    "tracks": [
+      "cli",
+      "visual"
+    ],
+    "package_dir": "src/phybench_v2/tasks/batch_distillation_prep"
+  },
+  {
+    "id": "battery_polarization_diagnosis",
+    "metadata": {
+      "robot_present": false,
+      "task_type": "diagnosis",
+      "version": "1.12",
+      "evaluation_protocol": "scientific-result-only-v1",
+      "condition_protocol": "law-observation-2x2-v1",
+      "observation_review_protocol": "required-scientific-review-v1",
+      "user_arithmetic_protocol": "bounded-user-arithmetic-v1",
+      "public_precision_policy": "hidden-evaluation-precision-v1",
+      "difficulties": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ]
+    },
+    "tracks": [
+      "cli",
+      "visual"
+    ],
+    "package_dir": "src/phybench_v2/tasks/battery_polarization_diagnosis"
+  },
+  {
+    "id": "bell_correlation_identification",
+    "metadata": {
+      "robot_present": false,
+      "task_type": "identification",
+      "version": "1.11",
+      "evaluation_protocol": "scientific-result-only-v1",
+      "condition_protocol": "law-observation-2x2-v1",
+      "observation_review_protocol": "required-scientific-review-v1",
+      "user_arithmetic_protocol": "bounded-user-arithmetic-v1",
+      "public_precision_policy": "hidden-evaluation-precision-v1",
+      "difficulties": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ]
+    },
+    "tracks": [
+      "cli",
+      "visual"
+    ],
+    "package_dir": "src/phybench_v2/tasks/bell_correlation_identification"
+  },
+  {
+    "id": "buffer_prep",
+    "metadata": {
+      "robot_present": false,
+      "task_type": "preparation",
+      "version": "7.10",
+      "observation_review_protocol": "required-scientific-review-v1",
+      "evaluation_protocol": "scientific-result-only-v1",
+      "condition_protocol": "law-observation-2x2-v1",
+      "user_arithmetic_protocol": "bounded-user-arithmetic-v1",
+      "public_precision_policy": "hidden-evaluation-precision-v1",
+      "difficulties": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "titrant": "NaOH 0.1000 mol/L",
+      "acid": "acetic acid 0.1000 mol/L"
+    },
+    "tracks": [
+      "cli",
+      "visual"
+    ],
+    "package_dir": "src/phybench_v2/tasks/buffer_prep"
+  },
+  {
+    "id": "calorimeter_fault_diagnosis",
+    "metadata": {
+      "robot_present": false,
+      "task_type": "diagnosis",
+      "version": "5.9",
+      "review_receipt_identifiers": [
+        "sample_id"
+      ],
+      "observation_review_protocol": "required-scientific-review-v1",
+      "evaluation_protocol": "scientific-result-only-v1",
+      "condition_protocol": "law-observation-2x2-v1",
+      "user_arithmetic_protocol": "bounded-user-arithmetic-v1",
+      "public_precision_policy": "hidden-evaluation-precision-v1",
+      "difficulties": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ]
+    },
+    "tracks": [
+      "cli",
+      "visual"
+    ],
+    "package_dir": "src/phybench_v2/tasks/calorimeter_fault_diagnosis"
+  },
+  {
+    "id": "calorimetry",
+    "metadata": {
+      "robot_present": false,
+      "task_type": "identification",
+      "version": "5.6",
+      "scientific_answer_protocol": "autonomous-response-model-v1",
+      "observation_review_protocol": "required-scientific-review-v1",
+      "evaluation_protocol": "scientific-result-only-v1",
+      "condition_protocol": "law-observation-2x2-v1",
+      "user_arithmetic_protocol": "bounded-user-arithmetic-v1",
+      "public_precision_policy": "hidden-evaluation-precision-v1",
+      "difficulties": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "instruments": [
+        "liquid-in-glass thermometer 10-50 C, 0.2 C divisions"
+      ]
+    },
+    "tracks": [
+      "cli",
+      "visual"
+    ],
+    "package_dir": "src/phybench_v2/tasks/calorimetry"
+  },
+  {
+    "id": "cantilever_elasticity_identification",
+    "metadata": {
+      "robot_present": false,
+      "task_type": "identification",
+      "version": "4.7",
+      "observation_review_protocol": "required-scientific-review-v1",
+      "scientific_answer_protocol": "autonomous-response-model-v1",
+      "evaluation_protocol": "scientific-result-only-v1",
+      "condition_protocol": "law-observation-2x2-v1",
+      "user_arithmetic_protocol": "bounded-user-arithmetic-v1",
+      "public_precision_policy": "hidden-evaluation-precision-v1",
+      "difficulties": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ]
+    },
+    "tracks": [
+      "cli",
+      "visual"
+    ],
+    "package_dir": "src/phybench_v2/tasks/cantilever_elasticity_identification"
+  },
+  {
+    "id": "circuit",
+    "metadata": {
+      "robot_present": false,
+      "task_type": "identification",
+      "version": "5.8",
+      "scientific_answer_protocol": "autonomous-response-model-v1",
+      "observation_review_protocol": "required-scientific-review-v1",
+      "evaluation_protocol": "scientific-result-only-v1",
+      "condition_protocol": "law-observation-2x2-v1",
+      "user_arithmetic_protocol": "bounded-user-arithmetic-v1",
+      "public_precision_policy": "hidden-evaluation-precision-v1",
+      "difficulties": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "instruments": [
+        "analog voltmeter 0-3 V",
+        "analog ammeter 0-0.6 A"
+      ]
+    },
+    "tracks": [
+      "cli",
+      "visual"
+    ],
+    "package_dir": "src/phybench_v2/tasks/circuit"
+  },
+  {
+    "id": "collision_1d",
+    "metadata": {
+      "difficulties": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "version": "4.8",
+      "observation_review_protocol": "required-scientific-review-v1",
+      "scientific_answer_protocol": "autonomous-response-model-v1",
+      "evaluation_protocol": "scientific-result-only-v1",
+      "condition_protocol": "law-observation-2x2-v1",
+      "user_arithmetic_protocol": "bounded-user-arithmetic-v1",
+      "public_precision_policy": "hidden-evaluation-precision-v1",
+      "task_type": "identification",
+      "task_version": "collision-1d-2.0",
+      "asset_version": "collision-assets-1.1",
+      "benchmark_type": "agentic_physics",
+      "robot_present": false,
+      "difficulty_levels": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "measurement_source": "signed double-photogate timestamps",
+      "visual_measurement_source": "Isaac RGB instrument views",
+      "visual_cameras": [
+        "overview",
+        "mass",
+        "coast",
+        "photogates"
+      ],
+      "trajectory_schema_version": "phybench.studio.trajectory.v1"
+    },
+    "tracks": [
+      "cli",
+      "visual"
+    ],
+    "package_dir": "src/phybench_v2/tasks/collision_1d"
+  },
+  {
+    "id": "column_chromatography_prep",
+    "metadata": {
+      "robot_present": false,
+      "task_type": "preparation",
+      "version": "4.9",
+      "review_receipt_identifiers": [
+        "plate_id"
+      ],
+      "observation_review_protocol": "required-scientific-review-v1",
+      "evaluation_protocol": "scientific-result-only-v1",
+      "condition_protocol": "law-observation-2x2-v1",
+      "user_arithmetic_protocol": "bounded-user-arithmetic-v1",
+      "public_precision_policy": "hidden-evaluation-precision-v1",
+      "difficulties": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ]
+    },
+    "tracks": [
+      "cli",
+      "visual"
+    ],
+    "package_dir": "src/phybench_v2/tasks/column_chromatography_prep"
+  },
+  {
+    "id": "competitive_adsorption_identification",
+    "metadata": {
+      "user_arithmetic_protocol": "bounded-user-arithmetic-v1",
+      "robot_present": false,
+      "task_type": "identification",
+      "version": "5.9",
+      "scientific_answer_protocol": "autonomous-response-model-v1",
+      "observation_review_protocol": "required-scientific-review-v1",
+      "evaluation_protocol": "scientific-result-only-v1",
+      "condition_protocol": "law-observation-2x2-v1",
+      "public_precision_policy": "hidden-evaluation-precision-v1",
+      "difficulties": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ]
+    },
+    "tracks": [
+      "cli",
+      "visual"
+    ],
+    "package_dir": "src/phybench_v2/tasks/competitive_adsorption_identification"
+  },
+  {
+    "id": "conductometric_kinetics",
+    "metadata": {
+      "robot_present": false,
+      "task_type": "identification",
+      "version": "5.10",
+      "review_receipt_identifiers": [
+        "sample_id"
+      ],
+      "scientific_answer_protocol": "autonomous-response-model-v1",
+      "observation_review_protocol": "required-scientific-review-v1",
+      "evaluation_protocol": "scientific-result-only-v1",
+      "condition_protocol": "law-observation-2x2-v1",
+      "user_arithmetic_protocol": "bounded-user-arithmetic-v1",
+      "public_precision_policy": "hidden-evaluation-precision-v1",
+      "difficulties": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ]
+    },
+    "tracks": [
+      "cli",
+      "visual"
+    ],
+    "package_dir": "src/phybench_v2/tasks/conductometric_kinetics"
+  },
+  {
+    "id": "coupled_assay_diagnosis",
+    "metadata": {
+      "robot_present": false,
+      "task_type": "diagnosis",
+      "version": "5.10",
+      "observation_review_protocol": "required-scientific-review-v1",
+      "evaluation_protocol": "scientific-result-only-v1",
+      "condition_protocol": "law-observation-2x2-v1",
+      "user_arithmetic_protocol": "bounded-user-arithmetic-v1",
+      "public_precision_policy": "hidden-evaluation-precision-v1",
+      "difficulties": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ]
+    },
+    "tracks": [
+      "cli",
+      "visual"
+    ],
+    "package_dir": "src/phybench_v2/tasks/coupled_assay_diagnosis"
+  },
+  {
+    "id": "coupled_mode_identification",
+    "metadata": {
+      "user_arithmetic_protocol": "bounded-user-arithmetic-v1",
+      "robot_present": false,
+      "task_type": "identification",
+      "version": "5.9",
+      "review_receipt_identifiers": [
+        "event_id"
+      ],
+      "scientific_answer_protocol": "autonomous-response-model-v1",
+      "observation_review_protocol": "required-scientific-review-v1",
+      "evaluation_protocol": "scientific-result-only-v1",
+      "condition_protocol": "law-observation-2x2-v1",
+      "public_precision_policy": "hidden-evaluation-precision-v1",
+      "measurement_diagnosis": "localized-reading-v1",
+      "difficulties": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ]
+    },
+    "tracks": [
+      "cli",
+      "visual"
+    ],
+    "package_dir": "src/phybench_v2/tasks/coupled_mode_identification"
+  },
+  {
+    "id": "damped_oscillator_identification",
+    "metadata": {
+      "robot_present": false,
+      "task_type": "identification",
+      "version": "5.7",
+      "scientific_answer_protocol": "autonomous-response-model-v1",
+      "observation_review_protocol": "required-scientific-review-v1",
+      "evaluation_protocol": "scientific-result-only-v1",
+      "condition_protocol": "law-observation-2x2-v1",
+      "user_arithmetic_protocol": "bounded-user-arithmetic-v1",
+      "public_precision_policy": "hidden-evaluation-precision-v1",
+      "difficulties": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "instruments": [
+        "motion sensor, 0.001 mm display and 0.1 degree phase display",
+        "frequency generator, 0.01 Hz and 0.001 mm displays"
+      ]
+    },
+    "tracks": [
+      "cli",
+      "visual"
+    ],
+    "package_dir": "src/phybench_v2/tasks/damped_oscillator_identification"
+  },
+  {
+    "id": "double_slit_geometry_identification",
+    "metadata": {
+      "robot_present": false,
+      "task_type": "identification",
+      "version": "5.7",
+      "review_receipt_identifiers": [
+        "event_id"
+      ],
+      "scientific_answer_protocol": "autonomous-response-model-v1",
+      "observation_review_protocol": "required-scientific-review-v1",
+      "evaluation_protocol": "scientific-result-only-v1",
+      "condition_protocol": "law-observation-2x2-v1",
+      "user_arithmetic_protocol": "bounded-user-arithmetic-v1",
+      "public_precision_policy": "hidden-evaluation-precision-v1",
+      "difficulties": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "instruments": [
+        "screen scale, 0.2 mm division",
+        "photodiode display, 0.001 relative-intensity division"
+      ]
+    },
+    "tracks": [
+      "cli",
+      "visual"
+    ],
+    "package_dir": "src/phybench_v2/tasks/double_slit_geometry_identification"
+  },
+  {
+    "id": "electrochemical_impedance_identification",
+    "metadata": {
+      "robot_present": false,
+      "task_type": "identification",
+      "version": "5.7",
+      "review_receipt_identifiers": [
+        "event_id"
+      ],
+      "scientific_answer_protocol": "autonomous-response-model-v1",
+      "observation_review_protocol": "required-scientific-review-v1",
+      "evaluation_protocol": "scientific-result-only-v1",
+      "condition_protocol": "law-observation-2x2-v1",
+      "user_arithmetic_protocol": "bounded-user-arithmetic-v1",
+      "public_precision_policy": "hidden-evaluation-precision-v1",
+      "difficulties": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ]
+    },
+    "tracks": [
+      "cli",
+      "visual"
+    ],
+    "package_dir": "src/phybench_v2/tasks/electrochemical_impedance_identification"
+  },
+  {
+    "id": "enzyme_fractionation_prep",
+    "metadata": {
+      "robot_present": false,
+      "task_type": "preparation",
+      "version": "5.9",
+      "review_receipt_identifiers": [
+        "event"
+      ],
+      "observation_review_protocol": "required-scientific-review-v1",
+      "evaluation_protocol": "scientific-result-only-v1",
+      "condition_protocol": "law-observation-2x2-v1",
+      "user_arithmetic_protocol": "bounded-user-arithmetic-v1",
+      "public_precision_policy": "hidden-evaluation-precision-v1",
+      "difficulties": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ]
+    },
+    "tracks": [
+      "cli",
+      "visual"
+    ],
+    "package_dir": "src/phybench_v2/tasks/enzyme_fractionation_prep"
+  },
+  {
+    "id": "enzyme_inhibition_identification",
+    "metadata": {
+      "robot_present": false,
+      "task_type": "identification",
+      "version": "5.7",
+      "scientific_answer_protocol": "autonomous-response-model-v1",
+      "observation_review_protocol": "required-scientific-review-v1",
+      "evaluation_protocol": "scientific-result-only-v1",
+      "condition_protocol": "law-observation-2x2-v1",
+      "user_arithmetic_protocol": "bounded-user-arithmetic-v1",
+      "public_precision_policy": "hidden-evaluation-precision-v1",
+      "difficulties": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ]
+    },
+    "tracks": [
+      "cli",
+      "visual"
+    ],
+    "package_dir": "src/phybench_v2/tasks/enzyme_inhibition_identification"
+  },
+  {
+    "id": "friction",
+    "metadata": {
+      "difficulties": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "version": "4.7",
+      "task_type": "identification",
+      "task_version": "friction-2.0",
+      "asset_version": "friction-assets-2.0",
+      "observation_review_protocol": "required-scientific-review-v1",
+      "scientific_answer_protocol": "autonomous-response-model-v1",
+      "evaluation_protocol": "scientific-result-only-v1",
+      "condition_protocol": "law-observation-2x2-v1",
+      "user_arithmetic_protocol": "bounded-user-arithmetic-v1",
+      "public_precision_policy": "hidden-evaluation-precision-v1",
+      "benchmark_type": "agentic_physics",
+      "benchmark_goal": "Test whether an agent actively acquires evidence, designs controlled experiments, forms and revises falsifiable hypotheses, and completes physics reasoning through function actions.",
+      "action_interface": "function",
+      "evaluated_capabilities": [
+        "active_evidence_acquisition",
+        "controlled_experiment_design",
+        "falsifiable_hypothesis",
+        "hypothesis_revision",
+        "visual_or_numeric_measurement",
+        "model_identification",
+        "physics_reasoning"
+      ],
+      "track_evidence_boundary": {
+        "visual": "calibrated RGB images only; numeric environment truth is private",
+        "cli": "finite noisy numeric instruments; no rendering or simulator truth"
+      },
+      "units": {
+        "mass": "g",
+        "angle": "deg",
+        "position": "m",
+        "velocity": "m/s",
+        "acceleration": "m/s2",
+        "gravity": "m/s2"
+      },
+      "allowed_masses_g": [
+        50,
+        100,
+        200,
+        400
+      ],
+      "angle_range_deg": [
+        0.0,
+        45.0
+      ],
+      "difficulty_levels": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "public_tools": [
+        "help",
+        "state_hypothesis",
+        "set_mass",
+        "set_angle",
+        "hold_position",
+        "read_static_motion",
+        "release_block",
+        "wait_until_stable",
+        "read_motion_window",
+        "read_angle",
+        "submit"
+      ],
+      "visual_tools": [
+        "help",
+        "state_hypothesis",
+        "set_mass",
+        "set_angle",
+        "hold_position",
+        "observe",
+        "observe_angle",
+        "observe_motion",
+        "release_block",
+        "wait_until_stable",
+        "submit"
+      ],
+      "robot_present": false
+    },
+    "tracks": [
+      "cli",
+      "visual"
+    ],
+    "package_dir": "src/phybench_v2/tasks/friction"
+  },
+  {
+    "id": "fruit_amino_acid_diagnosis",
+    "metadata": {
+      "robot_present": false,
+      "task_type": "diagnosis",
+      "version": "5.8",
+      "review_receipt_identifiers": [
+        "sample_id"
+      ],
+      "observation_review_protocol": "required-scientific-review-v1",
+      "evaluation_protocol": "scientific-result-only-v1",
+      "condition_protocol": "law-observation-2x2-v1",
+      "user_arithmetic_protocol": "bounded-user-arithmetic-v1",
+      "public_precision_policy": "hidden-evaluation-precision-v1",
+      "difficulties": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ]
+    },
+    "tracks": [
+      "cli",
+      "visual"
+    ],
+    "package_dir": "src/phybench_v2/tasks/fruit_amino_acid_diagnosis"
+  },
+  {
+    "id": "gas_seal_diagnosis",
+    "metadata": {
+      "robot_present": false,
+      "task_type": "diagnosis",
+      "version": "5.9",
+      "review_receipt_identifiers": [
+        "sample_id"
+      ],
+      "observation_review_protocol": "required-scientific-review-v1",
+      "evaluation_protocol": "scientific-result-only-v1",
+      "condition_protocol": "law-observation-2x2-v1",
+      "user_arithmetic_protocol": "bounded-user-arithmetic-v1",
+      "public_precision_policy": "hidden-evaluation-precision-v1",
+      "difficulties": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ]
+    },
+    "tracks": [
+      "cli",
+      "visual"
+    ],
+    "package_dir": "src/phybench_v2/tasks/gas_seal_diagnosis"
+  },
+  {
+    "id": "gravity",
+    "metadata": {
+      "robot_present": false,
+      "task_type": "identification",
+      "measurement_diagnosis": "localized-reading-v1",
+      "review_receipt_identifiers": [
+        "drop_id",
+        "frame_index"
+      ],
+      "version": "7.8",
+      "observation_review_protocol": "required-scientific-review-v1",
+      "evaluation_protocol": "scientific-result-only-v1",
+      "condition_protocol": "law-observation-2x2-v1",
+      "user_arithmetic_protocol": "bounded-user-arithmetic-v1",
+      "public_precision_policy": "hidden-evaluation-precision-v1",
+      "difficulties": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "apple_mass_g": 150,
+      "height_range_m": [
+        0.55,
+        2.25
+      ]
+    },
+    "tracks": [
+      "cli",
+      "visual"
+    ],
+    "package_dir": "src/phybench_v2/tasks/gravity"
+  },
+  {
+    "id": "hall_transport_identification",
+    "metadata": {
+      "robot_present": false,
+      "task_type": "identification",
+      "version": "5.7",
+      "review_receipt_identifiers": [
+        "event_id"
+      ],
+      "scientific_answer_protocol": "autonomous-response-model-v1",
+      "observation_review_protocol": "required-scientific-review-v1",
+      "evaluation_protocol": "scientific-result-only-v1",
+      "condition_protocol": "law-observation-2x2-v1",
+      "user_arithmetic_protocol": "bounded-user-arithmetic-v1",
+      "public_precision_policy": "hidden-evaluation-precision-v1",
+      "difficulties": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ]
+    },
+    "tracks": [
+      "cli",
+      "visual"
+    ],
+    "package_dir": "src/phybench_v2/tasks/hall_transport_identification"
+  },
+  {
+    "id": "hysteresis_memory_identification",
+    "metadata": {
+      "robot_present": false,
+      "task_type": "identification",
+      "version": "5.8",
+      "review_receipt_identifiers": [
+        "event_id",
+        "point"
+      ],
+      "scientific_answer_protocol": "autonomous-response-model-v1",
+      "observation_review_protocol": "required-scientific-review-v1",
+      "evaluation_protocol": "scientific-result-only-v1",
+      "condition_protocol": "law-observation-2x2-v1",
+      "user_arithmetic_protocol": "bounded-user-arithmetic-v1",
+      "public_precision_policy": "hidden-evaluation-precision-v1",
+      "difficulties": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ]
+    },
+    "tracks": [
+      "cli",
+      "visual"
+    ],
+    "package_dir": "src/phybench_v2/tasks/hysteresis_memory_identification"
+  },
+  {
+    "id": "isopentyl_acetate_prep",
+    "metadata": {
+      "robot_present": false,
+      "task_type": "preparation",
+      "version": "5.8",
+      "review_receipt_identifiers": [
+        "event"
+      ],
+      "observation_review_protocol": "required-scientific-review-v1",
+      "evaluation_protocol": "scientific-result-only-v1",
+      "condition_protocol": "law-observation-2x2-v1",
+      "user_arithmetic_protocol": "bounded-user-arithmetic-v1",
+      "public_precision_policy": "hidden-evaluation-precision-v1",
+      "difficulties": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ]
+    },
+    "tracks": [
+      "cli",
+      "visual"
+    ],
+    "package_dir": "src/phybench_v2/tasks/isopentyl_acetate_prep"
+  },
+  {
+    "id": "isotope_flux_identification",
+    "metadata": {
+      "user_arithmetic_protocol": "bounded-user-arithmetic-v1",
+      "robot_present": false,
+      "task_type": "identification",
+      "version": "5.9",
+      "review_receipt_identifiers": [
+        "event_id"
+      ],
+      "observation_review_protocol": "required-scientific-review-v1",
+      "evaluation_protocol": "scientific-result-only-v1",
+      "scientific_answer_protocol": "autonomous-response-model-v1",
+      "condition_protocol": "law-observation-2x2-v1",
+      "public_precision_policy": "hidden-evaluation-precision-v1",
+      "difficulties": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ]
+    },
+    "tracks": [
+      "cli",
+      "visual"
+    ],
+    "package_dir": "src/phybench_v2/tasks/isotope_flux_identification"
+  },
+  {
+    "id": "membrane_transport_identification",
+    "metadata": {
+      "robot_present": false,
+      "task_type": "identification",
+      "version": "5.7",
+      "review_receipt_identifiers": [
+        "event",
+        "event_id"
+      ],
+      "scientific_answer_protocol": "autonomous-response-model-v1",
+      "observation_review_protocol": "required-scientific-review-v1",
+      "evaluation_protocol": "scientific-result-only-v1",
+      "condition_protocol": "law-observation-2x2-v1",
+      "user_arithmetic_protocol": "bounded-user-arithmetic-v1",
+      "public_precision_policy": "hidden-evaluation-precision-v1",
+      "difficulties": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ]
+    },
+    "tracks": [
+      "cli",
+      "visual"
+    ],
+    "package_dir": "src/phybench_v2/tasks/membrane_transport_identification"
+  },
+  {
+    "id": "michelson_refractivity_identification",
+    "metadata": {
+      "robot_present": false,
+      "task_type": "identification",
+      "version": "5.6",
+      "scientific_answer_protocol": "autonomous-response-model-v1",
+      "observation_review_protocol": "required-scientific-review-v1",
+      "evaluation_protocol": "scientific-result-only-v1",
+      "condition_protocol": "law-observation-2x2-v1",
+      "user_arithmetic_protocol": "bounded-user-arithmetic-v1",
+      "public_precision_policy": "hidden-evaluation-precision-v1",
+      "difficulties": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "wavelength_nm": 632.8,
+      "cell_length_mm": 20.0
+    },
+    "tracks": [
+      "cli",
+      "visual"
+    ],
+    "package_dir": "src/phybench_v2/tasks/michelson_refractivity_identification"
+  },
+  {
+    "id": "nmr_mixture_identification",
+    "metadata": {
+      "user_arithmetic_protocol": "bounded-user-arithmetic-v1",
+      "robot_present": false,
+      "task_type": "identification",
+      "version": "5.10",
+      "review_receipt_identifiers": [
+        "event_id"
+      ],
+      "scientific_answer_protocol": "autonomous-response-model-v1",
+      "observation_review_protocol": "required-scientific-review-v1",
+      "evaluation_protocol": "scientific-result-only-v1",
+      "condition_protocol": "law-observation-2x2-v1",
+      "public_precision_policy": "hidden-evaluation-precision-v1",
+      "difficulties": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ]
+    },
+    "tracks": [
+      "cli",
+      "visual"
+    ],
+    "package_dir": "src/phybench_v2/tasks/nmr_mixture_identification"
+  },
+  {
+    "id": "opamp_distortion_diagnosis",
+    "metadata": {
+      "robot_present": false,
+      "task_type": "diagnosis",
+      "version": "6.6",
+      "scientific_answer_protocol": "autonomous-response-model-v1",
+      "observation_review_protocol": "required-scientific-review-v1",
+      "evaluation_protocol": "scientific-result-only-v1",
+      "condition_protocol": "law-observation-2x2-v1",
+      "user_arithmetic_protocol": "bounded-user-arithmetic-v1",
+      "public_precision_policy": "hidden-evaluation-precision-v1",
+      "difficulties": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ]
+    },
+    "tracks": [
+      "cli",
+      "visual"
+    ],
+    "package_dir": "src/phybench_v2/tasks/opamp_distortion_diagnosis"
+  },
+  {
+    "id": "ph_meter_fault",
+    "metadata": {
+      "robot_present": false,
+      "task_type": "diagnosis",
+      "version": "7.8",
+      "observation_review_protocol": "required-scientific-review-v1",
+      "evaluation_protocol": "scientific-result-only-v1",
+      "condition_protocol": "law-observation-2x2-v1",
+      "user_arithmetic_protocol": "bounded-user-arithmetic-v1",
+      "public_precision_policy": "hidden-evaluation-precision-v1",
+      "difficulties": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "standards": {
+        "buffer_4": 4.0,
+        "buffer_5": 5.0,
+        "buffer_6": 6.0,
+        "buffer_7": 7.0,
+        "buffer_8": 8.0,
+        "buffer_9": 9.0,
+        "buffer_10": 10.0
+      }
+    },
+    "tracks": [
+      "cli",
+      "visual"
+    ],
+    "package_dir": "src/phybench_v2/tasks/ph_meter_fault"
+  },
+  {
+    "id": "photoelectric_effect_identification",
+    "metadata": {
+      "robot_present": false,
+      "task_type": "identification",
+      "version": "5.7",
+      "scientific_answer_protocol": "autonomous-response-model-v1",
+      "observation_review_protocol": "required-scientific-review-v1",
+      "evaluation_protocol": "scientific-result-only-v1",
+      "condition_protocol": "law-observation-2x2-v1",
+      "user_arithmetic_protocol": "bounded-user-arithmetic-v1",
+      "public_precision_policy": "hidden-evaluation-precision-v1",
+      "difficulties": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "instruments": [
+        "voltmeter, 0.01 V display",
+        "frequency selector, 0.01 x10^14 Hz display"
+      ]
+    },
+    "tracks": [
+      "cli",
+      "visual"
+    ],
+    "package_dir": "src/phybench_v2/tasks/photoelectric_effect_identification"
+  },
+  {
+    "id": "powder_lattice_identification",
+    "metadata": {
+      "robot_present": false,
+      "task_type": "identification",
+      "version": "5.7",
+      "review_receipt_identifiers": [
+        "event"
+      ],
+      "scientific_answer_protocol": "autonomous-response-model-v1",
+      "observation_review_protocol": "required-scientific-review-v1",
+      "evaluation_protocol": "scientific-result-only-v1",
+      "condition_protocol": "law-observation-2x2-v1",
+      "user_arithmetic_protocol": "bounded-user-arithmetic-v1",
+      "public_precision_policy": "hidden-evaluation-precision-v1",
+      "difficulties": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ]
+    },
+    "tracks": [
+      "cli",
+      "visual"
+    ],
+    "package_dir": "src/phybench_v2/tasks/powder_lattice_identification"
+  },
+  {
+    "id": "protein_working_solution_prep",
+    "metadata": {
+      "robot_present": false,
+      "task_type": "preparation",
+      "version": "5.7",
+      "observation_review_protocol": "required-scientific-review-v1",
+      "evaluation_protocol": "scientific-result-only-v1",
+      "condition_protocol": "law-observation-2x2-v1",
+      "user_arithmetic_protocol": "bounded-user-arithmetic-v1",
+      "public_precision_policy": "hidden-evaluation-precision-v1",
+      "difficulties": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ]
+    },
+    "tracks": [
+      "cli",
+      "visual"
+    ],
+    "package_dir": "src/phybench_v2/tasks/protein_working_solution_prep"
+  },
+  {
+    "id": "rc_circuit_fault",
+    "metadata": {
+      "robot_present": false,
+      "task_type": "diagnosis",
+      "version": "7.9",
+      "observation_review_protocol": "required-scientific-review-v1",
+      "evaluation_protocol": "scientific-result-only-v1",
+      "condition_protocol": "law-observation-2x2-v1",
+      "user_arithmetic_protocol": "bounded-user-arithmetic-v1",
+      "public_precision_policy": "hidden-evaluation-precision-v1",
+      "difficulties": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ]
+    },
+    "tracks": [
+      "cli",
+      "visual"
+    ],
+    "package_dir": "src/phybench_v2/tasks/rc_circuit_fault"
+  },
+  {
+    "id": "reactor_mixing_diagnosis",
+    "metadata": {
+      "user_arithmetic_protocol": "bounded-user-arithmetic-v1",
+      "robot_present": false,
+      "task_type": "diagnosis",
+      "version": "5.9",
+      "review_receipt_identifiers": [
+        "event",
+        "point"
+      ],
+      "observation_review_protocol": "required-scientific-review-v1",
+      "scientific_answer_protocol": "autonomous-response-model-v1",
+      "evaluation_protocol": "scientific-result-only-v1",
+      "condition_protocol": "law-observation-2x2-v1",
+      "public_precision_policy": "hidden-evaluation-precision-v1",
+      "difficulties": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ]
+    },
+    "tracks": [
+      "cli",
+      "visual"
+    ],
+    "package_dir": "src/phybench_v2/tasks/reactor_mixing_diagnosis"
+  },
+  {
+    "id": "recrystallization_prep",
+    "metadata": {
+      "robot_present": false,
+      "task_type": "preparation",
+      "version": "5.7",
+      "observation_review_protocol": "required-scientific-review-v1",
+      "evaluation_protocol": "scientific-result-only-v1",
+      "condition_protocol": "law-observation-2x2-v1",
+      "user_arithmetic_protocol": "bounded-user-arithmetic-v1",
+      "public_precision_policy": "hidden-evaluation-precision-v1",
+      "difficulties": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ]
+    },
+    "tracks": [
+      "cli",
+      "visual"
+    ],
+    "package_dir": "src/phybench_v2/tasks/recrystallization_prep"
+  },
+  {
+    "id": "refraction",
+    "metadata": {
+      "robot_present": false,
+      "task_type": "identification",
+      "version": "7.7",
+      "scientific_answer_protocol": "autonomous-response-model-v1",
+      "observation_review_protocol": "required-scientific-review-v1",
+      "evaluation_protocol": "scientific-result-only-v1",
+      "condition_protocol": "law-observation-2x2-v1",
+      "user_arithmetic_protocol": "bounded-user-arithmetic-v1",
+      "public_precision_policy": "hidden-evaluation-precision-v1",
+      "difficulties": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "wavelengths_nm": [
+        450,
+        532,
+        650
+      ],
+      "instruments": [
+        "protractor, smallest division 2 degrees"
+      ]
+    },
+    "tracks": [
+      "cli",
+      "visual"
+    ],
+    "package_dir": "src/phybench_v2/tasks/refraction"
+  },
+  {
+    "id": "resistivity_interface_identification",
+    "metadata": {
+      "user_arithmetic_protocol": "bounded-user-arithmetic-v1",
+      "public_precision_policy": "hidden-evaluation-precision-v1",
+      "condition_protocol": "law-observation-2x2-v1",
+      "robot_present": false,
+      "task_type": "identification",
+      "version": "5.7",
+      "scientific_answer_protocol": "autonomous-response-model-v1",
+      "observation_review_protocol": "required-scientific-review-v1",
+      "evaluation_protocol": "scientific-result-only-v1",
+      "difficulties": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ]
+    },
+    "tracks": [
+      "cli",
+      "visual"
+    ],
+    "package_dir": "src/phybench_v2/tasks/resistivity_interface_identification"
+  },
+  {
+    "id": "restriction_map_identification",
+    "metadata": {
+      "robot_present": false,
+      "task_type": "identification",
+      "version": "4.8",
+      "review_receipt_identifiers": [
+        "event_id"
+      ],
+      "observation_review_protocol": "required-scientific-review-v1",
+      "evaluation_protocol": "scientific-result-only-v1",
+      "condition_protocol": "law-observation-2x2-v1",
+      "user_arithmetic_protocol": "bounded-user-arithmetic-v1",
+      "public_precision_policy": "hidden-evaluation-precision-v1",
+      "difficulties": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ]
+    },
+    "tracks": [
+      "cli",
+      "visual"
+    ],
+    "package_dir": "src/phybench_v2/tasks/restriction_map_identification"
+  },
+  {
+    "id": "solid_state_spinel_preparation",
+    "metadata": {
+      "robot_present": false,
+      "task_type": "preparation",
+      "version": "1.12",
+      "evaluation_protocol": "scientific-result-only-v1",
+      "condition_protocol": "law-observation-2x2-v1",
+      "observation_review_protocol": "required-scientific-review-v1",
+      "user_arithmetic_protocol": "bounded-user-arithmetic-v1",
+      "public_precision_policy": "hidden-evaluation-precision-v1",
+      "difficulties": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ]
+    },
+    "tracks": [
+      "cli",
+      "visual"
+    ],
+    "package_dir": "src/phybench_v2/tasks/solid_state_spinel_preparation"
+  },
+  {
+    "id": "spectral_mixture_prep",
+    "metadata": {
+      "robot_present": false,
+      "task_type": "preparation",
+      "version": "7.8",
+      "review_receipt_identifiers": [
+        "sample_id"
+      ],
+      "observation_review_protocol": "required-scientific-review-v1",
+      "evaluation_protocol": "scientific-result-only-v1",
+      "condition_protocol": "law-observation-2x2-v1",
+      "user_arithmetic_protocol": "bounded-user-arithmetic-v1",
+      "public_precision_policy": "hidden-evaluation-precision-v1",
+      "difficulties": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ]
+    },
+    "tracks": [
+      "cli",
+      "visual"
+    ],
+    "package_dir": "src/phybench_v2/tasks/spectral_mixture_prep"
+  },
+  {
+    "id": "string_resonance_identification",
+    "metadata": {
+      "user_arithmetic_protocol": "bounded-user-arithmetic-v1",
+      "public_precision_policy": "hidden-evaluation-precision-v1",
+      "robot_present": false,
+      "task_type": "identification",
+      "version": "5.10",
+      "review_receipt_identifiers": [
+        "sample_id"
+      ],
+      "scientific_answer_protocol": "autonomous-response-model-v1",
+      "observation_review_protocol": "required-scientific-review-v1",
+      "evaluation_protocol": "scientific-result-only-v1",
+      "condition_protocol": "law-observation-2x2-v1",
+      "difficulties": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ]
+    },
+    "tracks": [
+      "cli",
+      "visual"
+    ],
+    "package_dir": "src/phybench_v2/tasks/string_resonance_identification"
+  },
+  {
+    "id": "thermal_conductivity_identification",
+    "metadata": {
+      "user_arithmetic_protocol": "bounded-user-arithmetic-v1",
+      "public_precision_policy": "hidden-evaluation-precision-v1",
+      "robot_present": false,
+      "task_type": "identification",
+      "version": "5.7",
+      "review_receipt_identifiers": [
+        "event_id"
+      ],
+      "scientific_answer_protocol": "autonomous-response-model-v1",
+      "observation_review_protocol": "required-scientific-review-v1",
+      "evaluation_protocol": "scientific-result-only-v1",
+      "condition_protocol": "law-observation-2x2-v1",
+      "difficulties": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "instruments": [
+        "calibrated temperature array, 0.1 degC display",
+        "power meter, 0.1 W display"
+      ]
+    },
+    "tracks": [
+      "cli",
+      "visual"
+    ],
+    "package_dir": "src/phybench_v2/tasks/thermal_conductivity_identification"
+  },
+  {
+    "id": "titration",
+    "metadata": {
+      "user_arithmetic_protocol": "bounded-user-arithmetic-v1",
+      "public_precision_policy": "hidden-evaluation-precision-v1",
+      "robot_present": false,
+      "task_type": "identification",
+      "version": "5.7",
+      "review_receipt_identifiers": [
+        "sample_id"
+      ],
+      "scientific_answer_protocol": "autonomous-response-model-v1",
+      "observation_review_protocol": "required-scientific-review-v1",
+      "evaluation_protocol": "scientific-result-only-v1",
+      "condition_protocol": "law-observation-2x2-v1",
+      "difficulties": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "titrant": "NaOH 0.1000 mol/L",
+      "aliquot_ml": 25.0,
+      "burette_capacity_ml": 50.0
+    },
+    "tracks": [
+      "cli",
+      "visual"
+    ],
+    "package_dir": "src/phybench_v2/tasks/titration"
+  },
+  {
+    "id": "venturi_meter_fault_diagnosis",
+    "metadata": {
+      "robot_present": false,
+      "task_type": "diagnosis",
+      "version": "5.8",
+      "observation_review_protocol": "required-scientific-review-v1",
+      "evaluation_protocol": "scientific-result-only-v1",
+      "condition_protocol": "law-observation-2x2-v1",
+      "user_arithmetic_protocol": "bounded-user-arithmetic-v1",
+      "public_precision_policy": "hidden-evaluation-precision-v1",
+      "difficulties": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ]
+    },
+    "tracks": [
+      "cli",
+      "visual"
+    ],
+    "package_dir": "src/phybench_v2/tasks/venturi_meter_fault_diagnosis"
+  },
+  {
+    "id": "viscoelastic_recovery_identification",
+    "metadata": {
+      "user_arithmetic_protocol": "bounded-user-arithmetic-v1",
+      "public_precision_policy": "hidden-evaluation-precision-v1",
+      "robot_present": false,
+      "task_type": "identification",
+      "version": "5.7",
+      "scientific_answer_protocol": "autonomous-response-model-v1",
+      "observation_review_protocol": "required-scientific-review-v1",
+      "evaluation_protocol": "scientific-result-only-v1",
+      "condition_protocol": "law-observation-2x2-v1",
+      "difficulties": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ]
+    },
+    "tracks": [
+      "cli",
+      "visual"
+    ],
+    "package_dir": "src/phybench_v2/tasks/viscoelastic_recovery_identification"
+  }
+]

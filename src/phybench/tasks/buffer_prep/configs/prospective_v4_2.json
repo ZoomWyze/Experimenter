@@ -1,0 +1,19 @@
+{
+  "task": "buffer_prep",
+  "task_version": "4.2",
+  "evaluation_protocol": "scientific-outcome-v1",
+  "evidence_protocol": "prospective-evidence-v2",
+  "condition_protocol": "baseline-observation-structure-v1",
+  "success": "valid_submission AND scientific_result_correct AND evidence_sufficient AND within_budget",
+  "public_contract": "../contract.py",
+  "evidence_implementation": "../evidence.py",
+  "prospective_implementation": "../../../core/prospective.py",
+  "prediction_contract": "../prediction_contract.py",
+  "prediction": "quantity=ph，conditions={beaker_id,addition}，容差 0.05 pH。evidence_id=b<beaker_id>:<sequence>；addition 是包含加液与 settle 的采集序号，初始为 0。",
+  "l1": "标称乙酸，电极与递送正常。",
+  "l2": "同一化学系统与递送误差，接近目标时一次 pH 显示偏移；原事件后保持组成复测，需两条正常一致读数。",
+  "l3": "原液预中和比例 0.18–0.30，条件采样确保初始 pH 至少低于目标 0.15；不同组成的两次观测反驳未中和酸假设。",
+  "acceptance_status": "local development candidate; see current task card and audit evidence",
+  "revision": "evidence-gate-alignment-20261119",
+  "evidence_alignment": "成品真实pH容差仍为0.05；显示证据为0.05物理容差加0.03读数余量，独立复测不变。"
+}

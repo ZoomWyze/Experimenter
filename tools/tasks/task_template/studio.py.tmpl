@@ -1,0 +1,53 @@
+"""Agent Studio contract for the $title task."""
+
+from phybench.studio.contracts import HELP, HYPOTHESIS, StudioTask, function_schema
+from phybench.core.observation_review import PUBLIC_CONTRACT, schema as review_schema
+
+from .robot_free import VISUAL_VIEWS
+from .spec import TASK
+
+MEASUREMENT_ITEM = {
+    "type": "object",
+    "properties": {"quantity": {"type": "string"}, "value": {"type": "number"}},
+    "required": ["quantity", "value"],
+    "additionalProperties": False,
+}
+
+STUDIO = StudioTask(
+    task_id="$task",
+    title=TASK.title,
+    subtitle="TODO: one line in plain English",
+    task_prompt=(
+        "TODO: the scientific goal and required final result. Put apparatus instructions in help. Plain English, "
+        "short sentences. Do not repeat the rules of the shared system prompt and do not hint at the "
+        "hidden levels."
+    ),
+    tools=(
+        HELP,
+        HYPOTHESIS,
+        # TODO: one function_schema per laboratory operation.
+        function_schema(
+            "observe",
+            "Capture an Isaac RGB view without changing the apparatus.",
+            {
+                "view": {"type": "string", "enum": list(VISUAL_VIEWS)},
+                "tag": {"type": "string", "pattern": "^[A-Za-z0-9_.-]{1,63}$$"},
+            },
+            ("view",),
+        ),
+        function_schema(
+            "submit",
+            "Submit the final scientific result. " + PUBLIC_CONTRACT,
+            {"observation_review": review_schema("$task"),
+             "measurements": {"type": "array", "items": MEASUREMENT_ITEM}, "reasoning": {"type": "string"}},
+            ("observation_review",),
+        ),
+    ),
+    difficulties=(
+        {"id": "L1", "title": "L1 TODO"},
+        {"id": "L2", "title": "L2 TODO"},
+        {"id": "L3", "title": "L3 TODO"},
+        {"id": "L4", "title": "L4 TODO"},
+    ),
+    default_difficulty="L1",
+)

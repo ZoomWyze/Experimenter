@@ -1,0 +1,126 @@
+{
+  "task": "gravity",
+  "task_version": "4.0",
+  "asset_layer_version": "4.0",
+  "constant_g_relative_tolerance": 0.02,
+  "audit_runtime": "CPU OpenUSD; no RTX rendering",
+  "evaluation_protocol": "scientific-outcome-v1",
+  "condition_protocol": "baseline-observation-structure-v1",
+  "geometry_policy": "preserve calibrated geometry; update layer metadata only",
+  "rtx_acceptance": "not_run_for_4.0",
+  "real_model_evaluation": "not_run_for_4.0",
+  "local_structure_audit": {
+    "usd_stages": 8,
+    "stages": [
+      {
+        "path": "layouts/gravity_scene_demo.usda",
+        "prims": 815,
+        "geometry_prims": 598,
+        "cameras": [
+          "/World/OverviewCamera",
+          "/World/MeasurementCamera",
+          "/World/Review/Overview",
+          "/World/ReviewLayer/OverviewCamera",
+          "/World/ReviewLayer/CloseupCamera",
+          "/World/ReviewLayer/InstrumentsCamera"
+        ],
+        "meters_per_unit": 1.0,
+        "up_axis": "Z"
+      },
+      {
+        "path": "layouts/gravity_scene_layout.usda",
+        "prims": 720,
+        "geometry_prims": 521,
+        "cameras": [
+          "/World/OverviewCamera",
+          "/World/MeasurementCamera",
+          "/World/Review/Overview"
+        ],
+        "meters_per_unit": 1.0,
+        "up_axis": "Z"
+      },
+      {
+        "path": "source/apple.usda",
+        "prims": 4,
+        "geometry_prims": 3,
+        "cameras": [],
+        "meters_per_unit": 1.0,
+        "up_axis": "Z"
+      },
+      {
+        "path": "source/calibration_safety.usda",
+        "prims": 4,
+        "geometry_prims": 0,
+        "cameras": [],
+        "meters_per_unit": 1.0,
+        "up_axis": "Z"
+      },
+      {
+        "path": "source/catch_tray.usda",
+        "prims": 5,
+        "geometry_prims": 3,
+        "cameras": [],
+        "meters_per_unit": 1.0,
+        "up_axis": "Z"
+      },
+      {
+        "path": "source/imaging_rig.usda",
+        "prims": 4,
+        "geometry_prims": 2,
+        "cameras": [],
+        "meters_per_unit": 1.0,
+        "up_axis": "Z"
+      },
+      {
+        "path": "source/precision_ruler.usda",
+        "prims": 5,
+        "geometry_prims": 2,
+        "cameras": [],
+        "meters_per_unit": 1.0,
+        "up_axis": "Z"
+      },
+      {
+        "path": "source/release_module.usda",
+        "prims": 3,
+        "geometry_prims": 2,
+        "cameras": [],
+        "meters_per_unit": 1.0,
+        "up_axis": "Z"
+      }
+    ],
+    "failures": []
+  },
+  "files_sha256": {
+    "README.md": "4a565fdef85aea07b3fe5ef06771ae0b3e18ebfe3b3bc7d161b38d614fc01bdc",
+    "history/outcome-pilot-v2-manifest.json": "77db1d8aca97e85481268434d033b180bf4f9b8af11c43b98e80397ef5a10c0c",
+    "layouts/gravity_scene_demo.usda": "97d73a57498e4de3db0ff1f13d5b25b41b62ddab2cb78e90e32b688587454d52",
+    "layouts/gravity_scene_layout.usda": "b490395b59c5974e148ec0246db32afdfd90278f69a921d2761347b89c761533",
+    "source/apple.usda": "9e81220ea1fdfeecaa4c16d6bf6657696a86597929b32fed2c6c30349fb70d84",
+    "source/calibration_safety.usda": "20b9806af390a3734166b81ad891b823572146409366ee41a6a6aaf2022ca845",
+    "source/catch_tray.usda": "b0b11f9a5e8b94c1b8b7b978dc5a0e4948205931f51aa18e9ff629165ec45992",
+    "source/imaging_rig.usda": "f548dc25e29e4701790ed2bcba29ed33decc4ebb1d921d66ecd01a059bd9ddcb",
+    "source/precision_ruler.usda": "6aa5624de23747b53a7152ac111c7456454871b8e9c3d67bf1a8faf8f9936101",
+    "source/release_module.usda": "51f0c6fff6aa6c761f02fc47db805b3d1a2a1fd467ff9d3df3398e271ba7e323"
+  },
+  "contract_sources_sha256": {
+    "src/phybench/tasks/gravity/README.md": "3170f9b44150fe38b3ec5d13e875c347c22a47cd26544459592711de4a13c2c3",
+    "src/phybench/tasks/gravity/__init__.py": "2c4d31a2e15b43f26c8ac1f7ba79fd467da1720f1d30e27f9eaf78dbcf3bbe92",
+    "src/phybench/tasks/gravity/configs/README.md": "87ec95471c50e8c28b408429d9821cb3d1ba176a044adc1e5bdc7c0cf7b1236c",
+    "src/phybench/tasks/gravity/configs/conclusion_v3.json": "d1014dfeb8411b0b1c0c4e8a54ea7e77e4f8da24d8f1a4ddf7473bc44b0d11a8",
+    "src/phybench/tasks/gravity/configs/evidence_v4.json": "5dea6f207d158663fb836a51b95fd82b4435f1a3a9bef94af3fbab9ffbb039e4",
+    "src/phybench/tasks/gravity/configs/gradient_v1.json": "4db0c5609ac41502e13dba010c864f0a5af1afa38747b9e55e4ea3b1088e48a5",
+    "src/phybench/tasks/gravity/configs/gradient_v2.json": "becedc3faaa06969251b93e9a477763f1f5b341d2d8660f3ad808a39e4f87483",
+    "src/phybench/tasks/gravity/contract.py": "c7657c093c6d84d8aa03f146690cfa5bd58ff0327044c4a51bcfd63054be5a08",
+    "src/phybench/tasks/gravity/evaluator.py": "e85887bce4b00af605523ee7203be1eb784bbaedb4f96dff04c58b5377294325",
+    "src/phybench/tasks/gravity/evidence.py": "7814b57103081c8b56639105c15b151ee318abf2dadc97ece3bc67ed802a86e6",
+    "src/phybench/tasks/gravity/isaac_scene.py": "4257773f859222c628866c3699acdda63fe6b926206ab5c9772c57415e51638b",
+    "src/phybench/tasks/gravity/model.py": "ed5cc9a603c819366e276247a2ae2a13e52f74947f161112fb5a8163d8fcfb93",
+    "src/phybench/tasks/gravity/robot_free.py": "2e25f337863d83b3faf8c201fec5f84453219177cabe4383e7e12daf5f3c28ff",
+    "src/phybench/tasks/gravity/spec.py": "b4ec94ae967e7793a95ce561cd93f1489795a0542c52c50b9e6d12bc49df414a",
+    "src/phybench/tasks/gravity/starters/cli/starter/solution.py": "db16777f9b2703efff01a4d1a9f811cfbdf27944f649e71f75f3392c9d1ef39b",
+    "src/phybench/tasks/gravity/starters/visual/starter.py": "db16777f9b2703efff01a4d1a9f811cfbdf27944f649e71f75f3392c9d1ef39b",
+    "src/phybench/tasks/gravity/studio.py": "9def7150c1c8b5fd66322aa0f42927531d21fa07235bc80791490307a3fbbeca",
+    "src/phybench/tasks/gravity/validation.py": "026a8a0c071d9473b7cf8f5d1412ce5c2460cc9b3a4c8d393f094243fee09745",
+    "src/phybench/tasks/gravity/visual.py": "4f095182b04c46f8d8570202f2743edbb19c69159a151b21ed9bfb54785215b0"
+  }
+}

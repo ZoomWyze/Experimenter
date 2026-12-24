@@ -1,0 +1,21 @@
+{
+  "version": "5.1",
+  "evaluation_protocol": "scientific-result-only-v1",
+  "levels": [
+    "L1",
+    "L2",
+    "L3",
+    "L4"
+  ],
+  "curvature_div_range": [
+    25,
+    35
+  ],
+  "observation": {
+    "amplitude_div_range": [
+      5,
+      8
+    ],
+    "schedule": "one-of-first-three-then-one-per-eight-v1"
+  }
+}

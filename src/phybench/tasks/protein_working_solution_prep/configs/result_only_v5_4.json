@@ -1,0 +1,15 @@
+{
+  "task": "protein_working_solution_prep",
+  "version": "5.4",
+  "implemented_levels": [
+    "L1",
+    "L2",
+    "L3",
+    "L4"
+  ],
+  "evaluation_protocol": "scientific-result-only-v1",
+  "condition_protocol": "law-observation-2x2-v1",
+  "request_budget": 200,
+  "runtime_configuration": "model.py; this document records the current registered task identity",
+  "final_acceptance": "actual homogeneous product concentration and retained volume; observation_review required; ordinary notes optional"
+}

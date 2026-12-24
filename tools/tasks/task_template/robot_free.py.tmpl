@@ -1,0 +1,124 @@
+"""Numeric and visual labs for the $title task."""
+
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Any
+
+from phybench.agent.protocol import ToolResult
+from phybench.robot_free.lab import SAFE_TAG, RobotFreeLab
+from phybench.core.outcomes import OutcomeLabMixin
+from phybench.core.observation_review import private_submission_problem
+
+from .evaluator import evaluate_episode
+from .model import ${class_name}Model
+
+VISUAL_VIEWS = ("overview",)  # TODO: overview plus one view per instrument
+
+
+class ${class_name}Lab(OutcomeLabMixin, RobotFreeLab):
+    """Numeric track: tools return the values the instruments display."""
+
+    task_id = "$task"
+    visual_only = False
+
+    def __init__(self, *, seed: int, output_dir: str | Path, difficulty: str | None = None):
+        super().__init__(seed=seed, output_dir=output_dir)
+        self._model = ${class_name}Model(seed=seed, difficulty=difficulty)
+        # Every displayed value; the evaluator checks the required reliability result against these rows.
+        self._displayed: list[dict[str, Any]] = []
+
+    @property
+    def difficulty(self) -> str:
+        return self._model.difficulty
+
+    @property
+    def displayed(self) -> list[dict[str, Any]]:
+        return [dict(row) for row in self._displayed]
+
+    def public_setup(self) -> dict[str, Any]:
+        return dict(self._model.public)
+
+    def help(self) -> dict[str, Any]:
+        self._call("help", {})
+        return self._result("help", ToolResult(True, "available tools", {
+            "goal": "TODO", **self.public_setup(),
+            "tools": ["help", "state_hypothesis", "submit"],
+        }))
+
+    # TODO: one method per laboratory operation, recording each displayed value in self._displayed.
+    # Numeric tools that only read are named read_* and are removed from the visual track.
+
+    def scene_state(self) -> dict[str, Any]:
+        """Private state that Agent Studio sends to Isaac after every tool call.
+
+        Isaac only draws what this returns (switch positions, needle angles, liquid levels, the
+        values the displays show); it never computes results. The dictionary goes to the
+        renderer, never to the model. A task that reuses another task's bench returns the keys
+        that bench's ``isaac_scene.py`` reads in ``sync()``.
+        """
+
+        return {}  # TODO
+
+    def submit(self, measurements: list[dict[str, Any]] | None = None, reasoning: str = "",
+               measurement_assessment=None) -> dict[str, Any]:
+        # The public broker validates observation_review and translates it to
+        # this private field. Ordinary measurement tables and reasoning stay optional.
+        args = {"measurements": measurements, "reasoning": reasoning,
+                "measurement_assessment": measurement_assessment}
+        self._call("submit", args)
+        problem = private_submission_problem(self.task_id, measurement_assessment)
+        if problem:
+            return self._result("submit", ToolResult(False, problem))
+        self._submitted_answer = args
+        return self._result("submit", ToolResult(True, "answer submitted", {}))
+
+    def truth(self) -> dict[str, Any]:
+        return self._model.truth()
+
+
+class ${class_name}VisualLab(${class_name}Lab):
+    """Visual track: no numeric readings; the instruments come back as Isaac images."""
+
+    visual_only = True
+
+    def observe(self, view: str = "overview", tag: str = "$task") -> dict[str, Any]:
+        args = {"view": str(view), "tag": str(tag)}
+        self._call("observe", args)
+        if args["view"] not in VISUAL_VIEWS:
+            return self._result("observe", ToolResult(False, f"view must be one of {', '.join(VISUAL_VIEWS)}"))
+        if not SAFE_TAG.fullmatch(args["tag"]):
+            return self._result("observe", ToolResult(False, "tag must be a safe filename"))
+        return self._result("observe", ToolResult(True, "observation requested", {"camera": args["view"]}))
+
+    def capture_request(self, name, arguments, result):
+        if not result.get("success"):
+            return None
+        if name == "observe":
+            view = str(arguments.get("view") or "overview")
+            return {"view": view, "tag": str(arguments.get("tag") or view), "capture_mode": "single"}
+        # TODO: operations that must return instrument close-ups on their own. Three capture modes:
+        #   {"view": "meter", "tag": "meter", "capture_mode": "single"}
+        #   {"view": "overview", "capture_mode": "views", "views": ["overview", "meter"]}  # 1-8 cameras
+        #   {"view": "meter", "capture_mode": "sequence", "frame_count": 36, "fps": 30}  # motion; the
+        #       scene then needs begin_capture_replay(), capture_at(t) and end_capture_replay()
+        return None
+
+
+def create_lab(*, seed: int, output_dir: str | Path, difficulty: str | None = None) -> ${class_name}Lab:
+    return ${class_name}Lab(seed=seed, output_dir=output_dir, difficulty=difficulty)
+
+
+def create_visual_lab(*, seed: int, output_dir: str | Path, difficulty: str | None = None) -> ${class_name}VisualLab:
+    return ${class_name}VisualLab(seed=seed, output_dir=output_dir, difficulty=difficulty)
+
+
+def reference_solve(lab: ${class_name}Lab) -> dict[str, Any]:
+    """Must pass every level on both tracks for seeds 0-19."""
+
+    # Submit the required observation_review through the public broker.
+    # Hypotheses and ordinary measurement tables remain optional.
+    raise NotImplementedError("run the experiment with the public tools and submit")
+
+
+__all__ = ["create_lab", "create_visual_lab", "evaluate_episode", "reference_solve"]

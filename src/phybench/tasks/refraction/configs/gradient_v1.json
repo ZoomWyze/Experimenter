@@ -1,0 +1,57 @@
+{
+  "schema_version": "phybench.refraction.gradient.v1",
+  "spec_version": "1.0",
+  "shared": {
+    "wavelengths_nm": [
+      450,
+      532,
+      650
+    ],
+    "incident_angle_range_deg": [
+      5,
+      75
+    ],
+    "protractor_minor_division_deg": 2,
+    "air_refractive_index": 1.0,
+    "optical_noise_std_deg": 0.14
+  },
+  "difficulties": {
+    "L1": {
+      "title": "基础折射率测量",
+      "model_family": "constant_index",
+      "red_refractive_index_range": [
+        1.58,
+        1.9
+      ]
+    },
+    "L2": {
+      "title": "鲁棒光路拟合",
+      "model_family": "constant_index",
+      "red_refractive_index_range": [
+        1.58,
+        1.9
+      ],
+      "single_outlier_offset_deg": [
+        2.6,
+        3.8
+      ],
+      "outlier_on": "second to fourth displayed ray, both tracks",
+      "requires_repeat_measurement": true
+    },
+    "L3": {
+      "title": "色散辨识",
+      "model_family": "cauchy_dispersion",
+      "red_refractive_index_range": [
+        1.58,
+        1.9
+      ],
+      "blue_red_index_delta_range": [
+        0.035,
+        0.08
+      ],
+      "requires_all_wavelengths": true
+    }
+  },
+  "historical_only": true,
+  "superseded_by": "task 2.0 model.py, contract.py and evaluator.py; not used at runtime"
+}

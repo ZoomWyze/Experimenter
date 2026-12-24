@@ -1,0 +1,53 @@
+from phybench.core.function_answers import FUNCTION_ANSWER_CONTRACT
+"""Common four-level goal, apparatus manual and final scientific contract."""
+from phybench.core.result_only import SUBMISSION_VALIDITY_CONTRACT
+PROMPT = ('Determine the original cup heat capacity, heat-loss relation and thermometer response. Diagnose '
+ 'the original fault, restore an actually healthy system, and determine the solid specific heat.')
+SCIENTIFIC_PROMPT = ('Determine the original cup heat capacity, heat-loss relation and thermometer response. Diagnose '
+ 'the original fault, restore an actually healthy system, and determine the solid specific heat.')
+INSTRUMENT_HELP = ('Ambient 20 degC; water heat capacity 4.18 J/(g K). Known baseline: (4.18*m+C)*dT/dt=P-H*(T-20), '
+ 'dTprobe/dt=(T-Tprobe)/tau; shared C,H,tau across runs. fill_water(50..150 g) resets water, '
+ 'probe, elapsed time and heater to ambient/off; mass resolution 0.1 g. Heater delivers 0..20 W, '
+ 'resolution 0.01 W. Temperature LCD 0.02 degC; safe temperature 10..60 degC. reference_bath '
+ 'resets a fresh 20-to-40 degC probe step. wait accepts 0..1800 integer seconds: time is exact, '
+ 'increments advance dynamics and acquire; zero is a fresh independent sample. Read/observe '
+ 'replays the current event. Occasional temperature displays may be discrepant. A 50 g solid at 60 '
+ 'degC may be added once to fresh ambient water with heater off: S=0.050*c_solid, K=4.18*m+C; the '
+ 'immediate mixed T=(20*K+60*S)/(K+S), then capacity K+S and the same environmental loss apply; '
+ 'probe retains its temperature. Healthy loss H=0.04..0.12 W/K and probe tau=2..5 s. One probe or '
+ 'insulation replacement is available without any diagnosis prerequisite. start_validation '
+ 'optionally locks repairs; it is not needed for solid addition or submission.')
+SUBMIT_CONTRACT = ('Report diagnosis (none/probe/insulation/other), original cup_heat_capacity_j_k, '
+ 'probe_time_constant_s, heat_loss_coefficients of length 1..17 defining '
+ 'Qloss(x)=sum(h[k]*x**(k+1)) W for temperature excess x=T-20 in K over x=0..20; Qloss must be '
+ 'nonnegative throughout, and solid_specific_heat_j_kg_k. Report the original fault classification '
+ 'and quantitative response over the stated domain. Actual final tau must be in [2,5] s; final '
+ 'linear loss in [0.04,0.12] W/K and maximum actual absolute Qloss on x=0..20 <=2.4 W. No solid '
+ 'acquisition, prediction, measurement table, repair sequence or validation run is required. '
+ 'Required scientific numbers must be finite JSON numbers, not booleans or numeric strings. The '
+ 'first accepted submission closes the experiment. At most 200 requests, including errors and '
+ 'submit, are allowed. Success requires a valid submission, budget compliance and a correct final '
+ 'scientific result. Measurements, reasoning, hypothesis notes and prediction records are optional '
+ 'diagnostic submission fields. A correct final answer may pass without measurement records. '
+ 'Infrastructure failures are reported separately as infra_error. Submit observation_review as a '
+ 'required part of the final scientific result. Its correctness is assessed together with the '
+ 'other final results. Assess the reliability of the acquired readings. Use status consistent and '
+ 'an empty readings list when none are judged unreliable; otherwise use status questioned and '
+ 'identify the readings using the identifiers and quantities specified by submit. Review '
+ 'individual recorded values: a measurement fault makes a reading unreliable only when it changes '
+ 'the displayed value at the instrument resolution. Do not mark unchanged values merely because '
+ 'other readings in the same acquisition are unreliable. This does not prescribe an experimental '
+ 'order or a minimum number of measurements. Each coefficient field also accepts 1..17 '
+ 'ascending-power coefficients, including omitted trailing zeros, or a function object with '
+ 'numerator and denominator arrays (1..17 finite numbers each), optional basis (power or '
+ 'chebyshev, default power), origin (default 0), scale (nonzero, default 1), and output_scale '
+ '(default 1). The represented coefficient kernel is '
+ 'output_scale*N((x-origin)/scale)/D((x-origin)/scale); Chebyshev means T_k of that coordinate. x '
+ 'and output units remain those of the field; output_scale permits explicit unit conversion. '
+ 'Existing outer x factors, reciprocals and square roots still apply. No other object keys are '
+ 'allowed. The denominator must be nonzero everywhere on the closed published domain, including '
+ 'removable holes; required positive/nonnegative physical responses must obey that condition on '
+ 'the entire domain. Acceptance checks the represented function, not its coefficients or degree. '
+ 'Degree limits bound submission size, not a required hidden model family.')
+
+SCIENTIFIC_PROMPT_ONLY=True

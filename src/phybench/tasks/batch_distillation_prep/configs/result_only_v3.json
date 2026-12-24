@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "task": "batch_distillation_prep",
+  "version": "3.0",
+  "evaluation_protocol": "scientific-result-only-v1",
+  "condition_protocol": "law-observation-2x2-v1",
+  "rng_streams": {
+    "parameters": 24083,
+    "structure": 342083,
+    "disturbance": 460241
+  },
+  "sampling": {
+    "initial_x_range": [
+      0.4,
+      0.44
+    ],
+    "refractive_slope_range": [
+      0.06,
+      0.08
+    ],
+    "refractive_intercept_range": [
+      1.31,
+      1.33
+    ]
+  },
+  "levels": {
+    "L1": {
+      "interaction_range": [
+        0.0,
+        0.0
+      ],
+      "sparse_error": false
+    },
+    "L2": {
+      "interaction_range": [
+        0.0,
+        0.0
+      ],
+      "sparse_error": true
+    },
+    "L3": {
+      "interaction_range": [
+        1.0,
+        1.5
+      ],
+      "sparse_error": false
+    },
+    "L4": {
+      "interaction_range": [
+        1.0,
+        1.5
+      ],
+      "sparse_error": true
+    }
+  },
+  "anomaly": {
+    "eligible_fraction_ids": [
+      0,
+      1,
+      2
+    ],
+    "eligible_fresh_sample_positions": [
+      1,
+      2
+    ],
+    "refractive_index_offset_magnitudes": [
+      0.004
+    ]
+  },
+  "request_budget": 200
+}

@@ -1,0 +1,20 @@
+name: AI4S-Experimenter Checks
+on: [push, pull_request]
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[test]'
+      - run: PYTHONPATH=src:. python tools/repository/update_current_status.py
+      - run: PYTHONPATH=src:. python tools/repository/update_current_status.py --check
+      - name: Generate and verify private contracts from checkout
+        run: |
+          PYTHONPATH=src:. python tools/evaluation/freeze_result_only_contracts.py
+          PYTHONPATH=src:. python tools/evaluation/freeze_result_only_contracts.py --check
+      - run: make task-check plugin-check repo-check
+      - run: PYTHONUTF8=1 PYTHONPATH=src:. python tools/testing/run_unit.py --layer cpu
+      - run: PYTHONUTF8=1 PYTHONPATH=src:. python tools/testing/run_unit.py --layer isolation

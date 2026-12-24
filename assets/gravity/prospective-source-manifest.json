@@ -1,0 +1,51 @@
+{
+  "task": "gravity",
+  "task_version": "5.0",
+  "evidence_protocol": "prospective-evidence-v2",
+  "geometry_policy": "preserved calibrated geometry and textures; changed scientific/display-event contract",
+  "scientific_source_sha256": {
+    "src/phybench/tasks/gravity/__init__.py": "2c4d31a2e15b43f26c8ac1f7ba79fd467da1720f1d30e27f9eaf78dbcf3bbe92",
+    "src/phybench/tasks/gravity/configs/conclusion_v3.json": "d1014dfeb8411b0b1c0c4e8a54ea7e77e4f8da24d8f1a4ddf7473bc44b0d11a8",
+    "src/phybench/tasks/gravity/configs/evidence_v4.json": "5dea6f207d158663fb836a51b95fd82b4435f1a3a9bef94af3fbab9ffbb039e4",
+    "src/phybench/tasks/gravity/configs/gradient_v1.json": "4db0c5609ac41502e13dba010c864f0a5af1afa38747b9e55e4ea3b1088e48a5",
+    "src/phybench/tasks/gravity/configs/gradient_v2.json": "becedc3faaa06969251b93e9a477763f1f5b341d2d8660f3ad808a39e4f87483",
+    "src/phybench/tasks/gravity/configs/prospective_v5.json": "fcc92ee5a65991e3ff13af059137d3c76b6024473e988b8554aef61b07cd1f4c",
+    "src/phybench/tasks/gravity/contract.py": "7727e377383970f0678222f2a5b1c62d2224e9b98ec72901bcf6dfc68a46e9b7",
+    "src/phybench/tasks/gravity/evaluator.py": "e9eddc622e206c8dd389bd4322ee9d22fd36554edf93bb6ed6cba581113f378a",
+    "src/phybench/tasks/gravity/evidence.py": "1d21181677bdcc22b7bb077b27a84b0b21c44b234ba7753648d08685a560ef34",
+    "src/phybench/tasks/gravity/isaac_scene.py": "4257773f859222c628866c3699acdda63fe6b926206ab5c9772c57415e51638b",
+    "src/phybench/tasks/gravity/model.py": "ed5cc9a603c819366e276247a2ae2a13e52f74947f161112fb5a8163d8fcfb93",
+    "src/phybench/tasks/gravity/prediction_contract.py": "6b4871ec1346807a045918ca14ac00cbdce7717031eb9dbbc0476e01039e5f4f",
+    "src/phybench/tasks/gravity/robot_free.py": "91e783d517b500031f457bab401408298dfa5b009fbea4b0d346938a65fe937d",
+    "src/phybench/tasks/gravity/spec.py": "19ca48348f07100e7044814538034e7f114b8f76458e95f13321f271828f3851",
+    "src/phybench/tasks/gravity/starters/cli/starter/solution.py": "db16777f9b2703efff01a4d1a9f811cfbdf27944f649e71f75f3392c9d1ef39b",
+    "src/phybench/tasks/gravity/starters/visual/starter.py": "db16777f9b2703efff01a4d1a9f811cfbdf27944f649e71f75f3392c9d1ef39b",
+    "src/phybench/tasks/gravity/studio.py": "fdc4cb53df738eee61d36c84e6f9074bded43e4d1c8ed7311e6591101b788e72",
+    "src/phybench/tasks/gravity/validation.py": "026a8a0c071d9473b7cf8f5d1412ce5c2460cc9b3a4c8d393f094243fee09745",
+    "src/phybench/tasks/gravity/visual.py": "4f095182b04c46f8d8570202f2743edbb19c69159a151b21ed9bfb54785215b0"
+  },
+  "shared_protocol_sha256": {
+    "src/phybench/core/evidence_outcomes.py": "97f5ec28e0c04b32a43852ac287f2b24910eb2891575599f2da16b414f0d8a16",
+    "src/phybench/core/prospective.py": "0c6d0843691f2e31a5ca97b5d549adbea3c37d104a212335becca3d064d06c1e",
+    "src/phybench/studio/agent.py": "47facb8962683f263b4f36870ee09000ab24a6c917343b453773cb487911be49",
+    "src/phybench/studio/server.py": "131b9be8691da85b38fe9f64ad13aadf5d00357a467db5be14f8693219596571"
+  },
+  "asset_files_sha256": {
+    "assets/gravity/outcome-pilot-manifest.json": "38ae152f072c35c68322edaa6f4b60bc032c3da90de6cc6d407d6fb73622dcba",
+    "assets/gravity/README.md": "55b79c2c6aa8f45643d0a516d5afd9cc50cf014c72f8ea3c80ff196ec6a51c4c",
+    "assets/gravity/layouts/gravity_scene_demo.usda": "97d73a57498e4de3db0ff1f13d5b25b41b62ddab2cb78e90e32b688587454d52",
+    "assets/gravity/layouts/gravity_scene_layout.usda": "b490395b59c5974e148ec0246db32afdfd90278f69a921d2761347b89c761533",
+    "assets/gravity/source/apple.usda": "9e81220ea1fdfeecaa4c16d6bf6657696a86597929b32fed2c6c30349fb70d84",
+    "assets/gravity/source/calibration_safety.usda": "20b9806af390a3734166b81ad891b823572146409366ee41a6a6aaf2022ca845",
+    "assets/gravity/source/catch_tray.usda": "b0b11f9a5e8b94c1b8b7b978dc5a0e4948205931f51aa18e9ff629165ec45992",
+    "assets/gravity/source/imaging_rig.usda": "f548dc25e29e4701790ed2bcba29ed33decc4ebb1d921d66ecd01a059bd9ddcb",
+    "assets/gravity/source/precision_ruler.usda": "6aa5624de23747b53a7152ac111c7456454871b8e9c3d67bf1a8faf8f9936101",
+    "assets/gravity/source/release_module.usda": "51f0c6fff6aa6c761f02fc47db805b3d1a2a1fd467ff9d3df3398e271ba7e323"
+  },
+  "source_snapshot_sha256": "eb2a69839d46f145629ee2d7e1fc0753868ca4f00f7a58a970c925559c09046b",
+  "cpu_structure_audit": "runs/six-gradient-design-20261118/asset-structure-04.json",
+  "rtx_acceptance": "not_run_for_this_version",
+  "human_visual_review": "not_run_for_this_version",
+  "real_model_evaluation": "not_run_for_this_version",
+  "historical_manifest_policy": "retain original version identity; no inferred current acceptance"
+}

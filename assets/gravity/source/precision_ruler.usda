@@ -1,0 +1,37 @@
+#usda 1.0
+(
+    customLayerData = {
+        string asset_role = "calibrated apparatus; no hidden scientific condition"
+        string contract_document = "docs/gravity-evidence-v4.md"
+        string historical_rtx_acceptance = "not_run_for_3.0"
+        string rtx_acceptance = "not_run_for_4.0"
+        string task_id = "gravity"
+        string task_version = "4.0"
+    }
+    defaultPrim = "PrecisionRuler"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "PrecisionRuler"
+{
+    def Cube "Face"
+    {
+        double3 xformOp:scale = (0.5, 0.02, 2.48)
+        uniform token[] xformOpOrder = ["xformOp:scale"]
+    }
+
+    def Cube "Body"
+    {
+        double3 xformOp:scale = (0.53, 0.05, 2.51)
+        uniform token[] xformOpOrder = ["xformOp:scale"]
+    }
+
+    def Xform "Ticks"
+    {
+    }
+
+    def Xform "GraduationLabels"
+    {
+    }
+}

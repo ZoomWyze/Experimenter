@@ -1,0 +1,46 @@
+"""Declarative contract for the BSA protein working solution preparation task."""
+
+from phybench.core.task import TaskSpec, TrackSpec
+from .model import LEVELS
+
+
+TASK = TaskSpec(
+    id="protein_working_solution_prep",
+    title="Bovine Serum Albumin Working Solution Preparation and Concentration Validation",
+    summary="Prepare an actual homogeneous BSA working solution meeting concentration and volume targets.",
+    stage_path="assets/protein_working_solution_prep/layouts/protein_working_solution_prep_scene_layout.usda",
+    assets_dir="assets/protein_working_solution_prep",
+    benchmark_dir="src/phybench/tasks/protein_working_solution_prep",
+    config_dir="src/phybench/tasks/protein_working_solution_prep/configs",
+    evaluator="phybench.tasks.protein_working_solution_prep.evaluator:evaluate_episode",
+    tracks=(
+        TrackSpec(
+            id="cli",
+            title="Numerical Observation Track",
+            runner="src/phybench/robot_free/runner.py",
+            description="Event-linked instrument displays returned by public tools.",
+            rendered=False,
+            candidate_template="src/phybench/tasks/protein_working_solution_prep/starters/cli/starter/solution.py",
+            required_artifacts=("result.json", "full_result.json", "transcript.jsonl"),
+        ),
+        TrackSpec(
+            id="visual",
+            title="Visual Observation Track",
+            runner="deploy/agent-studio/start.sh",
+            description="Read event-linked balance, temperature and assay displays from Isaac RGB observations.",
+            rendered=True,
+            candidate_template="src/phybench/tasks/protein_working_solution_prep/starters/visual/starter.py",
+            required_artifacts=("result.json", "full_result.json", "transcript.jsonl", "trajectory.jsonl"),
+        ),
+    ),
+    metadata={
+        "robot_present": False,
+        "task_type": "preparation",
+        "version": '5.7',
+        'observation_review_protocol': 'required-scientific-review-v1', "evaluation_protocol": "scientific-result-only-v1",
+        "condition_protocol": "law-observation-2x2-v1",
+        "user_arithmetic_protocol": "bounded-user-arithmetic-v1",
+        "public_precision_policy": "hidden-evaluation-precision-v1",
+        "difficulties": LEVELS,
+    },
+)

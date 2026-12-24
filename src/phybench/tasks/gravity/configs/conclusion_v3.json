@@ -1,0 +1,44 @@
+{
+  "schema_version": "phybench.gravity.conclusion.v3",
+  "task_version": "3.1",
+  "role": "developer documentation snapshot; runtime contract and evaluator are authoritative",
+  "model_visible": false,
+  "constant_g_relative_tolerance": 0.02,
+  "L1": {
+    "gravity_constant": true,
+    "g_accuracy_required": true
+  },
+  "L2": {
+    "gravity_constant": true,
+    "g_accuracy_required": true,
+    "observed_anomaly_and_unaffected_comparison_required": true
+  },
+  "L3": {
+    "gravity_constant": false,
+    "exploratory_fit_required": true,
+    "fit_accuracy_required": false
+  },
+  "fit": {
+    "representation": "g(t)=sum(a_i*t^i)",
+    "coefficient_units": "m/s^(2+i)",
+    "coefficient_count": [
+      2,
+      10
+    ],
+    "time_origin": "each release",
+    "maximum_domain_s": [
+      0,
+      1.2
+    ],
+    "domain_within_acquired_flight": true
+  },
+  "weighted_scoring": false,
+  "request_budget": 200,
+  "reading_corrections": {
+    "purpose": "self-corrected perception/transcription only",
+    "affects_success": false,
+    "satisfies_instrument_anomaly_requirement": false
+  },
+  "historical_only": true,
+  "superseded_by": "evidence_v4.json and task 4.0 implementation"
+}

@@ -1,0 +1,61 @@
+{
+  "task": "gravity",
+  "task_version": "2.0",
+  "evaluation_protocol": "scientific-outcome-v1",
+  "condition_protocol": "baseline-observation-structure-v1",
+  "geometry_policy": "reuse calibrated geometry and instrument textures; science and contract migration",
+  "rtx_acceptance": "not_run_for_2.0",
+  "files_sha256": {
+    "README.md": "40e37ab90d031b6987a95fc35fe8bb5fde2e9abf6695c10cb2acd35684608921",
+    "layouts/gravity_scene_demo.usda": "e75aaa650ecccfa9a30c0a33d25885150415e5c542d5a0eae6d9e68b4a4fdbac",
+    "layouts/gravity_scene_layout.usda": "eeb765bbdcef1cf9aac1fcd34d0e5f6e062dca893d66e786af74515dfab776ff",
+    "source/apple.usda": "e3f422f7e8258b45fce5b3658d83a05e7c71f2b11af2eb225ee8895e71603d18",
+    "source/calibration_safety.usda": "59262672df8092e233d7e75151726b9e3ab27386e5bdb7e1b33a9381cd705be2",
+    "source/catch_tray.usda": "e828e5b9f56885efb0a11f2173fc56f8c122f88ed77950a0d1975a8d05a9cc90",
+    "source/imaging_rig.usda": "49646379199afc67de2818d3ecef304ab301dc14175e8c6b9ce934431b5aba2c",
+    "source/precision_ruler.usda": "e5e99736e37fce5fed1baa511c5bd9d54bdf62bf8f6d3fe9273cd68126d8b4e5",
+    "source/release_module.usda": "313daedc0c3d79d3b3695ebcabae10b4c355bbbe51f3b3f031550b3d92a64318"
+  },
+  "local_structure_audit": {
+    "task": "gravity",
+    "usd_stages": 8,
+    "images": 0,
+    "failures": [],
+    "isaac_mdl_dependencies": []
+  },
+  "local_reference_matrix": {
+    "passed": 120,
+    "total": 120,
+    "tracks": [
+      "numeric",
+      "privileged_visual_display"
+    ],
+    "levels": [
+      "L1",
+      "L2",
+      "L3"
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ]
+  }
+}

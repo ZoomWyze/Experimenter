@@ -1,0 +1,33 @@
+#usda 1.0
+(
+    customLayerData = {
+        string asset_role = "calibrated apparatus; no hidden scientific condition"
+        string contract_document = "docs/gravity-evidence-v4.md"
+        string historical_rtx_acceptance = "not_run_for_3.0"
+        string rtx_acceptance = "not_run_for_4.0"
+        string task_id = "gravity"
+        string task_version = "4.0"
+    }
+    defaultPrim = "ImagingRig"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "ImagingRig"
+{
+    def Cube "CameraBody"
+    {
+        double3 xformOp:scale = (0.34, 0.26, 0.25)
+        uniform token[] xformOpOrder = ["xformOp:scale"]
+    }
+
+    def Cylinder "Lens"
+    {
+        float height = 0.22
+        float radius = 0.095
+    }
+
+    def Xform "Cable"
+    {
+    }
+}

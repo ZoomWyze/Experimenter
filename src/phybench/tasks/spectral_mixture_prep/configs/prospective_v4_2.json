@@ -1,0 +1,19 @@
+{
+  "task": "spectral_mixture_prep",
+  "task_version": "4.2",
+  "evaluation_protocol": "scientific-outcome-v1",
+  "evidence_protocol": "prospective-evidence-v2",
+  "condition_protocol": "baseline-observation-structure-v1",
+  "success": "valid_submission AND scientific_result_correct AND evidence_sufficient AND within_budget",
+  "public_contract": "../contract.py",
+  "evidence_implementation": "../evidence.py",
+  "prospective_implementation": "../../../core/prospective.py",
+  "prediction_contract": "../prediction_contract.py",
+  "prediction": "quantity=absorbance，conditions={sample_id,wavelength_nm}，容差 0.003 AU。依据为两瓶原液的独立样品 reading_id；产品瓶可提前制备，但所有曝光必须在锁定后生成，每瓶至少两个预测波长。",
+  "l1": "两瓶分别为纯组分，但存在交叉吸收；实际原液浓度未知。",
+  "l2": "同一原液/光谱响应/递送，首次原液曝光产生一次局部扰动；保留原曝光并取得两条相同稀释条件的一致新曝光。",
+  "l3": "两瓶均含交叉组分，每瓶两份独立样品的三波长证据持续反驳纯原液假设。",
+  "acceptance_status": "local development candidate; see current task card and audit evidence",
+  "revision": "evidence-gate-alignment-20261119",
+  "evidence_alignment": "前瞻以未测产品瓶的首次曝光为时间锚；允许锁定前制备，禁止锁定前任意波长曝光；每瓶至少两个预测波长。"
+}

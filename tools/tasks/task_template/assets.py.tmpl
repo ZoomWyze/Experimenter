@@ -1,0 +1,97 @@
+"""USD bench for the $title task.
+
+Build the apparatus at real size on the shared room table, whose top is at z = 0.47 m. The live
+Isaac scene (``isaac_scene.py``) and the layout exporter (``make task-layout TASK=$task``) both
+call ``build()``. The placeholder below is one instrument box; replace it with the apparatus.
+See ``phybench.tasks.circuit.assets`` for a complete bench with meters, needles and textures.
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Any, Callable
+
+from pxr import Gf, UsdGeom, UsdLux
+
+from phybench.labkit import geometry as geo
+from phybench.labkit.usd import MaterialLibrary, author_mesh, place
+
+BENCH_ORIGIN = (0.0, 0.0, 0.47)
+INSTRUMENT_SIZE = (0.16, 0.08, 0.12)
+INSTRUMENT_CENTER = (0.0, 0.10, INSTRUMENT_SIZE[2] / 2.0)
+
+
+def _bench_to_world(point) -> list[float]:
+    return [point[0] + BENCH_ORIGIN[0], point[1] + BENCH_ORIGIN[1], point[2] + BENCH_ORIGIN[2]]
+
+
+def _no_textures(name: str) -> str:
+    raise KeyError(f"texture {name!r} requested, but this bench has no textures.py yet")
+
+
+class ${class_name}Bench:
+    """Build the bench once and expose the setters that draw the lab's scene_state()."""
+
+    def __init__(
+        self,
+        stage,
+        root_path: str,
+        *,
+        texture_dir: str | Path | None = None,
+        texture_resolver: Callable[[Path], str] | None = None,
+        quality: str = "realtime",
+    ):
+        self.stage = stage
+        self.root_path = root_path
+        # The placeholder uses plain colours. For dials, scales and labels, add textures.py with
+        # ensure_textures(directory) -> {name: path} and follow phybench.tasks.circuit.assets: the
+        # live scene passes no texture_dir, so fall back to tempfile.gettempdir() /
+        # "phybench_${task}_textures"; the layout exporter passes assets/$task/textures and a
+        # texture_resolver that turns each file into a path relative to the layout.
+        self.texture_dir = texture_dir
+        self.texture_resolver = texture_resolver
+        self.materials = MaterialLibrary(stage, f"{root_path}/Looks", _no_textures, quality=quality)
+        self.bench_path = f"{root_path}/Bench"
+        bench = UsdGeom.Xform.Define(stage, self.bench_path)
+        bench.AddTranslateOp().Set(Gf.Vec3d(*BENCH_ORIGIN))
+
+    def _mesh(self, relative: str, data: geo.MeshData, material):
+        return author_mesh(self.stage, f"{self.bench_path}/{relative}", data, material)
+
+    def build(self) -> "${class_name}Bench":
+        m = self.materials
+        case = m.preview("InstrumentCase", (0.16, 0.18, 0.20), roughness=0.35, clearcoat=0.4)
+        # TODO: replace the placeholder with the apparatus.
+        self._mesh("Instrument/Case", place(geo.rounded_box(INSTRUMENT_SIZE, 0.008), *INSTRUMENT_CENTER), case)
+        self.build_lights()
+        self.set_state({})
+        return self
+
+    def build_lights(self) -> None:
+        softbox = UsdLux.RectLight.Define(self.stage, f"{self.bench_path}/Lights/Softbox")
+        softbox.CreateIntensityAttr(8200.0)
+        softbox.CreateWidthAttr(1.1)
+        softbox.CreateHeightAttr(0.6)
+        softbox.CreateColorAttr(Gf.Vec3f(1.0, 0.975, 0.94))
+        UsdGeom.Xformable(softbox.GetPrim()).AddTranslateOp().Set(Gf.Vec3d(0.0, 0.0, 1.15))
+
+    def set_state(self, state: dict[str, Any]) -> None:
+        """Move the live parts (needles, sliders, liquid levels, display digits) to ``state``.
+
+        ``state`` is what the lab's scene_state() returned; an empty dict is the reset pose.
+        Move parts with transforms rather than toggling visibility: a static real-time camera
+        keeps ghosts of hidden parts.
+        """
+
+        return None  # TODO
+
+    def camera_view(self, view: str):
+        """Return (eye, target) in world coordinates for every view the visual lab offers."""
+
+        if view == "overview":
+            return _bench_to_world((0.0, -0.75, 0.40)), _bench_to_world((0.0, 0.05, 0.06))
+        # TODO: one close-up per instrument, e.g. "meter".
+        raise ValueError(f"unknown $task camera view: {view}")
+
+
+__all__ = ["BENCH_ORIGIN", "${class_name}Bench"]

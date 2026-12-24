@@ -1,0 +1,45 @@
+#usda 1.0
+(
+    customLayerData = {
+        string asset_role = "calibrated apparatus; no hidden scientific condition"
+        string contract_document = "docs/gravity-evidence-v4.md"
+        string historical_rtx_acceptance = "not_run_for_3.0"
+        string rtx_acceptance = "not_run_for_4.0"
+        string task_id = "gravity"
+        string task_version = "4.0"
+    }
+    defaultPrim = "CatchTray"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "CatchTray"
+{
+    def Cube "Base"
+    {
+        double size = 1
+        double3 xformOp:scale = (0.9, 0.88, 0.015)
+        double3 xformOp:translate = (0, -0.02, 0.0075)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def Cube "Pad"
+    {
+        double size = 1
+        double3 xformOp:scale = (0.8, 0.65, 0.012)
+        double3 xformOp:translate = (0, -0.02, 0.021)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def Cube "FoamInsert"
+    {
+        double size = 1
+        double3 xformOp:scale = (0.78, 0.6, 0.091)
+        double3 xformOp:translate = (0, -0.03, 0.0725)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def Xform "FrontAndRearLips"
+    {
+    }
+}

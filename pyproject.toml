@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "phybench-v2"
+version = "0.6.0"
+description = "AI4S-Experimenter: agentic physics and chemistry benchmarks for visual and instrumented experimentation"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "Pillow>=10", "scipy>=1.10"]
+
+[project.optional-dependencies]
+media = ["imageio-ffmpeg>=0.6"]
+test = ["usd-core==26.8", "hypothesis>=6.100,<7", "pytest>=8,<10", "jsonschema>=4,<5"]
+
+[tool.pytest.ini_options]
+markers = [
+    "negative: verifies rejection paths and absence of side effects",
+    "property: generated tests of general invariants",
+    "mutation: checks whether regression tests detect deliberate source mutations",
+    "security: verifies isolation and information-flow boundaries",
+    "scientific: verifies scientific validity and outcome contracts",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["phybench_v2*"]
+
+[tool.setuptools.package-data]
+"phybench_v2" = ["data/*.json"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"

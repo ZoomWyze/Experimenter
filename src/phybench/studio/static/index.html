@@ -1,0 +1,806 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI4S-Experimenter Agent Studio</title>
+  <link rel="stylesheet" href="/static/vendor/katex.min.css">
+  <style>
+    * { box-sizing: border-box; }
+    :root {
+      color-scheme: dark;
+      --bg: #080b10;
+      --panel: #0d1118;
+      --panel-2: #121822;
+      --line: #252c38;
+      --muted: #8a94a5;
+      --text: #e7ebf2;
+      --cyan: #40d9c7;
+      --cyan-dim: #173e3d;
+      --violet: #a978ff;
+      --amber: #ffbd5a;
+      --danger: #ff6c78;
+      --success: #61d99c;
+      --left-width: 42%;
+    }
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: var(--text); font: 14px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    button, textarea, select { font: inherit; }
+    button { color: inherit; }
+    .app { height: 100%; display: grid; grid-template-rows: 52px 1fr; }
+    .topbar { display: flex; align-items: center; gap: 14px; padding: 0 14px; border-bottom: 1px solid #2a303a; background: #111318; box-shadow: 0 1px 10px #0009; z-index: 20; }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 215px; flex-shrink: 0; white-space: nowrap; font-weight: 700; letter-spacing: .2px; }
+    .mark { width: 29px; height: 29px; display: grid; place-items: center; border: 1px solid #4cf0d4; color: #4cf0d4; font-size: 16px; transform: skew(-7deg); box-shadow: 0 0 18px #2bd8bd28 inset; }
+    .crumb { color: #818997; font-weight: 500; }
+    .task-picker { min-width: 235px; border: 1px solid #343b46; background: #1a1e25; color: var(--text); padding: 7px 34px 7px 11px; border-radius: 7px; outline: none; }
+    .task-picker:focus { border-color: var(--cyan); }
+    .difficulty-picker { min-width: 155px; }
+    .model-picker { min-width: 165px; }
+    .top-spacer { flex: 1; }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #596273; box-shadow: 0 0 0 4px #5962731c; }
+    .status-dot.live { background: var(--success); box-shadow: 0 0 0 4px #61d99c20; }
+    .status-dot.warn { background: var(--amber); }
+    .model-name { color: #b9c1ce; font-size: 13px; }
+    .top-button { border: 1px solid #343b46; border-radius: 7px; background: #191d24; padding: 7px 12px; cursor: pointer; }
+    .top-button:hover { background: #222832; }
+    .top-button:disabled { opacity: .42; cursor: not-allowed; }
+    .evaluate-button.ready { border-color: #357d69; color: #79e5bd; background: #11251f; box-shadow: 0 0 0 3px #61d99c10; }
+    .workspace { min-height: 0; display: grid; grid-template-columns: var(--left-width) 5px 1fr; }
+    .chat-panel { min-width: 360px; min-height: 0; display: grid; grid-template-rows: auto 1fr auto; background: var(--panel); }
+    .chat-head { padding: 13px 17px 11px; border-bottom: 1px solid var(--line); background: #11151c; }
+    .chat-title { display: flex; align-items: center; gap: 9px; font-size: 15px; font-weight: 650; }
+    .chat-title .agent-orbit { width: 18px; height: 18px; border: 2px solid #d7dde7; border-right-color: transparent; border-radius: 50%; position: relative; }
+    .chat-title .agent-orbit:after { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--violet); position: absolute; right: -2px; top: 0; }
+    .task-subtitle { color: var(--muted); font-size: 12px; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .timeline { overflow: auto; padding: 18px 18px 22px; scroll-behavior: smooth; }
+    .timeline::-webkit-scrollbar { width: 9px; }
+    .timeline::-webkit-scrollbar-thumb { background: #343b47; border: 2px solid var(--panel); border-radius: 9px; }
+    .empty { min-height: 100%; display: grid; place-items: center; text-align: center; color: var(--muted); }
+    .empty strong { color: #ced5e0; display: block; font-size: 16px; margin-bottom: 6px; }
+    .event { margin-bottom: 16px; animation: rise .22s ease both; }
+    @keyframes rise { from { transform: translateY(6px); opacity: 0; } }
+    .message { max-width: 92%; border-radius: 11px; padding: 10px 12px; overflow-wrap: anywhere; }
+    .message.user { margin-left: auto; background: #243047; border: 1px solid #34425b; }
+    .message.assistant { background: transparent; padding-left: 2px; font-size: 14px; }
+    .actor { display: flex; align-items: center; gap: 7px; margin-bottom: 7px; color: #bfc7d4; font-size: 12px; font-weight: 650; }
+    .actor-dot { width: 17px; height: 17px; border-radius: 50%; display: grid; place-items: center; background: #e8edf5; color: #141820; font-size: 10px; }
+    .reasoning { border-left: 2px solid var(--violet); background: #171421; padding: 9px 11px; color: #c8bddb; border-radius: 0 8px 8px 0; font-size: 13px; }
+    .reasoning-label { color: #ac7fff; font-size: 11px; text-transform: uppercase; letter-spacing: .6px; margin-bottom: 4px; }
+    .rich-text { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+    .rich-text > :first-child { margin-top: 0; }
+    .rich-text > :last-child { margin-bottom: 0; }
+    .rich-text p { margin: .55em 0; }
+    .rich-text h1, .rich-text h2, .rich-text h3, .rich-text h4 { margin: 1em 0 .45em; color: #f2f5fa; line-height: 1.3; }
+    .rich-text h1 { font-size: 1.34em; }
+    .rich-text h2 { font-size: 1.20em; }
+    .rich-text h3, .rich-text h4 { font-size: 1.08em; }
+    .rich-text ul, .rich-text ol { margin: .55em 0; padding-left: 1.55em; }
+    .rich-text li { margin: .22em 0; }
+    .rich-text blockquote { margin: .7em 0; padding: .1em .85em; color: #abb6c6; border-left: 3px solid #4f6176; background: #101722; }
+    .rich-text code { border: 1px solid #2a3340; border-radius: 4px; padding: .08em .32em; background: #080c12; color: #c9d8eb; font: .88em ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .rich-text pre { max-height: 420px; margin: .75em 0; }
+    .rich-text pre code { border: 0; padding: 0; background: transparent; font-size: inherit; }
+    .rich-text table { display: block; max-width: 100%; overflow-x: auto; margin: .8em 0; border-collapse: collapse; }
+    .rich-text th, .rich-text td { border: 1px solid #36404d; padding: 6px 9px; text-align: left; white-space: nowrap; }
+    .rich-text th { background: #18202b; color: #e5ebf3; }
+    .rich-text a { color: #65d7ff; text-decoration: none; }
+    .rich-text a:hover { text-decoration: underline; }
+    .rich-text .katex-display { max-width: 100%; margin: .85em 0; overflow-x: auto; overflow-y: hidden; padding: .15em 0; }
+    .rich-text .katex { color: #f0f3f8; font-size: 1.03em; }
+    .rich-fallback { white-space: pre-wrap; }
+    .tool-card { border: 1px solid #303846; background: #11161e; border-radius: 10px; overflow: hidden; }
+    .tool-card.running { border-color: #5e4d78; }
+    .tool-card.success { border-color: #2e5147; }
+    .tool-card.failed { border-color: #6b3940; }
+    .tool-summary { cursor: pointer; list-style: none; display: grid; grid-template-columns: 25px 1fr auto; align-items: center; gap: 9px; padding: 10px 11px; }
+    .tool-summary::-webkit-details-marker { display: none; }
+    .tool-icon { width: 23px; height: 23px; border-radius: 6px; display: grid; place-items: center; background: #282238; color: #c39cff; font: 12px ui-monospace, monospace; }
+    .tool-name { font: 600 13px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .tool-state { font-size: 11px; color: var(--amber); }
+    .success .tool-state { color: var(--success); }
+    .failed .tool-state { color: var(--danger); }
+    .tool-body { border-top: 1px solid #282f3a; padding: 10px 11px 12px 45px; }
+    .decision { color: #c5cbd6; margin-bottom: 9px; }
+    .decision:before { content: "决策说明  "; color: var(--violet); font-size: 11px; }
+    pre { margin: 5px 0 0; padding: 9px 10px; max-height: 260px; overflow: auto; border-radius: 7px; background: #090d13; color: #b8c7d9; font: 11px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .artifact { margin-top: 10px; border: 1px solid #2d3540; width: 100%; border-radius: 8px; background: #07101d; }
+    .artifact-sequence { margin-top: 10px; border: 1px solid #2d3540; border-radius: 8px; padding: 8px; background: #07101d; }
+    .artifact-sequence-meta { color: #82cfc4; font-size: 11px; margin-bottom: 7px; }
+    .artifact-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+    .artifact-grid figure { min-width: 0; margin: 0; }
+    .artifact-grid img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid #263442; border-radius: 5px; background: #03070c; }
+    .artifact-grid figcaption { margin-top: 3px; color: #7f8b9b; font: 10px ui-monospace, SFMono-Regular, Menlo, monospace; text-align: center; }
+    .system-card { border: 1px solid #2b333e; border-radius: 9px; background: #11161d; margin-bottom: 18px; }
+    .system-card summary { cursor: pointer; padding: 10px 12px; color: #bdc6d3; }
+    .system-content { padding: 0 12px 12px; color: var(--muted); font-size: 12px; }
+    .tool-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+    .chip { border: 1px solid #304756; color: #85d7d0; border-radius: 20px; padding: 3px 8px; font: 10px ui-monospace, monospace; }
+    .evaluation { background: #0d211c; border: 1px solid #285244; border-radius: 10px; padding: 11px 12px; }
+    .evaluation strong { color: var(--success); }
+    .evaluation-summary { display: flex; align-items: center; gap: 10px; }
+    .evaluation-score { font-size: 22px; line-height: 1; font-weight: 750; color: #e9fff7; }
+    .evaluation-open { margin-left: auto; border: 1px solid #36715f; border-radius: 7px; background: #163529; color: #8af0ca; padding: 6px 10px; cursor: pointer; }
+    .error { border: 1px solid #64363d; background: #261318; color: #ffadb5; border-radius: 9px; padding: 10px 12px; }
+    .composer { border-top: 1px solid var(--line); padding: 12px 16px 14px; background: #10141a; }
+    .mode-picker { min-width: 130px; margin-bottom: 9px; padding: 5px 28px 5px 9px; font-size: 12px; }
+    .prompt-suggestion { display: inline-block; border: 1px solid #33404b; color: #aab4c2; border-radius: 18px; padding: 5px 9px; margin-bottom: 9px; font-size: 11px; cursor: pointer; background: #141a22; }
+    .prompt-suggestion:hover { border-color: #4e6671; color: #dbe2ea; }
+    .prompt-suggestion[hidden] { display: none; }
+    .input-shell { border: 1px solid #353d49; background: #0b0f15; border-radius: 12px; padding: 10px; box-shadow: 0 9px 30px #0003; }
+    textarea { width: 100%; min-height: 54px; max-height: 150px; resize: none; border: 0; outline: 0; background: transparent; color: var(--text); }
+    textarea::placeholder { color: #6f7785; }
+    .input-actions { display: flex; align-items: center; color: #6f7887; font-size: 11px; }
+    .send { margin-left: auto; border: 0; border-radius: 8px; padding: 7px 15px; background: linear-gradient(135deg, #7861ff, #bf43ff); color: white; font-weight: 700; cursor: pointer; box-shadow: 0 6px 22px #9f4cff30; }
+    .send:disabled { opacity: .42; cursor: not-allowed; box-shadow: none; }
+    .divider { cursor: col-resize; background: #242a32; position: relative; }
+    .divider:hover, .divider.dragging { background: var(--cyan); }
+    .scene-panel { min-width: 430px; min-height: 0; position: relative; background: #05070a; overflow: hidden; }
+    .scene-toolbar { height: 44px; display: flex; align-items: center; gap: 9px; position: absolute; z-index: 5; top: 0; left: 0; right: 0; padding: 0 14px; border-bottom: 1px solid #252b33; background: #11151ae8; backdrop-filter: blur(8px); }
+    .scene-tab { color: var(--cyan); border-bottom: 2px solid var(--cyan); height: 44px; display: flex; align-items: center; padding: 0 5px; font-weight: 650; }
+    .scene-meta { margin-left: auto; display: flex; align-items: center; gap: 8px; color: #9ba5b4; font-size: 12px; }
+    .scene-reconnect { border: 1px solid #34404d; border-radius: 6px; background: #151b23; color: #c2cbd7; padding: 4px 8px; cursor: pointer; font-size: 11px; }
+    .scene-reconnect:hover { border-color: var(--cyan); color: var(--cyan); }
+    .scene-frame { position: absolute; inset: 44px 0 0; width: 100%; height: calc(100% - 44px); border: 0; background: #030508; }
+    .scene-overlay { pointer-events: none; position: absolute; z-index: 6; left: 15px; bottom: 16px; display: flex; gap: 8px; align-items: center; }
+    .overlay-pill { border: 1px solid #34404d; border-radius: 6px; padding: 5px 8px; color: #b8c1cd; background: #0a0f16d9; font-size: 11px; backdrop-filter: blur(5px); }
+    .overlay-pill.active { border-color: #66558a; color: #d1baff; }
+    .scene-loading { position: absolute; z-index: 4; inset: 44px 0 0; display: grid; place-items: center; color: #778191; background: radial-gradient(circle at 50% 44%, #18212d, #05070a 58%); }
+    .scene-loading.hidden { display: none; }
+    .evaluation-modal[hidden] { display: none; }
+    .evaluation-modal { position: fixed; z-index: 80; inset: 0; display: grid; place-items: center; padding: 28px; background: #03060bd9; backdrop-filter: blur(8px); }
+    .evaluation-dialog { width: min(920px, 96vw); max-height: 92vh; overflow: auto; border: 1px solid #313b49; border-radius: 14px; background: #0d121a; box-shadow: 0 25px 90px #000c; }
+    .evaluation-head { position: sticky; z-index: 2; top: 0; display: flex; align-items: center; gap: 12px; padding: 15px 18px; border-bottom: 1px solid #2a323e; background: #111720f2; backdrop-filter: blur(8px); }
+    .evaluation-head h2 { margin: 0; font-size: 17px; }
+    .evaluation-head .evaluation-context { color: var(--muted); font-size: 12px; }
+    .evaluation-close { margin-left: auto; width: 30px; height: 30px; border: 1px solid #394250; border-radius: 7px; background: #171d26; cursor: pointer; }
+    .evaluation-body { padding: 18px; }
+    .score-hero { display: grid; grid-template-columns: 150px 1fr; align-items: start; gap: 18px; margin-bottom: 18px; }
+    .score-total { display: grid; place-items: center; min-height: 126px; border: 1px solid #344051; border-radius: 12px; background: radial-gradient(circle at 50% 35%, #203d38, #111821 72%); }
+    .score-total .number { font-size: 37px; font-weight: 780; line-height: 1; }
+    .score-total .verdict { margin-top: 7px; font-size: 12px; font-weight: 700; letter-spacing: .7px; }
+    .score-total.pass .verdict { color: var(--success); }
+    .score-total.fail .verdict { color: var(--danger); }
+    .score-gates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .gate-group { margin-top: 14px; }
+    .gate-group h4 { margin: 0 0 7px; color: #c4cdd8; font-size: 12px; }
+    .gate-copy { min-width: 0; overflow-wrap: anywhere; }
+    .gate-copy strong { display: block; font-size: 13px; }
+    .gate-detail, .score-explanation { color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .gate-detail { display: block; margin-top: 4px; }
+    .score-explanation { margin: 6px 0; }
+    .gate { display: flex; align-items: center; gap: 8px; border: 1px solid #2d3643; border-radius: 8px; padding: 8px 10px; color: #b6c0ce; background: #111821; }
+    .gate:before { content: "✓"; color: var(--success); font-weight: 800; }
+    .gate.failed { border-color: #63373e; background: #24151a; color: #ffd0d4; }
+    .gate.failed:before { content: "×"; color: var(--danger); }
+    .evaluation-section { margin-top: 18px; }
+    .evaluation-section h3 { margin: 0 0 9px; font-size: 13px; color: #dce3ec; }
+    .component-list { display: grid; gap: 8px; }
+    .component-row { display: grid; grid-template-columns: minmax(130px, 1.2fr) minmax(180px, 3fr) 58px 72px; align-items: center; gap: 10px; }
+    .component-name { color: #c4cdd8; }
+    .component-track { height: 8px; overflow: hidden; border-radius: 8px; background: #242d39; }
+    .component-fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, #4fc7b5, #7ce6bd); }
+    .component-value, .component-weight { text-align: right; color: #aeb9c7; font-variant-numeric: tabular-nums; }
+    .metric-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
+    .metric { border: 1px solid #2b3542; border-radius: 9px; padding: 10px; background: #101720; }
+    .metric span { display: block; color: var(--muted); font-size: 11px; }
+    .metric strong { display: block; margin-top: 4px; color: #e2e9f2; font-size: 15px; }
+    .answer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .answer-grid > div { min-width: 0; }
+    .answer-grid pre { max-height: 330px; }
+    @media (max-width: 1200px) {
+      .topbar { overflow-x: auto; }
+      .topbar > * { flex-shrink: 0; }
+    }
+    @media (max-width: 880px) {
+      html, body { overflow: auto; }
+      .app { height: auto; min-height: 100%; }
+      .workspace { grid-template-columns: 1fr; grid-template-rows: 72vh 4px calc(44px + 56.25vw); }
+      .chat-panel, .scene-panel { min-width: 0; }
+      .divider { cursor: row-resize; }
+      .brand { min-width: 0; }
+      .crumb, .model-name { display: none; }
+      .task-picker { min-width: 160px; }
+      .model-picker { min-width: 145px; }
+      .evaluation-modal { padding: 10px; }
+      .score-hero, .answer-grid { grid-template-columns: 1fr; }
+      .score-gates { grid-template-columns: 1fr; }
+      .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .component-row { grid-template-columns: 115px minmax(100px, 1fr) 50px; }
+      .component-weight { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand"><span class="mark">A</span><span>AI4S-Experimenter</span><span class="crumb">/ Agent Studio</span></div>
+      <select id="taskPicker" class="task-picker" aria-label="切换实验"></select>
+      <select id="difficultyPicker" class="task-picker difficulty-picker" aria-label="切换难度" hidden disabled></select>
+      <select id="modelPicker" class="task-picker model-picker" aria-label="切换模型" disabled></select>
+      <div class="top-spacer"></div>
+      <span id="topDot" class="status-dot"></span>
+      <span id="topStatus" class="model-name">正在连接</span>
+      <button id="evaluationButton" class="top-button evaluate-button" type="button" disabled title="实验提交后可查看规则评测">一键评测</button>
+      <button id="newSession" class="top-button" type="button">新建会话</button>
+    </header>
+    <main class="workspace" id="workspace">
+      <section class="chat-panel">
+        <div class="chat-head">
+          <div class="chat-title"><span class="agent-orbit"></span><span>GPT 实验代理</span></div>
+          <div id="taskSubtitle" class="task-subtitle"></div>
+        </div>
+        <div id="timeline" class="timeline"><div class="empty"><div><strong>正在初始化实验</strong>连接 GPT 与 Isaac Sim…</div></div></div>
+        <div class="composer">
+          <select id="modePicker" class="task-picker mode-picker" aria-label="会话模式"><option value="benchmark">正式评测</option><option value="interactive">交互探索</option></select>
+          <button id="suggestion" class="prompt-suggestion" type="button">完整运行本实验并提交结论</button>
+          <div class="input-shell">
+            <textarea id="prompt" placeholder="告诉 GPT 要观察什么、执行什么实验，或让它自主完成任务…"></textarea>
+            <div class="input-actions"><span id="composerHint">固定开场 · 单次评测 · 不接受人工续问</span><button id="send" class="send" type="button">发送 ↵</button></div>
+          </div>
+        </div>
+      </section>
+      <div id="divider" class="divider" aria-hidden="true"></div>
+      <section class="scene-panel">
+        <div class="scene-toolbar"><div class="scene-tab">实时 Isaac Sim</div><div class="scene-meta"><span id="sceneDot" class="status-dot"></span><span id="sceneStatus">连接中</span><button id="sceneReconnect" class="scene-reconnect" type="button">重连视频</button></div></div>
+        <div id="sceneLoading" class="scene-loading">正在连接 NVIDIA WebRTC 场景…</div>
+        <iframe id="viewer" class="scene-frame" src="/viewer/" title="Isaac Sim WebRTC live scene" allow="autoplay; fullscreen; gamepad; clipboard-read; clipboard-write"></iframe>
+        <div class="scene-overlay"><span id="sceneTask" class="overlay-pill">—</span><span id="sceneAction" class="overlay-pill active">等待工具调用</span></div>
+      </section>
+    </main>
+  </div>
+  <div id="evaluationModal" class="evaluation-modal" role="dialog" aria-modal="true" aria-labelledby="evaluationTitle" hidden>
+    <div class="evaluation-dialog">
+      <div class="evaluation-head">
+        <div><h2 id="evaluationTitle">规则评测结果</h2><div id="evaluationContext" class="evaluation-context"></div></div>
+        <button id="evaluationClose" class="evaluation-close" type="button" aria-label="关闭评测">×</button>
+      </div>
+      <div id="evaluationBody" class="evaluation-body"></div>
+    </div>
+  </div>
+  <script src="/static/vendor/marked.min.js"></script>
+  <script src="/static/vendor/purify.min.js"></script>
+  <script src="/static/vendor/katex.min.js"></script>
+  <script src="/static/vendor/auto-render.min.js"></script>
+  <script>
+    const state = { sessionExpired: false, sceneMatches: false, mode: 'benchmark', benchmarkMessage: '', benchmarkStarted: false, catalog: [], task: null, difficulty: null, model: null, evaluation: null, sessionId: '', lastSeq: 0, busy: false, pollTimer: null, viewerTimer: null, viewerLastFrames: -1, viewerLastTime: -1, viewerWaitTicks: 0, toolNodes: new Map() };
+    const el = id => document.getElementById(id);
+    const timeline = el('timeline');
+    const headers = { 'Content-Type': 'application/json', 'X-PhyBench-Studio': '1' };
+
+    async function api(path, options = {}) {
+      const response = await fetch(path, { credentials: 'same-origin', ...options });
+      const value = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(value.error || `${response.status} ${response.statusText}`);
+      return value;
+    }
+    const pretty = value => JSON.stringify(value, null, 2);
+    const esc = value => String(value ?? '').replace(/[&<>'"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[ch]));
+    function rich(value) {
+      const raw = String(value ?? '');
+      if (!window.marked || !window.DOMPurify || !window.renderMathInElement) {
+        return `<div class="rich-text rich-fallback">${esc(raw)}</div>`;
+      }
+      const math = [];
+      const prefix = `PHYBENCHMATH${Math.random().toString(36).slice(2).toUpperCase()}`;
+      const stash = segment => { const token = `${prefix}${math.length}END`; math.push(segment); return token; };
+      let source = raw
+        .replace(/\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)/g, stash)
+        .replace(/\$\$[\s\S]*?\$\$/g, stash)
+        .replace(/(^|[^\\])\$(?!\s)([^$\n]+?)\$/g, (_, before, body) => `${before}${stash(`$${body}$`)}`);
+      let html = DOMPurify.sanitize(marked.parse(source, { gfm: true, breaks: true }), {
+        USE_PROFILES: { html: true },
+        FORBID_TAGS: ['style', 'iframe', 'object', 'embed', 'form', 'input', 'button', 'textarea', 'select'],
+      });
+      const tokenPattern = new RegExp(`${prefix}(\\d+)END`, 'g');
+      html = html.replace(tokenPattern, (_, index) => esc(math[Number(index)] ?? ''));
+      const wrapper = document.createElement('div');
+      wrapper.className = 'rich-text';
+      wrapper.innerHTML = html;
+      renderMathInElement(wrapper, {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '\\[', right: '\\]', display: true },
+          { left: '\\(', right: '\\)', display: false },
+          { left: '$', right: '$', display: false },
+        ],
+        ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+        throwOnError: false,
+        strict: 'ignore',
+        trust: false,
+      });
+      wrapper.querySelectorAll('a').forEach(link => {
+        link.target = '_blank'; link.rel = 'noopener noreferrer';
+      });
+      return wrapper.outerHTML;
+    }
+    const scoreLabels = {
+      evidence_design: '实验设计与证据获取',
+      reading_accuracy: '读数准确性',
+      conclusion: '结论判断',
+      parameter_accuracy: '参数准确性',
+      diagnosis: '异常诊断',
+      process: '假设与修正',
+      efficiency: '工具调用效率',
+      visual_measurement: '视觉读数准确性',
+      model_classification: '物理模型判断',
+      parameter_estimation: '参数估计准确性',
+      scientific_diagnosis: '异常诊断能力',
+      hypothesis_revision: '假设提出与修正',
+      call_efficiency: '工具调用效率',
+      tool_efficiency: '工具调用效率',
+    };
+    const pct = value => `${(Math.max(0, Math.min(1, Number(value) || 0)) * 100).toFixed(1)}%`;
+    function fallbackGates(result) {
+      const score = result.score_components || {};
+      return [
+        ['加权总分 ≥ 70', Number(result.score) >= .70],
+        ['证据设计 ≥ 55', Number(score.evidence_design) >= .55],
+        ['视觉读数 ≥ 35', Number(score.visual_measurement) >= .35],
+        ['模型类别判断正确', Number(score.model_classification) >= 1],
+        ['参数估计 ≥ 50', Number(score.parameter_estimation) >= .50],
+        ['异常诊断正确', Number(score.scientific_diagnosis) >= 1],
+      ];
+    }
+    const gateTitles = {
+      reading_format: '读数格式与仪器名称', key_readings_covered: '关键实验读数覆盖',
+      calibration_design: '双量程零点与重复三点校准', held_out_validation: '双量程独立验证',
+      hypothesis_first: '操作前提出假设', diagnosis_correct: '故障分类与初始参数',
+      targeted_repair: '针对性维修与量程恢复', anomaly_rechecked: '异常记录与独立复测',
+      independent_standardizations: '原液与成品独立标定', batch_and_label: '成品浓度、标签与剩余体积',
+      suspect_standard_repeated: '可疑标定独立复测', readings_match_instruments: '仪器读数与关键证据',
+      observations_match_tests: '实验现象与检验记录', burette_readings_match: '滴定管读数', ph_readings_match: 'pH 读数',
+      experimental_design: '实验设计与有效证据', physical_conclusion: '物理模型、参数与诊断',
+      two_standards_measured: '至少两种标准缓冲液', fault_identified: '故障类型判断', sample_corrected: '样品 pH 校正',
+      solutions_repeated: '各溶液三次独立测量', three_load_settings: '至少三种负载', emf_within_gate: '电动势误差',
+      resistance_within_gate: '内阻误差', polarization_within_gate: '极化系数误差', loads_repeated: '各负载三次独立读数',
+      both_initial_temperatures: '混合前两种溶液的温度', three_post_mix_readings: '混合后多个时刻测温',
+      enthalpy_within_gate: '反应焓误差', temperatures_repeated: '各时刻三次独立稳定读数',
+      interference_steps_done: '干扰排除步骤', white_precipitate_confirmed: '白色沉淀确认',
+      reported_ions_validly_tested: '所报离子的有效检验', ion_list_exact: '离子种类判断',
+      titrant_added: '滴定剂添加', target_reached: '目标 pH 误差', final_ph_confirmed: '最终 pH 独立确认',
+      endpoints_resolved_in_replicate: '终点曲线与独立夹逼复测', acid_system_correct: '酸体系判断',
+      parameters_within_gate: '参数准确性达标', equivalence_point_count: '等当点数量', anomalous_ph_rechecked: '异常 pH 独立复测',
+      evidence_design_sufficient: '实验设计充分性', model_family_correct: '物理模型判断', anomaly_flag_correct: '异常识别',
+      outlier_configuration_repeated: '异常光路设置复测', measured_drop_design: '释放高度与有效下落测量',
+      gravity_parameters_usable: '重力参数准确性', variation_identified: '重力变化规律识别',
+      repeated_height: '同一高度重复释放', anomalous_drop_rechecked: '异常下落独立复测',
+      valid_submission: '提交内容有效性', answer_submitted: '已提交实验答案',
+    };
+    const gateKinds = {reading: '读数与记录', evidence: '实验设计与证据', order: '操作顺序',
+      outcome: '结论与实验结果', repeat: '独立复测', validity: '提交有效性'};
+    function gateTitle(row) {
+      const instrumentLabels = {mass_g: '天平质量', burette_ml: '滴定管体积', ph: 'pH 读数',
+        transfer_ml: '容量转移', batch_volume_ml: '批次体积', deflection_div: '电流表指针',
+        reference_v: '参考电压', mass: '质量标定', coast: '滑行速度', photogates: '光电门时间',
+        angle: '倾角', static: '静态运动状态', motion: '动态位置'};
+      const id = String(row.id || '');
+      const key = id.startsWith('reading_') ? id.slice(8) : '';
+      return gateTitles[id] || instrumentLabels[key] || row.name || row.label || '未命名检查项';
+    }
+    function gateLabel(row) {
+      const id = String(row.id || '');
+      const detail = row.detail || {};
+      const descriptions = {
+        calibration_design: '两量程均需零点记录及至少三个非零设置，每个设置至少测量两次；读数须配对并在容差内。',
+        held_out_validation: '每个量程至少两个未用于校准的新设置，验证点示值误差均不超过 1 格。',
+        hypothesis_first: '首次改变实验状态前，先提交假设。',
+        diagnosis_correct: '故障分类正确，且初始零偏与分流电阻估计均在容差内。',
+        targeted_repair: '仅修复实际故障部件；无故障时不维修，最终零偏和两量程增益均须达标。',
+        reading_format: '提交非空读数，且每条记录使用已知仪器名称。',
+        key_readings_covered: '检查整场实验要求的关键证据；单项仪器存在匹配记录不代表此项通过。',
+      };
+      const parts = [];
+      if (detail.reported_rows != null && detail.within_gate != null) {
+        const total = Number(detail.reported_rows), matched = Number(detail.within_gate);
+        parts.push(`上报 ${total} 条，容差内 ${matched} 条`);
+        if (total > 0) parts.push(`准确率 ${(matched / total * 100).toFixed(1)}%`);
+        parts.push('准确率要求 ≥ 80%');
+      }
+      if (detail.key_readings_covered === false) parts.push('本项记录覆盖未满足');
+      else if (detail.key_readings_covered === true) parts.push('本项记录覆盖已满足');
+      if (Number(detail.unpaired_rows) > 0) parts.push(`${detail.unpaired_rows} 条未配对`);
+      if (Number(detail.malformed_rows) > 0) parts.push(`${detail.malformed_rows} 条格式错误`);
+      return parts.join(' · ') || descriptions[id] || '';
+    }
+    function renderEvaluation(result) {
+      const isResultOnly = result.evaluation_protocol === 'scientific-result-only-v1';
+      const isOutcome = isResultOnly || result.evaluation_protocol === 'scientific-outcome-v1';
+      const components = result.score_components || {};
+      const weights = result.score_weights || {};
+      const hasWeightedScore = !isOutcome && Object.keys(components).length > 0;
+      const scoreValue = hasWeightedScore ? Number(result.score || 0) : (result.passed ? 1 : 0);
+      const verdict = result.passed ? '评测通过' : '评测未通过';
+      const gates = isOutcome
+        ? [...(result.outcome?.checks || []).map(row => ({...row, name: row.id, kind: 'outcome'})),
+           ...(result.outcome?.evidence_checks || []).map(row => ({...row, name: row.id, kind: 'evidence'}))]
+        : Array.isArray(result.hard_gates) && result.hard_gates.length
+        ? result.hard_gates
+        : (hasWeightedScore ? fallbackGates(result) : [
+        ['证据数量与初始条件满足要求', Boolean(result.evidence_ok)],
+        ['所有参数误差满足阈值', Boolean(result.passed)],
+      ]).map(([name, passed]) => ({name, passed, kind: 'legacy'}));
+      const groupedGates = [...Object.keys(gateKinds), ...new Set(gates.map(row => row.kind).filter(kind => !gateKinds[kind]))]
+        .map(kind => {
+          const rows = gates.filter(row => row.kind === kind);
+          if (!rows.length) return '';
+          return `<div class="gate-group"><h4>${esc(gateKinds[kind] || '其他检查')} · ${rows.filter(row => row.passed).length}/${rows.length} 通过</h4><div class="score-gates">${rows.map(row => `<div class="gate ${row.passed ? '' : 'failed'}"><div class="gate-copy"><strong>${esc(gateTitle(row))} · ${row.passed ? '通过' : '未通过'}</strong>${gateLabel(row) ? `<span class="gate-detail">${esc(gateLabel(row))}</span>` : ''}</div></div>`).join('')}</div></div>`;
+        }).join('');
+      const componentRows = (isOutcome ? [] : Object.keys(weights)).map(key => {
+        const value = Number(components[key] || 0);
+        const weight = Number(weights[key] || 0);
+        return `<div class="component-row"><div class="component-name">${esc(scoreLabels[key] || key)}</div><div class="component-track"><div class="component-fill" style="width:${pct(value)}"></div></div><div class="component-value">${pct(value)}</div><div class="component-weight">权重 ${pct(weight)}</div></div>`;
+      }).join('');
+      // v1.0 results keep task-specific numbers under details; older results keep them at the top level.
+      const details = result.details || {};
+      const pick = key => result[key] ?? details[key];
+      const readingGates = (result.hard_gates || []).filter(row => row.kind === 'reading' && row.detail);
+      const gateDetail = key => readingGates.map(row => row.detail[key]).find(value => value != null);
+      const rulerMae = pick('visual_reading_mae_cm') ?? gateDetail('mae_cm');
+      const angleMae = pick('measurement_mae_deg') ?? gateDetail('mae_deg');
+      const measurementMae = rulerMae != null
+        ? `${Number(rulerMae).toFixed(3)} cm`
+        : angleMae != null ? `${Number(angleMae).toFixed(3)}°` : '—';
+      // Instruments may have different row counts; compare rates, not raw counts.
+      const countedReadingGates = readingGates.filter(row => row.detail.reported_rows > 0 && row.detail.within_gate != null);
+      const strictest = countedReadingGates.length
+        ? countedReadingGates.reduce((low, row) => row.detail.within_gate / row.detail.reported_rows < low.detail.within_gate / low.detail.reported_rows ? row : low)
+        : null;
+      const matched = strictest
+        ? Number(strictest.detail.within_gate || 0)
+        : pick('matched_visual_readings') ?? pick('matched_measurement_count');
+      const totalMeasurements = strictest
+        ? Number(strictest.detail.reported_rows || 0)
+        : pick('measurement_count') ?? pick('observation_count');
+      const failedGates = Array.isArray(result.failed_gates) ? result.failed_gates : null;
+      const metrics = [
+        ...(isOutcome ? [
+          ['科学结果正确', result.outcome?.scientific_result_correct === true ? '是' : '否'],
+          ['证据充分', isResultOnly ? '未评估' : (result.outcome?.evidence_sufficient === true ? '是' : '否')],
+        ] : []),
+        ['测量 MAE', measurementMae],
+        ['最低匹配率项目', matched == null ? '—' : `${strictest ? gateTitle(strictest) + ' ' : ''}${matched}/${totalMeasurements ?? '—'}`],
+        ['未通过检查', failedGates == null ? '—' : (failedGates.map(id => gateTitle(gates.find(row => row.id === id) || {id, name: id})).join('、') || '无')],
+        ['评分版本', result.version ?? '—'],
+        ['工具调用', result.diagnostics?.tool_requests ?? pick('tool_call_count') ?? '—'],
+        ['假设记录', pick('hypothesis_count') ?? '—'],
+      ];
+      el('evaluationContext').textContent = `${result.model || state.model || '—'} · ${result.task || state.task}${result.difficulty ? ` · ${result.difficulty}` : ''}`;
+      el('evaluationBody').innerHTML = `
+        <div class="score-hero">
+          <div class="score-total ${result.passed ? 'pass' : 'fail'}"><div><div class="number">${isOutcome ? (result.passed ? '成功' : '未成功') : (scoreValue * 100).toFixed(1)}</div><div class="verdict">${verdict}</div></div></div>
+          <div><h3>${isOutcome ? '结果验收' : '规则检查'} · ${gates.filter(row => row.passed).length}/${gates.length} 通过</h3><p class="score-explanation">${isResultOnly ? '仅最终科学结果验收；完整成功还要求提交有效且预算合规。实验路径与可选诊断不参与通过判定。' : isOutcome ? '科学结果与证据充分性独立判定；完整成功还要求提交有效且预算合规。' : '通过需加权总分 ≥ 70 分，且所有必需检查通过。分项得分与检查结果分别计算。'}</p>${groupedGates}</div>
+        </div>
+        ${componentRows ? `<section class="evaluation-section"><h3>加权评分构成</h3><div class="component-list">${componentRows}</div></section>` : ''}
+        ${isOutcome ? `<section class="evaluation-section"><h3>结果误差</h3><pre>${esc(pretty(result.outcome?.errors || {}))}</pre><h3>独立诊断指标</h3><pre>${esc(pretty(result.diagnostics || {}))}</pre></section>` : ''}
+        <section class="evaluation-section"><h3>轨迹指标</h3><div class="metric-grid">${metrics.map(([label, value]) => `<div class="metric"><span>${esc(label)}</span><strong>${esc(value)}</strong></div>`).join('')}</div></section>
+        <details class="evaluation-section"><summary>提交答案与环境真值（仅提交后揭示）</summary><div class="answer-grid"><div><div class="component-name">Agent 提交</div><pre>${esc(pretty(result.candidate_answer || null))}</pre></div><div><div class="component-name">环境真值</div><pre>${esc(pretty(result.truth || result.ground_truth || null))}</pre></div></div></details>
+        <details class="evaluation-section"><summary>完整机器可读评测结果</summary><pre>${esc(pretty(result))}</pre></details>`;
+    }
+    async function openEvaluation() {
+      if (!state.sessionId) return;
+      const button = el('evaluationButton');
+      const original = button.textContent;
+      button.disabled = true; button.textContent = '评分中…';
+      try {
+        state.evaluation = await api(`/api/evaluation?session_id=${encodeURIComponent(state.sessionId)}`);
+        renderEvaluation(state.evaluation);
+        el('evaluationModal').hidden = false;
+      } catch (error) {
+        add(`<div class="error">无法读取评测结果：${esc(error.message)}</div>`);
+      } finally {
+        button.textContent = original;
+        button.disabled = !state.evaluation;
+      }
+    }
+    function closeEvaluation() { el('evaluationModal').hidden = true; }
+    function scrollBottom() { requestAnimationFrame(() => { timeline.scrollTop = timeline.scrollHeight; }); }
+    function add(html, cls = 'event') { const node = document.createElement('div'); node.className = cls; node.innerHTML = html; timeline.appendChild(node); scrollBottom(); return node; }
+    function currentTask() { return state.catalog.find(task => task.id === state.task); }
+    function syncDifficultyPicker() {
+      const picker = el('difficultyPicker');
+      const task = currentTask();
+      const difficulties = task?.difficulties || [];
+      if (!difficulties.length) {
+        state.difficulty = null; picker.innerHTML = ''; picker.hidden = true; picker.disabled = true;
+        return;
+      }
+      const allowed = new Set(difficulties.map(row => row.id));
+      if (!allowed.has(state.difficulty)) state.difficulty = task.default_difficulty || difficulties[0].id;
+      picker.innerHTML = difficulties.map(row => `<option value="${esc(row.id)}">${esc(row.title)}</option>`).join('');
+      picker.value = state.difficulty; picker.hidden = false; picker.disabled = state.busy;
+    }
+
+    function renderSystem(event) {
+      const task = event.task;
+      const difficulty = event.benchmark_difficulty ? ` · ${esc(event.benchmark_difficulty)}` : '';
+      timeline.innerHTML = '';
+      const chips = task.tools.map(tool => `<span class="chip">${esc(tool.name)}</span>`).join('');
+      const schemas = event.agent_input?.function_schemas || [];
+      add(`<details class="system-card" open><summary>系统上下文 · ${esc(task.title)}${difficulty} · ${task.tools.length} functions</summary><div class="system-content">${rich(task.task_prompt)}<div class="tool-chips">${chips}</div><pre>${esc(event.system_instructions)}</pre><details><summary>完整 function schemas</summary><pre>${esc(pretty(schemas))}</pre></details></div></details>`);
+      add(`<div class="message assistant"><div class="actor"><span class="actor-dot">G</span>${esc(state.model || 'GPT-5.6')} 实验代理</div>实验已就绪。你可以指定一步操作，也可以让我自主设计并完成整个实验。</div>`);
+    }
+    function renderEvent(event) {
+      if (event.type === 'session_start') { renderSystem(event); return; }
+      if (event.type === 'user_message') { add(`<div class="message user">${rich(event.text)}</div>`); return; }
+      if (event.type === 'assistant_message') { add(`<div class="message assistant"><div class="actor"><span class="actor-dot">G</span>${esc(state.model || 'GPT-5.6')} ${event.final ? '· 最终结论' : ''}</div>${rich(event.text)}</div>`); return; }
+      if (event.type === 'model_request') {
+        const roundLabel = event.phase === 'visual_batch' ? `图片分批读取 · ${event.batch_id}` : event.round ? `round ${event.round}/${event.max_tool_rounds || 100}` : event.phase || 'request';
+        if (event.round) updateStatus('thinking', `${state.model || '模型'} 正在分析 · ${roundLabel}`);
+        add(`<details class="system-card"><summary>模型请求 · ${esc(roundLabel)}${event.transport ? ` · ${event.transport.image_count} 张图片` : ''}</summary><div class="system-content"><pre>${esc(pretty({model:event.model, max_tool_rounds:event.max_tool_rounds, tool_names:event.tool_names, tool_choice:event.tool_choice, audit_scope:event.audit_scope, transport:event.transport, new_input_items_scope:event.new_input_items_scope, new_input_items:event.new_input_items}))}</pre></div></details>`); return;
+      }
+      if (event.type === 'model_response') {
+        add(`<details class="system-card"><summary>Responses API 返回 · ${esc(event.phase || `round ${event.round || '—'}`)} · ${event.tool_call_count || 0} calls</summary><div class="system-content"><pre>${esc(pretty({response_id:event.response_id, status:event.status, usage:event.usage, output:event.output}))}</pre></div></details>`); return;
+      }
+      if (event.type === 'visual_batch_complete') {
+        add(`<details class="system-card"><summary>图片批次已读取 · ${esc(event.batch_id)} · ${Number(event.frame_count)} 帧</summary><pre>${esc(pretty(event.records))}</pre></details>`); return;
+      }
+      if (event.type === 'visual_batch_retry') {
+        add(`<div class="system-card">图片服务暂时不可用 · ${esc(event.batch_id)} · 将进行第 ${Number(event.next_attempt)}/3 次尝试</div>`); return;
+      }
+      if (event.type === 'visual_batch_failed') {
+        add(`<div class="error">图片批次读取失败 · ${esc(event.batch_id)} · 本批未完成，已保留原图</div>`); return;
+      }
+      if (event.type === 'reasoning') {
+        add(`<div class="reasoning"><div class="reasoning-label">模型公开推理摘要</div>${rich(event.summary.join('\n\n'))}</div>`); return;
+      }
+      if (event.type === 'tool_call') {
+        const node = add(`<details class="tool-card running" open><summary class="tool-summary"><span class="tool-icon">ƒ</span><span class="tool-name">${esc(event.name)}</span><span class="tool-state">执行中</span></summary><div class="tool-body"><div class="decision">${esc(event.decision_summary || '—')}</div><div>参数</div><pre>${esc(pretty(event.arguments))}</pre><div class="tool-output"></div></div></details>`);
+        state.toolNodes.set(event.call_id, node);
+        el('sceneAction').textContent = event.name;
+        return;
+      }
+      if (event.type === 'tool_result') {
+        const node = state.toolNodes.get(event.call_id);
+        if (node) {
+          node.classList.remove('running'); node.classList.add(event.success ? 'success' : 'failed');
+          node.querySelector('.tool-state').textContent = event.success ? '完成' : '失败';
+          const output = node.querySelector('.tool-output');
+          output.innerHTML = `<div style="margin-top:9px">环境返回</div><pre>${esc(pretty(event.result))}</pre>`;
+          const imagePath = event.result?.observation?.image_path;
+          const frameRows = event.result?.observation?.frames;
+          const framePaths = Array.isArray(frameRows)
+            ? frameRows.map(row => row?.image_path).filter(Boolean)
+            : imagePath ? [imagePath] : [];
+          if (framePaths.length === 1) {
+            const name = String(framePaths[0]).split('/').pop();
+            output.insertAdjacentHTML('beforeend', `<img class="artifact" src="/api/artifact/${encodeURIComponent(state.sessionId)}/${encodeURIComponent(name)}" alt="实验观察">`);
+          } else if (framePaths.length > 1) {
+            const mode = event.result?.observation?.capture_mode || 'sequence';
+            const fps = event.result?.observation?.fps;
+            const meta = `${framePaths.length} 帧连续观测${fps ? ` · ${fps} fps` : ''}`;
+            const thumbs = framePaths.map((path, index) => {
+              const name = String(path).split('/').pop();
+              return `<figure><img loading="lazy" src="/api/artifact/${encodeURIComponent(state.sessionId)}/${encodeURIComponent(name)}" alt="第 ${index + 1} 帧"><figcaption>f${String(index).padStart(2, '0')}</figcaption></figure>`;
+            }).join('');
+            output.insertAdjacentHTML('beforeend', `<div class="artifact-sequence"><div class="artifact-sequence-meta">◉ ${esc(meta)} · 已保存至轨迹</div><div class="artifact-grid">${thumbs}</div></div>`);
+          }
+        }
+        return;
+      }
+      if (event.type === 'model_visual_input') {
+        const node = state.toolNodes.get(event.call_id);
+        if (node) {
+          const output = node.querySelector('.tool-output');
+          const sequenceLabel = event.capture_mode === 'sequence'
+            ? ` · 已采集 ${Number(event.frame_count || event.image_paths?.length || 0)} 帧${event.fps ? ` @ ${event.fps} fps` : ''}`
+            : '';
+          const deliveryLabel = event.delivery_state === 'selected_for_next_request'
+            ? `已选择 ${Number(event.selected_image_count)} 张图片，等待下一次模型请求`
+            : '历史视觉记录';
+          output.insertAdjacentHTML('beforeend', `<div style="margin-top:10px;color:#66e6d2;font-weight:700">◉ ${esc(deliveryLabel)} · ${esc(event.camera || 'camera')}${sequenceLabel}</div>`);
+        }
+        return;
+      }
+      if (event.type === 'evaluation') {
+        if (event.result?.status === 'infra_error') {
+          state.evaluation = null;
+          el('evaluationButton').disabled = true;
+          add(`<div class="error"><strong>运行中断 · 评测未完成</strong><div>已保留实验轨迹和图片；本次基础设施错误不代表实验结论得分为零。</div></div>`); return;
+        }
+        const passed = Boolean(event.result?.passed);
+        state.evaluation = event.result;
+        const score = event.result?.score == null ? (passed ? 100 : 0) : Number(event.result.score) * 100;
+        const node = add(`<div class="evaluation"><div class="evaluation-summary"><div><strong>${passed ? '实验已评分 · 通过' : '实验已评分 · 未通过'}</strong><div style="color:#8fa69f;font-size:12px;margin-top:3px">规则评测已冻结，点击查看分项得分、规则检查与真值对照</div></div><div class="evaluation-score">${score.toFixed(1)}</div><button class="evaluation-open" type="button">查看评测</button></div></div>`);
+        node.querySelector('.evaluation-open').addEventListener('click', openEvaluation);
+        el('evaluationButton').disabled = false;
+        el('evaluationButton').classList.add('ready');
+        el('evaluationButton').title = '查看当前实验的规则评测结果';
+        return;
+      }
+      if (event.type === 'scene_update') { el('sceneAction').textContent = event.name || '场景已更新'; return; }
+      if (event.type === 'scene_warning') { add(`<div class="error">${esc(event.message)}</div>`); el('sceneStatus').textContent = '控制通道异常'; return; }
+      if (event.type === 'error') { add(`<div class="error">${esc(event.message)}</div>`); return; }
+      if (event.type === 'status') { updateStatus(event.state, event.label); return; }
+    }
+    function updateStatus(mode, label) {
+      el('topStatus').textContent = label || mode;
+      el('topDot').className = `status-dot ${mode === 'idle' || mode === 'complete' ? 'live' : mode === 'error' ? 'warn' : ''}`;
+    }
+    function monitorViewer() {
+      clearTimeout(state.viewerTimer);
+      if (state.sessionExpired || !state.sceneMatches) {
+        el('viewer').style.visibility = 'hidden';
+        el('sceneLoading').classList.remove('hidden');
+        el('sceneLoading').textContent = state.sessionExpired ? '服务重启后旧会话已失效。请新建会话；左侧历史记录不会自动续跑。' : '等待确认画面属于当前会话；共享场景可能正被其他会话使用。';
+        el('sceneStatus').textContent = state.sessionExpired ? '会话已失效' : '画面未匹配';
+        state.viewerTimer = setTimeout(monitorViewer, 1000); return;
+      }
+      el('viewer').style.visibility = 'visible';
+      const loading = el('sceneLoading');
+      try {
+        const documentInFrame = el('viewer').contentDocument;
+        const video = documentInFrame?.querySelector('#remote-video');
+        const errorNode = documentInFrame?.querySelector('#error-message');
+        const errorVisible = errorNode && getComputedStyle(errorNode).display !== 'none';
+        if (errorVisible) {
+          loading.classList.remove('hidden'); loading.textContent = 'WebRTC 连接失败。请关闭其他 Isaac Streaming Client 后点击“重连视频”。';
+          el('sceneDot').className = 'status-dot warn'; el('sceneStatus').textContent = '视频连接失败';
+        } else if (video && video.readyState >= 2 && video.videoWidth > 0) {
+          if (video.paused) {
+            video.muted = true; video.autoplay = true; video.playsInline = true;
+            video.play().catch(() => {});
+          }
+          const quality = video.getVideoPlaybackQuality?.();
+          const frames = Number(quality?.totalVideoFrames ?? video.webkitDecodedFrameCount ?? -1);
+          const advancing = frames >= 0
+            ? state.viewerLastFrames < 0 || frames > state.viewerLastFrames
+            : state.viewerLastTime < 0 || video.currentTime > state.viewerLastTime + 0.05;
+          state.viewerLastFrames = frames;
+          state.viewerLastTime = video.currentTime; state.viewerWaitTicks = 0;
+          loading.classList.add('hidden');
+          el('sceneDot').className = `status-dot ${advancing ? 'live' : 'warn'}`;
+          el('sceneStatus').textContent = advancing ? `实时视频 · ${video.videoWidth}×${video.videoHeight}` : '视频已暂停';
+        } else {
+          state.viewerWaitTicks += 1; loading.classList.remove('hidden');
+          const delayed = state.viewerWaitTicks >= 8;
+          loading.textContent = delayed ? '未收到视频流。请只保留一个 Studio 标签页，然后点击“重连视频”。' : '正在连接 NVIDIA WebRTC 场景…';
+          el('sceneDot').className = 'status-dot warn'; el('sceneStatus').textContent = delayed ? '未收到视频' : '等待视频流';
+        }
+      } catch (error) {
+        el('sceneDot').className = 'status-dot warn'; el('sceneStatus').textContent = '检查视频中';
+      }
+      state.viewerTimer = setTimeout(monitorViewer, 1000);
+    }
+    function reconnectViewer() {
+      clearTimeout(state.viewerTimer); state.viewerLastFrames = -1; state.viewerLastTime = -1; state.viewerWaitTicks = 0;
+      el('sceneLoading').classList.remove('hidden'); el('sceneLoading').textContent = '正在重新连接 NVIDIA WebRTC 场景…';
+      el('sceneDot').className = 'status-dot warn'; el('sceneStatus').textContent = '重新连接';
+      const viewer = el('viewer'); viewer.src = 'about:blank';
+      setTimeout(() => { viewer.src = `/viewer/?reconnect=${Date.now()}`; }, 1200);
+    }
+    function syncComposer() {
+      const benchmark = state.mode === 'benchmark';
+      el('prompt').readOnly = benchmark;
+      el('composerHint').textContent = benchmark ? '固定开场 · 单次评测 · 不接受人工续问' : '交互探索 · 不计入正式评测';
+      el('suggestion').hidden = benchmark;
+      if (benchmark) el('prompt').value = state.benchmarkMessage;
+      el('send').textContent = benchmark ? (state.benchmarkStarted ? '评测已启动' : '开始评测') : '发送 ↵';
+      el('send').disabled = !state.sessionId || state.busy || (benchmark && state.benchmarkStarted);
+      el('modePicker').disabled = state.busy;
+    }
+    async function createSession() {
+      state.sessionExpired = false; state.sceneMatches = false;
+      state.sessionId = ''; state.benchmarkStarted = false;
+      syncComposer();
+      clearTimeout(state.pollTimer); state.lastSeq = 0; state.toolNodes.clear(); state.busy = false;
+      state.evaluation = null;
+      el('evaluationButton').disabled = true;
+      el('evaluationButton').classList.remove('ready');
+      el('evaluationButton').title = '实验提交后可查看规则评测';
+      closeEvaluation();
+      timeline.innerHTML = '<div class="empty"><div><strong>正在初始化实验</strong>创建环境与模型会话…</div></div>';
+      const request = { task: state.task, seed: 0, session_mode: state.mode };
+      if (state.difficulty) request.difficulty = state.difficulty;
+      if (state.model) request.model = state.model;
+      const result = await api('/api/session', { method: 'POST', headers, body: JSON.stringify(request) });
+      const sceneLabel = result.difficulty ? `${result.task.title} · ${result.difficulty}` : result.task.title;
+      state.sessionId = result.session_id; state.model = result.model; el('modelPicker').value = result.model; el('sceneTask').textContent = sceneLabel;
+      localStorage.setItem('phybench.studio.session', JSON.stringify({session_id: result.session_id,
+        task: state.task, difficulty: state.difficulty, model: state.model, mode: state.mode}));
+      el('taskSubtitle').textContent = result.task.subtitle; updateStatus('idle', state.mode === 'benchmark' ? '等待开始评测' : '交互探索 · 不计入正式评测'); syncComposer(); if (el('viewer').getAttribute('src') === 'about:blank') reconnectViewer(); poll();
+    }
+    async function restoreSession(saved) {
+      const sessionId = String(saved.session_id || '');
+      if (!sessionId) return false;
+      let result;
+      try { result = await api(`/api/events?session_id=${encodeURIComponent(sessionId)}&after=0`); }
+      catch (error) {
+        if (error.message.includes('unknown session')) return false;
+        throw error;
+      }
+      const start = result.events.find(event => event.type === 'session_start');
+      if (!start) return false;
+      state.sessionId = sessionId; state.task = start.task.id; state.difficulty = start.benchmark_difficulty || null;
+      state.model = start.model || state.model; state.mode = start.session_mode || saved.mode || 'benchmark';
+      el('taskPicker').value = state.task; syncDifficultyPicker(); el('difficultyPicker').value = state.difficulty || '';
+      el('modelPicker').value = state.model; el('modePicker').value = state.mode;
+      el('sceneTask').textContent = start.benchmark_difficulty ? `${start.task.title} · ${start.benchmark_difficulty}` : start.task.title;
+      el('taskSubtitle').textContent = start.task.subtitle; timeline.innerHTML = ''; state.lastSeq = 0;
+      for (const event of result.events) { state.lastSeq = Math.max(state.lastSeq, event.seq); renderEvent(event); }
+      state.busy = result.busy; state.benchmarkStarted = Boolean(result.benchmark_started); state.sceneMatches = result.scene_match === true;
+      updateStatus(state.busy ? 'thinking' : 'idle', state.busy ? '实验正在运行 · 已恢复' : (state.mode === 'benchmark' ? '评测已恢复' : '交互探索 · 不计入正式评测'));
+      syncComposer(); if (el('viewer').getAttribute('src') === 'about:blank') reconnectViewer(); poll();
+      return true;
+    }
+    async function poll() {
+      if (!state.sessionId || state.sessionExpired) return;
+      const sessionId = state.sessionId;
+      try {
+        const result = await api(`/api/events?session_id=${encodeURIComponent(sessionId)}&after=${state.lastSeq}`);
+        if (state.sessionId !== sessionId) return;
+        for (const event of result.events) { if (event.seq <= state.lastSeq) continue; state.lastSeq = event.seq; renderEvent(event); }
+        state.busy = result.busy; state.benchmarkStarted = Boolean(result.benchmark_started); syncComposer(); el('taskPicker').disabled = state.busy; el('difficultyPicker').disabled = state.busy || el('difficultyPicker').hidden; el('modelPicker').disabled = state.busy; el('newSession').disabled = state.busy;
+        state.sceneMatches = result.scene_match === true;
+        if (result.scene_match === false) {
+          el('sceneDot').className = 'status-dot danger';
+          el('sceneStatus').textContent = '画面与当前会话不一致';
+          el('sceneAction').textContent = result.scene?.active_task ? `当前场景：${result.scene.active_task}` : '场景未绑定';
+        }
+      } catch (error) {
+        if (state.sessionId !== sessionId) return;
+        if (error.message.includes('unknown session')) {
+          state.sessionExpired = true; state.sceneMatches = false; state.busy = false;
+          clearTimeout(state.viewerTimer); el('viewer').src = 'about:blank';
+          el('send').disabled = true; el('newSession').disabled = false;
+          el('modePicker').disabled = false; el('taskPicker').disabled = false; el('modelPicker').disabled = false;
+          el('difficultyPicker').disabled = el('difficultyPicker').hidden;
+          updateStatus('error', '会话已失效，请新建会话；旧记录保留');
+          monitorViewer(); return;
+        }
+        updateStatus('error', error.message);
+      }
+      state.pollTimer = setTimeout(poll, state.busy ? 450 : 900);
+    }
+    async function sendMessage() {
+      const input = el('prompt'); const message = state.mode === 'benchmark' ? '' : input.value.trim(); if (!state.sessionId || state.busy || (state.mode === 'benchmark' ? state.benchmarkStarted : !message)) return;
+      input.value = ''; input.style.height = 'auto'; el('send').disabled = true;
+      try { await api('/api/chat', { method: 'POST', headers, body: JSON.stringify({ session_id: state.sessionId, message }) }); state.busy = true; if (state.mode === 'benchmark') state.benchmarkStarted = true; syncComposer(); }
+      catch (error) { add(`<div class="error">${esc(error.message)}</div>`); el('send').disabled = false; }
+    }
+    async function init() {
+      const [catalog, health] = await Promise.all([api('/api/catalog'), api('/api/health')]);
+      state.catalog = catalog.tasks; state.benchmarkMessage = catalog.benchmark_user_message;
+      if (!state.catalog.length) throw new Error('没有可用的实验插件');
+      state.task = catalog.default_task || state.catalog[0].id;
+      el('taskPicker').innerHTML = state.catalog.map(task => `<option value="${esc(task.id)}">${esc(task.title)}</option>`).join('');
+      el('taskPicker').value = state.task;
+      syncDifficultyPicker();
+      const models = Array.isArray(health.models) && health.models.length ? health.models : [health.model];
+      state.model = health.default_model || health.model || models[0];
+      el('modelPicker').innerHTML = models.map(model => `<option value="${esc(model)}">${esc(model)}</option>`).join('');
+      el('modelPicker').value = state.model;
+      el('modelPicker').disabled = false;
+      const ready = Boolean(health.isaac?.ready); el('sceneDot').className = 'status-dot warn'; el('sceneStatus').textContent = ready ? '等待视频流' : 'Isaac 启动中';
+      let restored = false;
+      try {
+        const saved = JSON.parse(localStorage.getItem('phybench.studio.session') || 'null');
+        if (saved) restored = await restoreSession(saved);
+      } catch (error) { timeline.innerHTML = `<div class="error">恢复会话失败：${esc(error.message)}</div>`; }
+      if (!restored) { localStorage.removeItem('phybench.studio.session'); await createSession(); }
+    }
+    el('send').addEventListener('click', sendMessage);
+    el('prompt').addEventListener('keydown', event => { if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); sendMessage(); } });
+    el('prompt').addEventListener('input', event => { event.target.style.height = 'auto'; event.target.style.height = `${Math.min(event.target.scrollHeight, 150)}px`; });
+    el('suggestion').addEventListener('click', () => { el('prompt').value = state.benchmarkMessage; el('prompt').focus(); });
+    el('modePicker').addEventListener('change', async event => { state.mode = event.target.value; el('prompt').value = ''; await createSession(); });
+    el('taskPicker').addEventListener('change', async event => { state.task = event.target.value; syncDifficultyPicker(); await createSession(); });
+    el('difficultyPicker').addEventListener('change', async event => { state.difficulty = event.target.value; await createSession(); });
+    el('modelPicker').addEventListener('change', async event => { state.model = event.target.value; await createSession(); });
+    el('evaluationButton').addEventListener('click', openEvaluation);
+    el('evaluationClose').addEventListener('click', closeEvaluation);
+    el('evaluationModal').addEventListener('click', event => { if (event.target === el('evaluationModal')) closeEvaluation(); });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') closeEvaluation(); });
+    el('newSession').addEventListener('click', createSession);
+    el('sceneReconnect').addEventListener('click', reconnectViewer);
+    el('viewer').addEventListener('load', () => { state.viewerLastFrames = -1; state.viewerLastTime = -1; state.viewerWaitTicks = 0; monitorViewer(); });
+    window.addEventListener('pagehide', () => {
+      clearTimeout(state.viewerTimer);
+      el('viewer').src = 'about:blank';
+    });
+    const divider = el('divider'); let dragging = false;
+    divider.addEventListener('pointerdown', event => { dragging = true; divider.classList.add('dragging'); divider.setPointerCapture(event.pointerId); });
+    divider.addEventListener('pointermove', event => { if (!dragging || window.innerWidth <= 880) return; const pct = Math.max(28, Math.min(62, event.clientX / window.innerWidth * 100)); document.documentElement.style.setProperty('--left-width', `${pct}%`); });
+    divider.addEventListener('pointerup', () => { dragging = false; divider.classList.remove('dragging'); });
+    init().catch(error => { timeline.innerHTML = `<div class="error">初始化失败：${esc(error.message)}</div>`; updateStatus('error', '连接失败'); });
+  </script>
+</body>
+</html>

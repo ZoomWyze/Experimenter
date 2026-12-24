@@ -1,0 +1,51 @@
+{
+  "schema_version": "phybench.gravity.gradient.v1",
+  "shared": {
+    "allowed_drop_heights_m": [
+      0.55,
+      0.75,
+      0.95,
+      1.2,
+      1.45,
+      1.75,
+      2.05,
+      2.25
+    ],
+    "apple_mass_g": 150,
+    "ruler_minor_division_cm": 1,
+    "reference_time_precision_ms": 5
+  },
+  "difficulties": {
+    "L1": {
+      "title": "正常重力",
+      "model_family": "constant_normal",
+      "gravity_range_m_s2": [
+        9.6,
+        10.0
+      ]
+    },
+    "L2": {
+      "title": "高重力",
+      "model_family": "constant_high",
+      "gravity_range_m_s2": [
+        18.0,
+        22.5
+      ]
+    },
+    "L3": {
+      "title": "时变重力",
+      "model_family": "time_varying",
+      "base_gravity_range_m_s2": [
+        9.6,
+        10.0
+      ],
+      "variation_amplitude_range_m_s2": [
+        1.45,
+        2.7
+      ],
+      "requires_repeated_height": true
+    }
+  },
+  "historical_only": true,
+  "superseded_by": "task 3.0 model.py, contract.py and evaluator.py; not used at runtime"
+}

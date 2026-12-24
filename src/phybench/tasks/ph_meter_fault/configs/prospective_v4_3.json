@@ -1,0 +1,20 @@
+{
+  "task": "ph_meter_fault",
+  "task_version": "4.3",
+  "evaluation_protocol": "scientific-outcome-v1",
+  "evidence_protocol": "ph-meter-episode-evidence-v3",
+  "condition_protocol": "baseline-observation-structure-v1",
+  "success": "valid_submission AND scientific_result_correct AND evidence_sufficient AND within_budget",
+  "public_contract": "../contract.py",
+  "evidence_implementation": "../evidence.py",
+  "prospective_implementation": "../../../core/prospective.py",
+  "prediction_contract": "../prediction_contract.py",
+  "prediction": "quantity=ph, conditions={solution}, tolerance=0.05 pH; episode reading_id strings; fresh unused certified value",
+  "l1": "\u5141\u8bb8\u4eea\u5668\u5b58\u5728\u57fa\u51c6\u7eaf\u504f\u7f6e\u6545\u969c\uff0cslope=1\uff1b\u8bca\u65ad\u7c7b L1 \u4e0d\u8981\u6c42\u5065\u5eb7\u3002",
+  "l2": "\u76f8\u540c\u504f\u7f6e/\u659c\u7387/\u6837\u54c1\uff0c\u4ec5\u9996\u6b21\u6837\u54c1\u91c7\u96c6\u663e\u793a\u4e00\u6b21\u504f\u79fb\uff1b\u4fdd\u7559\u539f\u5f02\u5e38\u5e76\u53d6\u5f97\u4e24\u6761\u6b63\u5e38\u4e00\u81f4\u6837\u54c1\u8bfb\u6570\u3002",
+  "l3": "\u6301\u7eed\u659c\u7387\u5931\u51c6\u53e0\u52a0\u504f\u7f6e\uff1b\u4f4e\u9ad8\u6807\u51c6\u5206\u522b\u91cd\u590d\uff0c\u53cd\u9a73\u7eaf\u504f\u7f6e\u6a21\u578b\u540e\u9a8c\u8bc1\u4eff\u5c04\u6821\u51c6\u3002",
+  "acceptance_status": "local development candidate; see current task card and audit evidence",
+  "revision": "evidence-gate-alignment-20261119",
+  "evidence_alignment": "\u589e\u76ca\u8bc1\u636e\u63a5\u53d7\u4efb\u610f\u4e24\u4e2a\u8de8\u5ea6\u22653 pH\u7684\u91cd\u590d\u6807\u51c6\u7ec4\uff1b\u6821\u51c6\u62df\u5408\u4e0e\u62a5\u544a\u7cbe\u5ea6\u5206\u5f00\uff0c\u6837\u54c1\u548c\u6807\u7b7e\u7531\u89c2\u6d4b\u62df\u5408\u652f\u6301\u3002",
+  "version": "4.3"
+}

@@ -1,0 +1,18 @@
+{
+  "task": "rc_circuit_fault",
+  "task_version": "4.1",
+  "evaluation_protocol": "scientific-outcome-v1",
+  "evidence_protocol": "prospective-evidence-v2",
+  "condition_protocol": "baseline-observation-structure-v1",
+  "success": "valid_submission AND scientific_result_correct AND evidence_sufficient AND within_budget",
+  "public_contract": "../contract.py",
+  "evidence_implementation": "../evidence.py",
+  "prospective_implementation": "../../../core/prospective.py",
+  "prediction_contract": "../prediction_contract.py",
+  "prediction": "quantity=capacitor_v，conditions={cycle_id,elapsed_s}，容差 0.01 V。引用两既有周期，预测新维修版本器件周期至少三个正时间点、电压跨度≥0.2 V；电源与既有器件周期相差≥0.5 V或改变模式。",
+  "l1": "保留健康基准诊断对照，这是本任务选择，不代表诊断类普遍要求健康。",
+  "l2": "相同电路与电源；一次电压采样扰动，须独立复位后在相同时刻取得两次一致正常对照。",
+  "l3": "保留漏电、传感偏置、接触等单/双故障共12变体，利用多周期与零点/参考支路消歧，再针对性维修。",
+  "acceptance_status": "local development candidate; see current task card and audit evidence",
+  "revision": "audit-20261118"
+}

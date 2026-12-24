@@ -1,0 +1,56 @@
+{
+  "task": "refraction",
+  "task_version": "2.0",
+  "evaluation_protocol": "scientific-outcome-v1",
+  "condition_protocol": "baseline-observation-structure-v1",
+  "geometry_policy": "reuse calibrated geometry and instrument textures; science and contract migration",
+  "rtx_acceptance": "not_run_for_2.0",
+  "files_sha256": {
+    "README.md": "f1496c076ddb961ad726fabf259173aa030968ebc7a536a516cd8227a8dc089b",
+    "layouts/refraction_scene_demo.usda": "01d7bc9701e1085350b15455939eadafae710b5e6aa2e591538fbacf4ce12137",
+    "layouts/refraction_scene_layout.usda": "fae009c0ff3464889943028fcbe253bde8edd8853e4767033b847575908af33d",
+    "source/README.md": "2058b1e38fcae584a84ed78e3b98f20fd130b5b7062966ca620aad3cd6529f6a"
+  },
+  "local_structure_audit": {
+    "task": "refraction",
+    "usd_stages": 2,
+    "images": 0,
+    "failures": [],
+    "isaac_mdl_dependencies": []
+  },
+  "local_reference_matrix": {
+    "passed": 120,
+    "total": 120,
+    "tracks": [
+      "numeric",
+      "privileged_visual_display"
+    ],
+    "levels": [
+      "L1",
+      "L2",
+      "L3"
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ]
+  }
+}

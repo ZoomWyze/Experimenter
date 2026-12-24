@@ -1,0 +1,38 @@
+{
+  "schema_version": "phybench.titration.gradient.v1",
+  "shared": {
+    "titrant": "NaOH",
+    "titrant_concentration_M": 0.1,
+    "aliquot_ml": 25.0,
+    "diluent_water_ml": 50.0,
+    "burette_capacity_ml": 50.0,
+    "addition_step_ml": 0.05,
+    "indicators": ["phenolphthalein", "methyl_orange", "bromothymol_blue"],
+    "ph_meter_noise_sd": 0.008,
+    "delivery_relative_noise_sd": 0.01
+  },
+  "difficulties": {
+    "L1": {
+      "title": "强一元酸",
+      "model_family": "strong_monoprotic",
+      "concentration_range_M": [0.07, 0.15]
+    },
+    "L2": {
+      "title": "弱一元酸",
+      "model_family": "weak_monoprotic",
+      "concentration_range_M": [0.07, 0.15],
+      "pka_range": [3.9, 5.4]
+    },
+    "L3": {
+      "title": "双质子体系",
+      "model_families": ["diprotic", "strong_weak_mixture"],
+      "diprotic": {"concentration_range_M": [0.05, 0.085], "pka1_range": [2.4, 3.0], "pka2_range": [7.0, 7.6]},
+      "strong_weak_mixture": {
+        "strong_concentration_range_M": [0.032, 0.05],
+        "weak_to_strong_ratio_ranges": [[0.45, 0.62], [1.6, 2.1]],
+        "weak_pka_range": [6.7, 7.4]
+      },
+      "requires_two_equivalence_points": true
+    }
+  }
+}

@@ -1,0 +1,19 @@
+"""Task-owned Isaac scene for the $title task: the $bench bench, reused.
+
+The runtime builds a second copy of the $bench bench under ``/World/Experiments/$task``. The
+lab's scene_state() must return the keys that ${bench_scene}.sync() reads; see scene_state() in
+``phybench/tasks/$bench/robot_free.py``. Override sync() to draw more state (it only poses
+parts) and extend __init__ to add geometry.$reuse_note
+"""
+
+from __future__ import annotations
+
+from phybench.tasks.$bench.isaac_scene import $bench_scene
+
+
+class ${class_name}IsaacScene($bench_scene):
+    task_id = "$task"
+
+
+def create_scene(context):
+    return ${class_name}IsaacScene(context)

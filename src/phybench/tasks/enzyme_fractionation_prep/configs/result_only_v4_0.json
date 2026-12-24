@@ -1,0 +1,14 @@
+{
+  "task": "enzyme_fractionation_prep",
+  "version": "4.0",
+  "implemented_levels": [
+    "L1",
+    "L2",
+    "L3",
+    "L4"
+  ],
+  "evaluation_protocol": "scientific-result-only-v1",
+  "condition_protocol": "law-observation-2x2-v1",
+  "runtime_configuration": "model.py; this document is a versioned developer index",
+  "final_acceptance": "evaluator.py actual physical product; no evidence or workflow gates"
+}

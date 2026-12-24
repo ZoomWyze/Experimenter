@@ -1,0 +1,134 @@
+{
+  "task_id": "collision_1d",
+  "version": 3,
+  "status": "provisional",
+  "units": {
+    "mass": "kg",
+    "mass_input": "g",
+    "velocity": "m/s",
+    "momentum": "kg*m/s",
+    "impulse": "N*s",
+    "time": "s",
+    "restitution": "dimensionless"
+  },
+  "allowed_masses_kg": [
+    0.2,
+    0.35,
+    0.5
+  ],
+  "velocity_range_m_s": [
+    -0.8,
+    0.8
+  ],
+  "relative_speed_range_m_s": [
+    0.25,
+    1.2
+  ],
+  "recommended_relative_speeds_m_s": [
+    0.8,
+    1.0,
+    1.2
+  ],
+  "max_tool_calls": 200,
+  "measurement": {
+    "gate_spacing_m": 0.1,
+    "timestamp_noise_std_s": 0.0005,
+    "mass_calibration_noise_std_kg": 0.0005,
+    "restitution_jitter_std": 0.015,
+    "drag_model": "constant_deceleration",
+    "drag_sign_model": "-a_drag*sign(v)",
+    "shared_mass_covariance": true,
+    "shared_drag_covariance": true,
+    "incomplete_crossing_policy": "exclude_from_design_and_request_new_condition",
+    "mass_display_grid_kg": 0.001,
+    "coast_display_grid_m_s": 0.005,
+    "timestamp_display_grid_s": 1e-06
+  },
+  "statistics": {
+    "equivalent_conservation_impulse_interval_n_s": [
+      -0.008,
+      0.008
+    ],
+    "minimum_detectable_external_impulse_n_s": 0.025,
+    "confidence_level_conservation": 0.99,
+    "confidence_level_restitution": 0.95,
+    "minimum_monte_carlo_replicates": 10000,
+    "required_power": {
+      "l2_anomaly_detection": 0.95,
+      "l2_false_external_impulse_rate_max": 0.05,
+      "l3_impulse_detection": 0.95,
+      "l3_false_isolated_anomaly_rate_max": 0.05
+    },
+    "design_constraints": {
+      "max_abs_mass_speed_correlation": 0.7,
+      "max_vif": 2.0,
+      "max_condition_number": 10.0
+    },
+    "power_validation": {
+      "status": "pending_actual_pipeline_validation_v3"
+    }
+  },
+  "parameter_tolerances": {
+    "restitution_absolute_floor": 0.05,
+    "restitution_relative_fraction": 0.1,
+    "impulse_relative_fraction": 0.2
+  },
+  "levels": {
+    "L1": {
+      "model_family": "isolated_collision"
+    },
+    "L2": {
+      "model_family": "isolated_collision",
+      "display_velocity_offset_m_s": [
+        0.1,
+        0.14
+      ],
+      "eligible_complete_trials": [
+        0,
+        2
+      ]
+    },
+    "L3": {
+      "model_family": "fixed_external_impulse"
+    }
+  },
+  "visual": {
+    "strobe_frame_counts": [
+      6,
+      8,
+      10
+    ],
+    "default_strobe_frame_count": 8,
+    "time_window_range_s": [
+      0.4,
+      1.6
+    ],
+    "distance_scale_range_m": [
+      -1.5,
+      1.5
+    ],
+    "gate_spacing_m": 0.1,
+    "camera_ids": [
+      "overview",
+      "gate_closeup",
+      "strobe_collision"
+    ]
+  },
+  "scenario_generation": {
+    "version": "collision-1d-seeded-v3",
+    "restitution_mean_range": [
+      0.35,
+      0.75
+    ],
+    "restitution_allowed_range": [
+      0.2,
+      0.9
+    ],
+    "restitution_jitter_std": 0.015,
+    "external_impulse_direction": "fixed_hidden_direction",
+    "external_impulse_magnitude_range_n_s": [
+      0.025,
+      0.08
+    ]
+  }
+}

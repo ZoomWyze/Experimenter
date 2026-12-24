@@ -1,0 +1,20 @@
+"""Private task-owned observation localization."""
+
+def private_measurement_targets(lab):
+    if lab.difficulty not in ('L2', 'L4'):
+        return []
+    m = getattr(lab, '_model', None)
+    rows = getattr(lab, '_displayed', [])
+    events = getattr(lab, 'events', None)
+    if events is None:
+        events = getattr(m, 'events', [])
+    selected = []
+
+    def take(row, quantity=None):
+        selected.append({'observation': {'reading_id': str(row['reading_id'])}, 'quantity': quantity or row['instrument']})
+    instrument = 'deflection_div'
+    candidates = [r for r in rows if r['instrument'] == instrument]
+    for index in m.anomalies:
+        if 0 <= index < len(rows) and rows[index]['instrument'] == instrument:
+            take(rows[index])
+    return selected

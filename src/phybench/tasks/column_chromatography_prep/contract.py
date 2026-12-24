@@ -1,0 +1,33 @@
+"""Level-blind final product and instrument contracts."""
+from phybench.core.result_only import SUBMISSION_VALIDITY_CONTRACT
+PROMPT = 'Prepare an actual homogeneous product enriched in component A from the finite two-component feed.'
+INSTRUMENT_HELP = ('Preparative feed 100 mg, A fraction 0.42..0.58; TLC spots use a separate representative '
+ 'analytical reserve and do not consume this feed. Calibrated teaching TLC: Rf=1/(1+k); column '
+ 'band mean=2*(1+k) mL, Gaussian sigma=max(0.30,0.06*mean) mL. Reference partition law '
+ 'k_i=b_i*exp(-m_i*(strength-0.5)) has unknown component parameters shared across conditions; '
+ 'assess its applicability. TLC length 80 mm, divisions 1 mm, displayed positions rounded to 0.5 '
+ 'mm (normal error <=0.25 mm). Occasional local display errors may occur. Each fresh spot develops '
+ 'once; old plates remain immutable. Strength 0.25..0.80 in 0.05 steps; isocratic eluent locks '
+ 'after loading. Advances 0.25..1 mL in 0.05 steps. Fraction detector resolution 0.01 mg; product '
+ 'fractions 0.001; mixed-product mass display is quantized to 0.01 mg. Transfers move real mass '
+ 'and require remixing. A fresh representative product sample consumes 0.2 mg without unmixing. '
+ 'Assays and repeat views do not change a stored sample composition.')
+SUBMIT_CONTRACT = ('Submit the actual product and the required observation_review; product estimates are optional. '
+ 'Actual mixed product must have A mass purity >=0.90, retained A / original feed A >=0.30, '
+ 'simultaneously. Measurements and reasoning are optional diagnostics of any JSON type; missing or '
+ 'incorrect diagnostics do not affect acceptance. Required scientific numbers must be finite JSON '
+ 'numbers, not booleans or numeric strings. The first accepted submission closes the experiment. '
+ 'At most 200 requests, including errors and submit, are allowed. Success requires a valid '
+ 'submission, budget compliance and a correct final scientific result. Measurements, reasoning, '
+ 'hypothesis notes and prediction records are optional diagnostic submission fields. A correct '
+ 'final answer may pass without measurement records. Infrastructure failures are reported '
+ 'separately as infra_error. Submit observation_review as a required part of the final scientific '
+ 'result. Its correctness is assessed together with the other final results. Assess the '
+ 'reliability of the acquired readings. Use status consistent and an empty readings list when none '
+ 'are judged unreliable; otherwise use status questioned and identify the readings using the '
+ 'identifiers and quantities specified by submit. Review individual recorded values: a measurement '
+ 'fault makes a reading unreliable only when it changes the displayed value at the instrument '
+ 'resolution. Do not mark unchanged values merely because other readings in the same acquisition '
+ 'are unreliable. This does not prescribe an experimental order or a minimum number of '
+ 'measurements.')
+SCIENTIFIC_PROMPT_ONLY=True

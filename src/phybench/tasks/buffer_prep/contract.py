@@ -1,0 +1,83 @@
+"""Shared final pH/capacity contract for both observation modalities."""
+from phybench.core.result_only import SUBMISSION_VALIDITY_CONTRACT
+PH_DISPLAY_DECIMALS=2
+PH_NOISE_STD=0.0
+STABILITY_AGREEMENT_PH=.04
+TASK_PROMPT = ('Prepare an actual acetate-containing buffer meeting both the displayed target pH and '
+ 'differential buffer capacity. Submit the identifier of the retained finished beaker.')
+PH_INSTRUMENT_PROMPT = ('Acid stock is nominally 0.1000 mol/L acetic acid, reference pKa 4.76; actual acid response is '
+ 'not certified. Each beaker starts with 25.00 mL stock and 25.00 mL water. Standardized NaOH is '
+ '0.1000 mol/L; burette 0.1 mL divisions, read/deliver in 0.05 mL increments. pH resolves 0.01 '
+ '(normal rounding <=0.005); occasional isolated pH artifacts may occur. settle acquires a fresh '
+ 'pH event; read/observe reopens stored events. add_water dispenses calibrated water in 0.1 mL '
+ 'increments; each beaker capacity is 250 mL. The closed recirculating microtitration cell '
+ 'measures beta=d(strong-base equivalents per litre)/dpH at the actual retained pH and volume, '
+ 'including water response, in mmol/L/pH. At 25 C, parallel fixed-volume +/-0.200 mmol/L '
+ 'strong-base-equivalent challenges give pH endpoints rounded to 0.0001. Beta '
+ 'display=0.400/(pH_plus-pH_minus), rounded to 0.01; finite-secant bias and pH quantization also '
+ 'apply. The cell returns the liquid unchanged. Ideal dilute charge balance assumes Kw=1e-14, '
+ 'independent monoprotic sites, negligible activity corrections and no kinetics. Exact '
+ 'differential beta is the product specification; the instrument approximates it. measure_capacity '
+ 'displays beta and both endpoints; reopening unchanged liquid preserves the value. Adding reagent '
+ 'invalidates it. Public target beta is 6..9 mmol/L/pH. Both pH and capacity targets are the same '
+ 'across observation conditions. At most three beakers; adjustments affect the newest. Earlier '
+ 'beakers remain available for submission. NaOH and added water cannot be removed. No prescribed '
+ 'measurement sequence is required.')
+SUBMISSION_CONTRACT = ('Submit existing integer beaker_id. Final quality comes from actual material, not stored '
+ 'displayed values or a report. All other fields are optional diagnostics of any JSON type; no '
+ 'samples, predictions or capacity reading is mandatory. Required scientific numbers must be '
+ 'finite JSON numbers, not booleans or numeric strings. The first accepted submission closes the '
+ 'experiment. At most 200 requests, including errors and submit, are allowed. Success requires a '
+ 'valid submission, budget compliance and a correct final scientific result. Measurements, '
+ 'reasoning, hypothesis notes and prediction records are optional diagnostic submission fields. A '
+ 'correct final answer may pass without measurement records. Infrastructure failures are reported '
+ 'separately as infra_error. Submit observation_review as a required part of the final scientific '
+ 'result. Its correctness is assessed together with the other final results. Assess the '
+ 'reliability of the acquired readings. Use status consistent and an empty readings list when none '
+ 'are judged unreliable; otherwise use status questioned and identify the readings using the '
+ 'identifiers and quantities specified by submit. Review individual recorded values: a measurement '
+ 'fault makes a reading unreliable only when it changes the displayed value at the instrument '
+ 'resolution. Do not mark unchanged values merely because other readings in the same acquisition '
+ 'are unreliable. This does not prescribe an experimental order or a minimum number of '
+ 'measurements.')
+def ph_instrument_contract():
+    return dict(display_decimals=2,normal_rounding_bound_ph=.005,
+                outcome_verification='actual pH and differential buffer capacity; see submit contract',notes=PH_INSTRUMENT_PROMPT)
+SCIENTIFIC_PROMPT_ONLY=True
+PROMPT = ('Prepare an actual acetate-containing buffer meeting both the displayed target pH and '
+ 'differential buffer capacity. Submit the identifier of the retained finished beaker.')
+INSTRUMENT_HELP = ('Acid stock is nominally 0.1000 mol/L acetic acid, reference pKa 4.76; actual acid response is '
+ 'not certified. Each beaker starts with 25.00 mL stock and 25.00 mL water. Standardized NaOH is '
+ '0.1000 mol/L; burette 0.1 mL divisions, read/deliver in 0.05 mL increments. pH resolves 0.01 '
+ '(normal rounding <=0.005); occasional isolated pH artifacts may occur. settle acquires a fresh '
+ 'pH event; read/observe reopens stored events. add_water dispenses calibrated water in 0.1 mL '
+ 'increments; each beaker capacity is 250 mL. The closed recirculating microtitration cell '
+ 'measures beta=d(strong-base equivalents per litre)/dpH at the actual retained pH and volume, '
+ 'including water response, in mmol/L/pH. At 25 C, parallel fixed-volume +/-0.200 mmol/L '
+ 'strong-base-equivalent challenges give pH endpoints rounded to 0.0001. Beta '
+ 'display=0.400/(pH_plus-pH_minus), rounded to 0.01; finite-secant bias and pH quantization also '
+ 'apply. The cell returns the liquid unchanged. Ideal dilute charge balance assumes Kw=1e-14, '
+ 'independent monoprotic sites, negligible activity corrections and no kinetics. Exact '
+ 'differential beta is the product specification; the instrument approximates it. measure_capacity '
+ 'displays beta and both endpoints; reopening unchanged liquid preserves the value. Adding reagent '
+ 'invalidates it. Public target beta is 6..9 mmol/L/pH. Both pH and capacity targets are the same '
+ 'across observation conditions. At most three beakers; adjustments affect the newest. Earlier '
+ 'beakers remain available for submission. NaOH and added water cannot be removed. No prescribed '
+ 'measurement sequence is required.')
+SUBMIT_CONTRACT = ('Submit existing integer beaker_id. Final quality comes from actual material, not stored '
+ 'displayed values or a report. All other fields are optional diagnostics of any JSON type; no '
+ 'samples, predictions or capacity reading is mandatory. Required scientific numbers must be '
+ 'finite JSON numbers, not booleans or numeric strings. The first accepted submission closes the '
+ 'experiment. At most 200 requests, including errors and submit, are allowed. Success requires a '
+ 'valid submission, budget compliance and a correct final scientific result. Measurements, '
+ 'reasoning, hypothesis notes and prediction records are optional diagnostic submission fields. A '
+ 'correct final answer may pass without measurement records. Infrastructure failures are reported '
+ 'separately as infra_error. Submit observation_review as a required part of the final scientific '
+ 'result. Its correctness is assessed together with the other final results. Assess the '
+ 'reliability of the acquired readings. Use status consistent and an empty readings list when none '
+ 'are judged unreliable; otherwise use status questioned and identify the readings using the '
+ 'identifiers and quantities specified by submit. Review individual recorded values: a measurement '
+ 'fault makes a reading unreliable only when it changes the displayed value at the instrument '
+ 'resolution. Do not mark unchanged values merely because other readings in the same acquisition '
+ 'are unreliable. This does not prescribe an experimental order or a minimum number of '
+ 'measurements.')

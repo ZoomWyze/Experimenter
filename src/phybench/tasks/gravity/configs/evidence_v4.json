@@ -1,0 +1,28 @@
+{
+  "schema_version": "phybench.gravity.evidence.v4",
+  "task_version": "4.0",
+  "role": "developer documentation snapshot; Python contract and evaluator are authoritative",
+  "model_visible": false,
+  "success": "valid submission AND within budget AND scientific_result_correct AND evidence_sufficient",
+  "constant_g_relative_tolerance": 0.02,
+  "evidence": {
+    "partition": "nonempty disjoint acquired estimation and validation drop IDs",
+    "minimum_distinct_positive_prelanding_times": 3,
+    "minimum_time_span_s": 0.2,
+    "constant_fit_g_relative_to_submission_tolerance": 0.02,
+    "constant_position_rms_max_m": 0.01,
+    "nonconstant_position_rms_min_exclusive_m": 0.01,
+    "repeatability_rms_max_m": 0.01,
+    "repeatability_overlap_min_s": 0.2,
+    "repeatability_interpolation_points": 31,
+    "anomaly_position_rms_min_exclusive_m": 0.02,
+    "source": "deduplicated acquired display records; no truth trajectory",
+    "independence": "distinct releases; not blind holdout"
+  },
+  "L1": "constant conclusion; accurate g; estimation and validation support constant model; no false instrument anomalies",
+  "L2": "constant conclusion; accurate g; normal estimation and validation; real observed instrument anomaly excluded from fitting with normal comparison",
+  "L3": "time-varying conclusion; valid exploratory fit; independently repeated rejection of constant model",
+  "exploratory_fit_accuracy_required": false,
+  "reading_corrections_affect_success": false,
+  "request_budget": 200
+}

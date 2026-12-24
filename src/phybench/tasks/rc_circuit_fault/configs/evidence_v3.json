@@ -1,0 +1,9 @@
+{
+  "task": "rc_circuit_fault",
+  "task_version": "3.0",
+  "evidence_protocol": "acquired-evidence-v1",
+  "scientific_tolerances": "unchanged from 2.0",
+  "evidence_implementation": "../evidence.py",
+  "public_contract": "../contract.py",
+  "success": "valid_submission AND scientific_result_correct AND evidence_sufficient AND within_budget"
+}

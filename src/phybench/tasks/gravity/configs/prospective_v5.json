@@ -1,0 +1,17 @@
+{
+  "task": "gravity",
+  "task_version": "5.0",
+  "evaluation_protocol": "scientific-outcome-v1",
+  "evidence_protocol": "prospective-evidence-v2",
+  "condition_protocol": "baseline-observation-structure-v1",
+  "success": "valid_submission AND scientific_result_correct AND evidence_sufficient AND within_budget",
+  "public_contract": "../contract.py",
+  "evidence_implementation": "../evidence.py",
+  "prospective_implementation": "../../../core/prospective.py",
+  "prediction_contract": "../prediction_contract.py",
+  "prediction": "quantity=height_m，conditions={drop_id,time_s}，容差 0.01 m。引用两个已采集 drop_id，预测一个新释放的至少三条有效时间点。",
+  "l1": "未知恒定模拟场 g 约 4–13.5 m/s²。",
+  "l2": "同一真实运动；第一次释放计时增益异常，独立正常释放用于对照和验证。",
+  "l3": "可重复时变模拟场；估计组与验证组都需排除恒 g，跨释放位移关系一致。",
+  "acceptance_status": "local development candidate; RTX and real-agent evaluation not inherited"
+}

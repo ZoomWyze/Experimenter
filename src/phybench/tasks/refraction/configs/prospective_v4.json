@@ -1,0 +1,17 @@
+{
+  "task": "refraction",
+  "task_version": "4.0",
+  "evaluation_protocol": "scientific-outcome-v1",
+  "evidence_protocol": "prospective-evidence-v2",
+  "condition_protocol": "baseline-observation-structure-v1",
+  "success": "valid_submission AND scientific_result_correct AND evidence_sufficient AND within_budget",
+  "public_contract": "../contract.py",
+  "evidence_implementation": "../evidence.py",
+  "prospective_implementation": "../../../core/prospective.py",
+  "prediction_contract": "../prediction_contract.py",
+  "prediction": "quantity=refracted_angle_deg，conditions={wavelength_nm,incident_side,incident_angle_deg}，容差 0.8°。依据 ID 为 emission_id；目标发光须在预测后产生。",
+  "l1": "可用波段折射率恒定。",
+  "l2": "相同折射率，仅首次透射光线显示一次偏转；需要同条件重新发光作对照。",
+  "l3": "持续 Cauchy 色散，两组实质分离的入射条件重复呈现蓝红折射率差。",
+  "acceptance_status": "local development candidate; RTX and real-agent evaluation not inherited"
+}

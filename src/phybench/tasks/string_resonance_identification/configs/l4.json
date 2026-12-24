@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "task": "string_resonance_identification",
+  "difficulty": "L4",
+  "version": "5.10",
+  "rng_streams": {
+    "normal": 710,
+    "unusual": 711,
+    "noise": 712
+  },
+  "sampling": {
+    "density_rng": "normal",
+    "linear_density_kg_m_range": [
+      0.001,
+      0.002
+    ],
+    "damping_range": [
+      0.035,
+      0.045
+    ]
+  },
+  "noise": {
+    "displacement_resolution_mm": 0.02
+  },
+  "anomaly": {
+    "enabled": true,
+    "frequency_offset_hz": 4.0
+  }
+}

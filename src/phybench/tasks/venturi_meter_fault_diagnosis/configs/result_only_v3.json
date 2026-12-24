@@ -1,0 +1,43 @@
+{
+  "version": "5.5",
+  "levels": [
+    "L1",
+    "L2",
+    "L3",
+    "L4"
+  ],
+  "evaluation_protocol": "scientific-result-only-v1",
+  "sampling": {
+    "a_range": [
+      80,
+      120
+    ],
+    "b_range": [
+      600,
+      800
+    ],
+    "normal_tau_range": [
+      0.5,
+      1
+    ],
+    "slow_tau_range": [
+      10,
+      15
+    ],
+    "offset_magnitude_range": [
+      150,
+      250
+    ],
+    "curvature_fraction_range": [
+      0.08,
+      0.12
+    ]
+  },
+  "observation": {
+    "working_offset_pa_range": [
+      100,
+      180
+    ],
+    "schedule": "one-of-first-three-then-one-per-eight-v1"
+  }
+}
